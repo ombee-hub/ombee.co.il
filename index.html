@@ -19,17 +19,18 @@
 <link rel="preload" as="image" href="images/ombee-background.webp" fetchpriority="high"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
 /* ── RESET ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Heebo',sans-serif;background:#fff;color:#00164D;direction:rtl;overflow-x:hidden;line-height:1.7;cursor:auto}
+body{font-family:'Assistant', sans-serif;background:#fff;color:#00164D;direction:rtl;overflow-x:hidden;line-height:1.7;cursor:auto}
 @media(max-width:768px){body{cursor:auto}}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
 ul{list-style:none}
-input,textarea,select,button{font-family:'Heebo',sans-serif}
+input,textarea,select,button{font-family:'Assistant', sans-serif}
 .container{max-width:1200px;margin:0 auto;padding:0 28px}
 
 /* ── CURSOR ── */
@@ -198,6 +199,7 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
 .marquee-track .sep{opacity:.5;color:#015CFD;font-size:10px;padding:0 4px;display:flex;align-items:center}
 .marquee-track img{height:48px;width:auto;padding:0 30px;vertical-align:middle;display:block}
 .marquee-track img.no-filter{filter:none;opacity:1}
+.marquee-track img.mq-round{height:64px;margin:-8px 0}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-100% / 3))}}
 
 /* ══════════ SERVICES ══════════ */
@@ -206,9 +208,12 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
 .svc-card{background:#fff url('images/ombee-background.webp') center/cover no-repeat;border:1.5px solid rgba(1,92,253,.18);border-radius:24px;padding:36px 26px 40px;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
 .svc-grid.svc-grid-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .svc-grid-mini>.svc-mini{flex:0 1 calc((100% - 32px)/3)}
-@media(min-width:901px){.svc-grid.svc-grid-mini{justify-content:space-between}}
+@media(min-width:1101px){.svc-grid-mini>.svc-mini{flex-basis:calc((100% - 48px)/4)}.svc-grid-mini>.svc-mini:nth-child(n+5){flex-basis:calc((100% - 48px)/3.4)}}
 .svc-mini{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;border-radius:18px;background:#fff url('images/ombee-background.webp') 50% 35%/260% auto no-repeat;border:1.5px solid rgba(1,92,253,.12);box-shadow:0 6px 22px rgba(1,92,253,.07);text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s}
 .svc-mini:hover{border-color:#015CFD;box-shadow:0 16px 40px rgba(1,92,253,.14)}
+.svc-mini-ico.c-orange{color:#EA580C}
+.svc-mini-ico.c-teal{color:#0D9488}
+@media(max-width:600px){.svc-grid-mini>.svc-mini-quiz{order:1}}
 .svc-mini-head{display:flex;align-items:center;gap:12px}
 .svc-mini h3{font-size:19px;font-weight:800;color:#00164D;letter-spacing:-.01em;line-height:1.3;margin:0}
 .svc-mini p{font-size:14.5px;color:#374151;line-height:1.65;margin:0}
@@ -253,11 +258,11 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
 .wcard:nth-child(8){grid-column:span 7}
 .wcard:nth-child(9){grid-column:span 6;height:240px}
 .wcard:nth-child(10){grid-column:span 6;height:240px}
+.wcard:nth-child(11){grid-column:span 12;height:260px}
 
 .wcard-bg{position:absolute;inset:0;transition:transform .6s cubic-bezier(.4,0,.2,1)}
 .wcard:hover .wcard-bg{transform:scale(1.05)}
 .wcard-bg-1{background:url('images/mockup-web-new-agrosoft%202026.webp?v=5') center/cover no-repeat}
-.wcard-bg-2{background:url('images/Mockup_Hofit Dala 2022.webp') center/cover no-repeat}
 .wcard-bg-3{background:url('images/yevulei-hakfar_Web.webp?v=2') center/cover no-repeat}
 .wcard-bg-4{background:url('images/Mockup_Oren.webp') center/cover no-repeat}
 .wcard-bg-5{background:url('images/Mockup_Agrosoft_AgtoTalk%202026.webp') center/cover no-repeat}
@@ -265,6 +270,8 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
 .wcard-bg-7{background:url('images/Mockup_Ziva%20Events%202022.webp') center/cover no-repeat}
 .wcard-bg-8{background:url('images/Mockup_Dog%20training%20workshop%202022.webp') center/cover no-repeat}
 .wcard-bg-9{background:url('images/Mockup_Agrosoft_Service%20Calls%20System%202026.webp') center/cover no-repeat}
+.wcard-bg-12{background:url('images/mockup-sapir-kitchen-2026.webp') center/cover no-repeat}
+.wcard-bg-11{background:url('images/mockup-arava-heritage-2026.webp') center/cover no-repeat}
 .wcard-bg-10{background:url('images/Mockup_Good%20chocolate%202026.webp') center/cover no-repeat}
 @media(max-width:768px){.wcard-bg-7{background-size:auto 130%;background-position:center}}
 .wcard-bg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px}
@@ -311,7 +318,7 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
 .testi{overflow:hidden}
 .t-track{display:flex;gap:24px;transition:transform .55s cubic-bezier(.4,0,.2,1)}
 .t-card{flex:0 0 100%;background:#F0F5FF url('images/ombee-background.webp') center/cover no-repeat;border:1.5px solid rgba(1,92,253,.18);border-radius:24px;padding:44px;max-width:680px;margin:0 auto}
-.t-quote{font-size:72px;line-height:.7;color:#015CFD;opacity:.15;font-family:Georgia,serif;margin-bottom:18px;user-select:none}
+.t-quote{font-size:72px;line-height:.7;color:#015CFD;opacity:.15;font-family:'Assistant', sans-serif;margin-bottom:18px;user-select:none}
 .t-text{font-size:18px;line-height:1.8;color:#00164D;margin-bottom:28px}
 .t-foot{display:flex;align-items:center;gap:14px}
 .t-av{width:46px;height:46px;background:#015CFD;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
@@ -381,7 +388,7 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
 
 /* ══════════ FOOTER ══════════ */
 .footer{background:#fff}
-.footer-top{padding:50px 0 0;text-align:center;background:linear-gradient(180deg,rgba(1,92,253,.04),transparent);position:relative}
+.footer-top{padding:50px 0 0;text-align:center;background:none;position:relative}
 .footer-sitemap-title{display:inline-flex;align-items:center;gap:14px;font-size:clamp(22px,2.8vw,32px);font-weight:900;letter-spacing:-.02em;background:linear-gradient(135deg,#00164D 30%,#0021A3 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative}
 .footer-sitemap-title::before,.footer-sitemap-title::after{content:'';width:60px;height:2px;background:linear-gradient(90deg,transparent,#015CFD);border-radius:2px;-webkit-text-fill-color:initial}
 .footer-sitemap-title::after{background:linear-gradient(90deg,#015CFD,transparent)}
@@ -482,6 +489,186 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
 /* narrow phones: keep the about stats inside the screen */
 .about-inner>*,.about-grid>*{min-width:0}
 @media(max-width:420px){.astats{gap:8px}.astat{min-width:0;padding:14px 6px;border-radius:16px}.astat .snum{font-size:clamp(22px,7vw,30px)}.astat .slbl{font-size:11.5px}}
+
+/* ── NEW MOBILE MENU (full screen) ── */
+.hamburger{grid-template-columns:repeat(2,6px);grid-auto-rows:6px;gap:5px;padding:9px}
+.hamburger span{width:6px;height:6px;border-radius:50%;background:#00164D;transition:transform .3s}
+.hamburger.open span{transform:none!important;opacity:1!important}
+@media(max-width:1024px){.hamburger{display:grid!important}}
+.mob-menu{width:100%;max-width:none;padding:0;box-shadow:none;display:flex!important;flex-direction:column;background:#fff url('images/ombee-background.webp') center/cover no-repeat}
+@media(min-width:1025px){.mob-menu{display:none!important}}
+.mob-head{display:grid;grid-template-columns:1fr auto auto;align-items:stretch;margin:0;padding:0;border-bottom:1.5px solid rgba(1,92,253,.14);background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+.mob-head .mob-logo{display:flex;align-items:center;padding:14px 22px}
+.mob-head img{height:34px;width:auto}
+.mob-mail,.mob-close{display:flex;align-items:center;justify-content:center;width:76px;border:none;border-right:1.5px solid rgba(1,92,253,.14);background:none;color:#00164D;cursor:pointer;padding:0;font-size:0}
+.mob-mail svg{width:26px;height:26px}
+.mob-mail:hover,.mob-close:hover{color:#015CFD}
+.mob-dots{display:grid;grid-template-columns:repeat(2,6px);grid-auto-rows:6px;gap:5px;transform:rotate(45deg);transition:transform .35s}
+.mob-dots i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.mob-close:hover .mob-dots{transform:rotate(135deg)}
+.mob-menu>ul{display:flex;flex-direction:column;gap:0;padding:14px 24px 10px;margin:0}
+.mob-menu .mob-link{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid rgba(0,22,77,.12);font-size:23px;font-weight:700;letter-spacing:-.01em;color:#00164D}
+.mob-menu .mob-link:hover .mob-t{color:#015CFD}
+.mob-s{font-size:13px;font-weight:500;color:#8A94A6;letter-spacing:0}
+.mob-menu .mob-link-drop{align-items:center;flex-wrap:nowrap}
+.mob-drop-label{flex:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:inherit}
+.mob-menu .mob-sub-link{font-size:16px;font-weight:600;color:#374151;padding:10px 0;border-bottom:1px solid rgba(0,22,77,.07)}
+.mob-submenu{padding:4px 6px 10px}
+.mob-foot{margin-top:auto;padding:22px 24px 30px;border-top:1.5px solid rgba(1,92,253,.14);display:flex;flex-direction:column;align-items:center;gap:14px}
+.mob-foot-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px}
+.mob-foot a{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:600;color:#00164D}
+.mob-foot a:hover{color:#015CFD}
+.mob-foot svg{width:18px;height:18px;color:#015CFD;flex-shrink:0}
+.mob-foot .mob-mail-l{direction:ltr}
+body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint,body:has(.mob-menu.open) .ombee-a11y-btn{opacity:0;pointer-events:none}
+.script-word{font-family:'Assistant', sans-serif;font-weight:400;font-size:clamp(60px,9vw,110px);line-height:1;letter-spacing:0;margin:0 auto 4px;max-width:none;color:#015CFD;display:block;width:fit-content;padding:.12em .14em .1em;background:linear-gradient(135deg,#00164D 10%,#015CFD 60%,#009AFE 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.script-word.script-start{margin-right:0;margin-left:0}
+.hero .script-word{font-size:clamp(64px,8vw,104px);margin-bottom:0}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:901px){.hero .script-word,#about .script-word{margin-right:0;margin-left:auto}}
+.tools-sec{padding:80px 0;background:#fff}
+.tools-sub{font-size:17px;color:#4B5563;margin-top:12px}
+.tools-grid{list-style:none;margin:40px auto 0;padding:0;max-width:1000px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.tool{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid rgba(1,92,253,.14);border-radius:16px;padding:12px 18px 12px 22px;box-shadow:0 6px 20px rgba(1,92,253,.06);transition:transform .3s,border-color .3s,box-shadow .3s}
+.tool:hover{transform:translateY(-3px);border-color:#015CFD;box-shadow:0 14px 34px rgba(1,92,253,.12)}
+.tool-ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid rgba(0,22,77,.08);color:var(--c);flex-shrink:0}
+.tool-ic svg{width:28px;height:28px;display:block}
+.tool-txt{display:flex;flex-direction:column;line-height:1.3}
+.tool-txt strong{font-size:16px;color:#00164D;font-weight:800}
+.tool-txt span{font-size:13px;color:#6B7280}
+@media(max-width:600px){.tools-sec{padding:60px 0}.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tool{padding:10px 12px;gap:10px}.tool-ic{width:40px;height:40px}.tool-ic svg{width:24px;height:24px}.tool-txt strong{font-size:14.5px}.tool-txt span{font-size:12px}}
+.promise-sec{padding:90px 0;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),#F0F5FF url('images/ombee-background.webp') center/cover no-repeat;text-align:center}
+.promise-txt{max-width:1000px;margin:0 auto;font-size:clamp(28px,4.2vw,52px);font-weight:900;line-height:1.3;letter-spacing:-.03em;color:#00164D}
+.promise-pill{display:inline-block;height:.9em;width:1.9em;object-fit:cover;object-position:35% 30%;border-radius:999px;vertical-align:-.12em;margin:0 .1em;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,22,77,.2)}
+.promise-soft{display:block;margin-top:18px;font-size:clamp(17px,1.9vw,22px);font-weight:500;letter-spacing:0;line-height:1.7;color:#4B5563}
+.promise-link{display:inline-block;margin-top:26px;font-size:16px;font-weight:800;color:#015CFD;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:600px){.promise-sec{padding:64px 0}}
+.hero-photo{position:relative;width:min(400px,34vw);margin:0}
+.hero-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:35% 30%;border-radius:220px 220px 28px 28px;border:6px solid #fff;box-shadow:0 30px 70px rgba(0,22,77,.22)}
+.hero-photo-tag{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#00164D;font-size:14px;font-weight:800;padding:8px 18px;border-radius:30px;box-shadow:0 10px 26px rgba(0,22,77,.15)}
+@media(min-width:1025px){.hero-inner{padding-left:min(440px,37vw);min-height:520px;justify-content:center}.hero-photo{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;width:min(380px,32vw)}}
+@media(max-width:1024px){.hero-photo{width:min(300px,78vw);margin:0 auto 6px}}
+.stats-band{position:relative;overflow:hidden;background:#F0F5FF url('images/ombee-background.webp') center/cover no-repeat;color:#00164D;isolation:isolate}
+.stats-band::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.55);z-index:-1}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr)}
+.st-c{display:flex;align-items:center;gap:16px;padding:40px 24px;justify-content:center}
+.st-c+.st-c{border-right:1px solid rgba(1,92,253,.16)}
+.st-ic{width:52px;height:52px;flex:none;color:#015CFD;overflow:visible}
+.st-ic *{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
+.stats-band.is-in .st-ic *{stroke-dashoffset:0}
+.st-t{display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.stats-band.is-in .st-t{opacity:1;transform:none}
+.st-c:nth-child(2) .st-t,.st-c:nth-child(2) .st-ic *{transition-delay:.12s}.st-c:nth-child(3) .st-t,.st-c:nth-child(3) .st-ic *{transition-delay:.24s}.st-c:nth-child(4) .st-t,.st-c:nth-child(4) .st-ic *{transition-delay:.36s}
+.st-n{color:#00164D;font-size:clamp(34px,3.4vw,48px);font-weight:900;line-height:.95;direction:ltr;display:flex;justify-content:flex-end;letter-spacing:-.02em}
+.st-n i{font-style:normal;font-size:.6em;margin-left:.05em;color:#015CFD}
+.st-l{font-size:16px;font-weight:600;color:#374151}
+@media(min-width:1025px){.hero .orbit-stats{display:none}}
+@media(max-width:900px){.stats-row{grid-template-columns:1fr 1fr}.st-c{padding:28px 12px;flex-direction:column;text-align:center;gap:10px}.st-c+.st-c{border-right:none}.st-c:nth-child(odd){border-left:1px solid rgba(1,92,253,.16)}.st-c:nth-child(-n+2){border-bottom:1px solid rgba(1,92,253,.16)}.st-n{justify-content:center}.st-ic{width:42px;height:42px}}
+
+/* ── WHAT I CREATE (accordion) ── */
+.cr-sub{font-size:17px;color:#4B5563;max-width:620px;margin:14px auto 0;line-height:1.8}
+.cr-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;max-width:1120px;margin:44px auto 0}
+.cr-list{list-style:none;margin:0;padding:0;border-top:1.5px solid rgba(1,92,253,.14)}
+.cr-row{border-bottom:1.5px solid rgba(1,92,253,.14)}
+.cr-h{margin:0}
+.cr-head{width:100%;display:flex;align-items:center;gap:16px;background:none;border:none;padding:22px 2px;font-family:inherit;text-align:right;cursor:pointer;color:#00164D}
+.cr-head:hover .cr-t,.cr-row.is-open .cr-t{color:#015CFD}
+.cr-num{font-size:15px;font-weight:900;color:#015CFD;min-width:26px}
+.cr-t{flex:1;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.02em;transition:color .2s}
+.cr-ic{position:relative;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(1,92,253,.3);flex:none;transition:background .25s,border-color .25s}
+.cr-ic::before,.cr-ic::after{content:'';position:absolute;top:50%;left:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:#015CFD;border-radius:2px;transition:transform .3s,background .25s}
+.cr-ic::after{transform:rotate(90deg)}
+.cr-row.is-open .cr-ic{background:#015CFD;border-color:#015CFD}
+.cr-row.is-open .cr-ic::before,.cr-row.is-open .cr-ic::after{background:#fff}
+.cr-row.is-open .cr-ic::after{transform:rotate(0)}
+.cr-body{padding:0 44px 24px 2px}
+.cr-body p{margin:0 0 14px;font-size:16px;line-height:1.85;color:#4B5563}
+.cr-tags{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.cr-tags li{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;color:#00164D}
+.cr-tags svg{width:16px;height:16px;color:#015CFD}
+.cr-link{font-size:15px;font-weight:800;color:#015CFD;text-decoration:underline;text-underline-offset:4px}
+.cr-media{position:sticky;top:110px;border-radius:26px;overflow:hidden;background:#E9F0FF url('images/ombee-background.webp') center/cover no-repeat;padding:36px 28px 60px;box-shadow:0 24px 60px rgba(0,22,77,.14)}
+.cr-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;box-shadow:0 18px 44px rgba(0,22,77,.2);transition:opacity .18s,transform .18s}
+.cr-media img.is-swap{opacity:0;transform:scale(.98)}
+.cr-cap{position:absolute;bottom:18px;right:28px;font-size:14px;font-weight:800;color:#00164D;background:rgba(255,255,255,.92);padding:6px 14px;border-radius:20px}
+.cr-quiz{text-align:center;margin-top:40px;font-size:17px;font-weight:700;color:#00164D}
+.cr-quiz a{color:#015CFD;text-decoration:underline;text-underline-offset:4px;margin-right:6px}
+@media(max-width:900px){.cr-grid{grid-template-columns:1fr;gap:28px}.cr-media{position:relative;top:auto;order:-1;padding:22px 16px 52px}.cr-body{padding-left:0}}
+
+/* ── TESTIMONIALS (quote stage) ── */
+.tq{max-width:900px;margin:36px auto 0;text-align:center}
+.tq-stage{position:relative;min-height:230px;display:flex;align-items:center;justify-content:center}
+.tq-q{margin:0;animation:tqIn .55s cubic-bezier(.22,1,.36,1)}
+@keyframes tqIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tq-mark{display:block;font-family:'Assistant', sans-serif;font-size:96px;line-height:.6;height:44px;color:#015CFD;opacity:.85}
+.tq-txt{font-size:clamp(21px,2.5vw,30px);font-weight:700;line-height:1.55;color:#00164D;letter-spacing:-.01em;margin:0 auto;max-width:820px}
+.tq-q footer{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:22px}
+.tq-name{font-size:18px;font-weight:900;color:#00164D}
+.tq-meta{font-size:14.5px;color:#6B7280}
+.tq-meta a{color:#015CFD;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tq-stars{color:#F5B301;letter-spacing:2px;font-size:15px}
+.tq-bars{display:flex;justify-content:center;gap:8px;margin:28px auto 0}
+.tq-bar{width:44px;height:4px;border-radius:4px;background:rgba(1,92,253,.15);overflow:hidden}
+.tq-bar i{display:block;height:100%;width:0;background:#015CFD;border-radius:4px}
+.tq-bar.is-done i{width:100%}
+.tq-bar.is-on i{animation:tqBar 6.5s linear forwards}
+.tq.is-paused .tq-bar.is-on i{animation-play-state:paused}
+.tq.is-static .tq-bar.is-on i{animation:none;width:100%}
+@keyframes tqBar{to{width:100%}}
+.tq-pwrap{margin-top:34px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.tq-pwrap .tq-people{margin:0!important;padding:8px 0 10px!important;display:flex;gap:12px;overflow:visible!important;width:max-content;justify-content:flex-start!important;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.tq-people li{flex:none}
+.tq-p{transition:opacity .35s,background .35s,transform .45s cubic-bezier(.22,1,.36,1)}
+.tq-p.is-on{transform:scale(1.12)}
+.tq-p.is-on .tq-av{animation:tqSpin .8s cubic-bezier(.22,1,.36,1)}
+@keyframes tqSpin{from{transform:rotateY(-180deg)}to{transform:none}}
+.tq-people::-webkit-scrollbar{display:none}
+.tq-p{display:flex;flex-direction:column;align-items:center;gap:8px;width:112px;background:none;border:none;padding:10px 4px;border-radius:16px;cursor:pointer;font-family:inherit;opacity:.55;transition:opacity .25s,background .25s}
+.tq-p:hover,.tq-p.is-on{opacity:1}
+.tq-p.is-on{background:rgba(1,92,253,.06)}
+.tq-p:focus-visible{outline:3px solid #009AFE;outline-offset:2px}
+.tq-av{width:62px;height:62px;border-radius:50%;background:#fff;border:2px solid rgba(1,92,253,.18);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.tq-p.is-on .tq-av{border-color:#015CFD;box-shadow:0 8px 20px rgba(1,92,253,.2)}
+.tq-av img{width:78%;height:78%;object-fit:contain}
+.tq-letter{font-size:22px;font-weight:900;color:#015CFD}
+.tq-pn{display:flex;flex-direction:column;line-height:1.25}
+.tq-pn b{font-size:13.5px;color:#00164D}
+.tq-pn small{font-size:11.5px;color:#6B7280}
+@media(max-width:820px){.tq-people{justify-content:flex-start;padding-left:calc(50% - 56px);padding-right:calc(50% - 56px)}.tq-stage{min-height:300px}.tq-mark{font-size:80px}}
+.hero-stack{margin:0 0 18px;display:flex;flex-direction:column;align-items:flex-start;direction:ltr;font-size:clamp(40px,5vw,74px);font-weight:900;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+html[dir=rtl] .hero-stack,.hero-stack{align-items:flex-end}
+.hero-stack span{display:block;overflow:hidden;padding:.04em 0}
+.hero-stack b{display:block;font-weight:inherit;background:linear-gradient(135deg,#00164D 20%,#015CFD 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transform:translateY(110%);animation:heroLine 1s cubic-bezier(.22,1,.36,1) forwards}
+.hero-stack span:nth-child(2) b{animation-delay:.15s;background:linear-gradient(135deg,#015CFD,#009AFE);-webkit-background-clip:text;background-clip:text}
+.hero-stack span:nth-child(3) b{animation-delay:.3s}
+@keyframes heroLine{to{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-stack b{animation:none;transform:none}}
+.hero .hero-title{font-size:clamp(28px,3.6vw,44px)}
+.hero-sign{display:block;margin-top:14px;font-size:14px;font-weight:800;color:#015CFD}
+
+
+/* ── CLIENT LOGO GRID ── */
+.cl-sec{padding:90px 0 100px;background:#fff}
+.cl-h{display:flex;align-items:center;justify-content:center;gap:24px;margin:0 auto 54px;max-width:1160px;font-size:clamp(20px,1.8vw,26px);font-weight:800;color:#00164D}
+.cl-h::before,.cl-h::after{content:"";flex:1;height:1.5px;background:rgba(1,92,253,.2);transform:scaleX(0);transition:transform 1.4s cubic-bezier(.65,0,.35,1)}
+.cl-h::before{transform-origin:left}.cl-h::after{transform-origin:right}
+.cl-sec.is-in .cl-h::before,.cl-sec.is-in .cl-h::after{transform:scaleX(1)}
+.cl-grid{position:relative;display:grid;grid-template-columns:repeat(6,1fr);max-width:1160px;margin:0 auto;border-top:1.5px solid rgba(1,92,253,.14)}
+.cl-c{position:relative;height:clamp(120px,11vw,170px);overflow:hidden;border-bottom:1.5px solid rgba(1,92,253,.14)}
+.cl-c:not(:nth-child(6n+1)){border-right:1.5px solid rgba(1,92,253,.14)}
+.cl-c img{position:absolute;left:50%;top:50%;max-height:56%;max-width:72%;width:auto;height:auto;object-fit:contain;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.cl-sec.is-in .cl-c img.on{opacity:.9;transform:translate(-50%,-50%) scale(1);transition-delay:calc(.2s + var(--i,0)*.05s)}
+.cl-c img.on{transition-delay:0s}
+.cl-c img.out{opacity:0;transform:translate(-50%,-50%) scale(1.06);transition-delay:0s}
+.cl-c:hover img.on{opacity:1}
+.cl-more{text-align:center;margin-top:30px;font-size:16px;font-weight:700;color:#4B5563}
+@media(max-width:900px){.cl-grid{grid-template-columns:repeat(3,1fr)}.cl-c:not(:nth-child(6n+1)){border-right:none}.cl-c:not(:nth-child(3n+1)){border-right:1.5px solid rgba(1,92,253,.14)}}
+@media(max-width:520px){.cl-grid{grid-template-columns:repeat(2,1fr)}.cl-c:not(:nth-child(3n+1)){border-right:none}.cl-c:nth-child(2n){border-right:1.5px solid rgba(1,92,253,.14)}.cl-sec{padding:64px 0}}
+.tool-ic[style*="7F54B3"] svg{width:44px;height:44px}
+.mob-social{display:flex;justify-content:center;gap:12px}
+.mob-social a{width:42px;height:42px;border-radius:50%;display:flex!important;align-items:center;justify-content:center;background:#EEF4FF;border:1.5px solid rgba(1,92,253,.18);color:#015CFD!important}
+.mob-social a:hover{background:#015CFD;color:#fff!important}
+.mob-social svg{width:18px;height:18px;color:inherit!important}
 </style>
 </head>
 <body>
@@ -497,7 +684,7 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
 <!-- HEADER -->
 <header class="header" id="header">
  <div class="container header-inner">
- <button class="hamburger" id="hamburger" aria-label="תפריט"><span></span><span></span></button>
+ <button class="hamburger" id="hamburger" aria-label="פתיחת תפריט"><span></span><span></span><span></span><span></span></button>
  <div class="header-logo-nav">
  <a href="/" class="logo"><img src="images/ombee-logo.webp" alt="OMBee Studio"/></a>
  <nav class="nav">
@@ -507,9 +694,16 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  <a href="solutions.html" class="nav-link nav-link-drop">פתרונות <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
  <div class="dropdown-menu">
  <div class="dropdown-header">איך אוכל לעזור לך?</div>
+ <a href="graphic-design.html" class="dropdown-item">
+ <div class="dropdown-icon" style="color:#015CFD"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+ <div><strong>עיצוב גרפי ו-UI/UX</strong><span>לוגו, מיתוג ועיצוב לדיגיטל ולדפוס</span></div>
+ </a>
+ <a href="ux-planning.html" class="dropdown-item">
+ <div class="dropdown-icon" style="color:#0D9488"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18M8 8v13M11 12h6M11 15.5h4"/></svg></div>
+ <div><strong>אפיון</strong><span>תוכנית לפני עיצוב ופיתוח</span></div>
+ </a>
  <a href="website-design.html" class="dropdown-item">
- <div class="dropdown-icon">
- <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+ <div class="dropdown-icon" style="color:#7C3AED"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M9.3 14.5l1.5-5h.4l1.5 5M9.8 13h2.4M14.6 9.5v5" stroke-width="1.5"/></svg>
  </div>
  <div>
  <strong>בניית אתרים</strong>
@@ -517,8 +711,7 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  </div>
  </a>
  <a href="website-redesign.html" class="dropdown-item">
- <div class="dropdown-icon">
- <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+ <div class="dropdown-icon" style="color:#0891B2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
  </div>
  <div>
  <strong>שיפוץ אתר</strong>
@@ -526,8 +719,7 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  </div>
  </a>
  <a href="app-design.html" class="dropdown-item">
- <div class="dropdown-icon">
- <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg>
+ <div class="dropdown-icon" style="color:#015CFD"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
  </div>
  <div>
  <strong>עיצוב אפליקציה</strong>
@@ -535,15 +727,15 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  </div>
  </a>
  <a href="web-accessibility.html" class="dropdown-item">
- <div class="dropdown-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M5 9l7 1.5L19 9M12 10.5V15l-3 6M12 15l3 6"/></svg></div>
+ <div class="dropdown-icon" style="color:#16A34A"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="3.8" r="2.2"/><path d="M20.5 8.7c-2.6.7-5.5 1.1-8.5 1.1s-5.9-.4-8.5-1.1c-.5-.1-1 .2-1.1.7-.1.5.2 1 .7 1.1 2.3.6 4.7 1 7.2 1.1v3.6L7.5 21c-.2.5 0 1.1.5 1.3.5.2 1.1 0 1.3-.5L11.7 16h.6l2.4 5.8c.2.5.8.7 1.3.5.5-.2.7-.8.5-1.3L13.7 15v-3.5c2.5-.1 4.9-.5 7.2-1.1.5-.1.8-.6.7-1.1-.1-.5-.6-.8-1.1-.7z"/></svg></div>
  <div><strong>נגישות אתרים</strong><span>הנגשה לפי התקן ותו נגישות</span></div>
  </a>
  <a href="maintenance-support.html" class="dropdown-item">
- <div class="dropdown-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
+ <div class="dropdown-icon" style="color:#6D28D9"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
  <div><strong>תחזוקה ותמיכה</strong><span>עדכונים, אבטחה וגיבויים</span></div>
  </a>
  <a href="website-quiz.html" class="dropdown-item">
- <div class="dropdown-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l1.5 1.5L13.5 9.5M9 16.5h6"/></svg></div>
+ <div class="dropdown-icon" style="color:#EA580C"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l1.5 1.5L13.5 9.5M9 16.5h6"/></svg></div>
  <div><strong>שאלון התאמת אתר</strong><span>איזה אתר מתאים לך?</span></div>
  </a>
  </div>
@@ -559,29 +751,40 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
 </header>
 
 <div class="mob-overlay" id="mobOverlay"></div>
-<div class="mob-menu" id="mobileMenu">
+<div class="mob-menu" id="mobileMenu" role="dialog" aria-label="תפריט ניווט">
  <div class="mob-head">
- <a href="/" class="mob-logo" aria-label="דף הבית"><img src="images/ombee-logo.webp" alt="OMBee"/></a>
- <button class="mob-close" id="mobClose" aria-label="סגירת תפריט">✕</button>
+ <a href="index.html" class="mob-logo" aria-label="דף הבית"><img src="images/ombee-logo.webp" alt="OMBee"/></a>
+ <a href="mailto:helloombee@gmail.com" class="mob-mail" aria-label="שליחת מייל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+ <button class="mob-close" id="mobClose" aria-label="סגירת תפריט"><span class="mob-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
  </div>
  <ul>
- <li><a href="about.html" class="mob-link">אודותיי</a></li>
+ <li><a href="about.html" class="mob-link"><span class="mob-t">אודותיי</span><span class="mob-s">[הסיפור שלי]</span></a></li>
  <li class="mob-dropdown">
- <div class="mob-link mob-link-drop"><a href="solutions.html" class="mob-drop-label">פתרונות</a><button type="button" class="mob-drop-btn" id="mobSolutionsToggle" aria-expanded="false" aria-controls="mobSubmenu" aria-label="פתיחת רשימת הפתרונות"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+ <div class="mob-link mob-link-drop"><a href="solutions.html" class="mob-drop-label"><span class="mob-t">פתרונות</span><span class="mob-s">[לעסק שלך]</span></a><button type="button" class="mob-drop-btn" id="mobSolutionsToggle" aria-expanded="false" aria-controls="mobSubmenu" aria-label="פתיחת רשימת הפתרונות"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
  <ul class="mob-submenu" id="mobSubmenu">
- <li><a href="website-design.html" class="mob-link mob-sub-link"><span class="mob-sub-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>בניית אתרים</a></li>
- <li><a href="website-redesign.html" class="mob-link mob-sub-link"><span class="mob-sub-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>שיפוץ אתר</a></li>
- <li><a href="app-design.html" class="mob-link mob-sub-link"><span class="mob-sub-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg></span>עיצוב אפליקציה</a></li>
- <li><a href="web-accessibility.html" class="mob-link mob-sub-link"><span class="mob-sub-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M5 9l7 1.5L19 9M12 10.5V15l-3 6M12 15l3 6"/></svg></span>נגישות אתרים</a></li>
- <li><a href="maintenance-support.html" class="mob-link mob-sub-link"><span class="mob-sub-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>תחזוקה ותמיכה</a></li>
- <li><a href="website-quiz.html" class="mob-link mob-sub-link"><span class="mob-sub-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l1.5 1.5L13.5 9.5M9 16.5h6"/></svg></span>שאלון התאמת אתר</a></li>
+ <li><a href="graphic-design.html" class="mob-link mob-sub-link"><span class="mob-sub-icon" style="color:#015CFD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>עיצוב גרפי ו-UI/UX</a></li>
+ <li><a href="ux-planning.html" class="mob-link mob-sub-link"><span class="mob-sub-icon" style="color:#0D9488"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18M8 8v13M11 12h6M11 15.5h4"/></svg></span>אפיון אתרים ומערכות</a></li>
+ <li><a href="website-design.html" class="mob-link mob-sub-link"><span class="mob-sub-icon" style="color:#7C3AED"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M9.3 14.5l1.5-5h.4l1.5 5M9.8 13h2.4M14.6 9.5v5" stroke-width="1.5"/></svg></span>בניית אתרים</a></li>
+ <li><a href="website-redesign.html" class="mob-link mob-sub-link"><span class="mob-sub-icon" style="color:#0891B2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>שיפוץ אתר</a></li>
+ <li><a href="app-design.html" class="mob-link mob-sub-link"><span class="mob-sub-icon" style="color:#015CFD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>עיצוב אפליקציה</a></li>
+ <li><a href="web-accessibility.html" class="mob-link mob-sub-link"><span class="mob-sub-icon" style="color:#16A34A"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="3.8" r="2.2"/><path d="M20.5 8.7c-2.6.7-5.5 1.1-8.5 1.1s-5.9-.4-8.5-1.1c-.5-.1-1 .2-1.1.7-.1.5.2 1 .7 1.1 2.3.6 4.7 1 7.2 1.1v3.6L7.5 21c-.2.5 0 1.1.5 1.3.5.2 1.1 0 1.3-.5L11.7 16h.6l2.4 5.8c.2.5.8.7 1.3.5.5-.2.7-.8.5-1.3L13.7 15v-3.5c2.5-.1 4.9-.5 7.2-1.1.5-.1.8-.6.7-1.1-.1-.5-.6-.8-1.1-.7z"/></svg></span>נגישות אתרים</a></li>
+ <li><a href="maintenance-support.html" class="mob-link mob-sub-link"><span class="mob-sub-icon" style="color:#6D28D9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>תחזוקה ותמיכה</a></li>
+ <li><a href="website-quiz.html" class="mob-link mob-sub-link"><span class="mob-sub-icon" style="color:#EA580C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l1.5 1.5L13.5 9.5M9 16.5h6"/></svg></span>שאלון התאמת אתר</a></li>
  </ul>
  </li>
- <li><a href="services.html" class="mob-link">שירותים</a></li>
- <li><a href="portfolio.html" class="mob-link">עבודות</a></li>
- <li><a href="clients.html" class="mob-link">לקוחות</a></li>
- <li><a href="contact.html" class="mob-link mob-cta">יצירת קשר <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-inline-start:6px;transform:scaleX(-1)"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a></li>
+ <li><a href="services.html" class="mob-link"><span class="mob-t">שירותים</span><span class="mob-s">[מה אני עושה]</span></a></li>
+ <li><a href="portfolio.html" class="mob-link"><span class="mob-t">עבודות</span><span class="mob-s">[תיק עבודות]</span></a></li>
+ <li><a href="clients.html" class="mob-link"><span class="mob-t">לקוחות</span><span class="mob-s">[לקוחות והמלצות]</span></a></li>
+ <li><a href="contact.html" class="mob-link"><span class="mob-t">יצירת קשר</span><span class="mob-s">[בואו נדבר]</span></a></li>
  </ul>
+ <div class="mob-foot">
+ <div class="mob-foot-row">
+ <a href="https://wa.me/972523777468" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+ <a href="tel:0523777468"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.8 2z"/></svg>052-377-7468</a>
+ </div>
+ <a href="mailto:helloombee@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span class="mob-mail-l">helloombee@gmail.com</span></a>
+ <div class="mob-social"><a href="https://www.facebook.com/ombee.ux.ui" target="_blank" rel="noopener" aria-label="פייסבוק"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/ombee.ux.ui" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://www.linkedin.com/in/ombeegrapicsdesignanduxui" target="_blank" rel="noopener" aria-label="לינקדאין"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
+ </div>
 </div>
 
 <!-- HERO -->
@@ -590,9 +793,11 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  <div class="hero-glow"></div>
  <div class="hero-glow2"></div>
  <div class="container hero-inner">
+ <div class="hero-photo reveal"><img src="images/ben-eliyahu.webp" alt="עמרי בן אליהו, מעצב גרפי ו-UI/UX" fetchpriority="high" decoding="async"/><span class="hero-photo-tag">עמרי בן אליהו · OMBee</span></div>
  <div>
- <h1 class="hero-title reveal">עיצוב <span class="cy">שמדבר</span> <span class="out">בשפתך</span></h1>
- <p class="hero-sub reveal">סטודיו OMBee לעיצוב גרפי ו-UI/UX, בהובלת עמרי בן אליהו מאז 2014.<br/>לוגו ומיתוג עסקי, אפיון ועיצוב אתרים ואפליקציות, ובניית אתרים עם AI.<br/>מוזמנים ליצור איתי קשר, ונתחיל לעבוד יחד.</p>
+ <p class="hero-stack" lang="en" aria-hidden="true"><span><b>Branding</b></span><span><b>UI UX</b></span><span><b>Web Design</b></span></p>
+ <h1 class="sr-only">OMBee — מיתוג, עיצוב UI/UX ובניית אתרים, בהובלת עמרי בן אליהו</h1>
+ <p class="hero-sub reveal">אמרו לך פעם שמגיע לעסק שלך משהו שמרגיש בדיוק כמוהו? עם הסטייל, הערכים והקול שלו — משהו שתתגאה להראות. אז הנה: מגיע לך מותג ונכס דיגיטלי משלך.<br/>אני אעצב ואבנה לך מיתוג ואתר שמתאימים לך ולקהל שלך, ויביאו אליך את הלקוחות הנכונים.<span class="hero-sign">עמרי בן אליהו · סטודיו OMBee · מאז 2014</span></p>
  <div class="hero-row reveal">
  <div class="hero-actions">
  <a href="portfolio.html" class="btn btn-cy">צפייה בעבודות</a>
@@ -608,57 +813,169 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap">
- <div class="marquee-track">
- <img loading="lazy" decoding="async" src="images/agrosoft-logo.webp?v=3" alt="Agrosoft"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/DJ%20Or%20Baumstein.webp" alt="DJ Or Baumstein"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/Good%20chocolate.webp?v=3" alt="Good chocolate"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/Hofit%20Dala.webp?v=2" alt="Hofit Dala"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/NimrodGrisaru_Logo%20HEW.webp" alt="Nimrod Grisaru"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/oren-logo.webp" alt="Oren"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/jewelry_Lian.webp" alt="Lian"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/colorful%20heart.webp" alt="Shay Reshef"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/These%20curtains.webp" alt="These Curtains"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/Gold%20Finance%20-%20Logo.webp" alt="גולד פתרונות הגשה"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/logo-domli.webp" alt="דומלי"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/shave-kesef-logo.webp" alt="שווה כסף"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/Nitzanei_Modiin_Logo.webp" alt="ניצני מודיעין"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/ziva-logo.webp" alt="זיוה"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/buzz-cycle-logo.webp" alt="מחזור באזז"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/hemdat-hadarom-logo.webp" alt="אגודת הסטודנטים חמדת הדרום"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/origin-of-music-logo.webp" alt="מקור המוזיקה"/><span class="sep">✦</span><img loading="lazy" decoding="async" src="images/Social%20partnership_Logo.webp" alt="שותפות חברתית"/><span class="sep">✦</span>
- <img loading="lazy" decoding="async" src="images/agrosoft-logo.webp?v=3" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/DJ%20Or%20Baumstein.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Good%20chocolate.webp?v=3" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Hofit%20Dala.webp?v=2" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/NimrodGrisaru_Logo%20HEW.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/oren-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/jewelry_Lian.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/colorful%20heart.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/These%20curtains.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Gold%20Finance%20-%20Logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/logo-domli.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/shave-kesef-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Nitzanei_Modiin_Logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/ziva-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/buzz-cycle-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/hemdat-hadarom-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/origin-of-music-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Social%20partnership_Logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span>
- <img loading="lazy" decoding="async" src="images/agrosoft-logo.webp?v=3" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/DJ%20Or%20Baumstein.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Good%20chocolate.webp?v=3" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Hofit%20Dala.webp?v=2" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/NimrodGrisaru_Logo%20HEW.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/oren-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/jewelry_Lian.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/colorful%20heart.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/These%20curtains.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Gold%20Finance%20-%20Logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/logo-domli.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/shave-kesef-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Nitzanei_Modiin_Logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/ziva-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/buzz-cycle-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/hemdat-hadarom-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/origin-of-music-logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span><img loading="lazy" decoding="async" src="images/Social%20partnership_Logo.webp" alt="" aria-hidden="true"/><span class="sep" aria-hidden="true">✦</span>
+<!-- CLIENT LOGOS -->
+<section class="cl-sec" id="clGridSec">
+ <div class="container">
+ <h2 class="cl-h"><span>לקוחות שיצרתי עבורם</span></h2>
+ <div class="cl-grid" id="clGrid" data-logos='[["images/agrosoft-logo.webp?v=3","Agrosoft"],["images/ruth-shai-logo.webp","רותי ושי בן אליהו"],["images/sapir-kitchen-logo.webp","המטבח של ספיר"],["images/colorful%20heart.webp","Shay Reshef"],["images/DJ%20Or%20Baumstein.webp","DJ Or Baumstein"],["images/Good%20chocolate.webp?v=3","Good chocolate"],["images/jewelry_Lian.webp","Lian"],["images/NimrodGrisaru_Logo%20HEW.webp","Nimrod Grisaru"],["images/oren-logo.webp","Oren"],["images/Nitzanei_Modiin_Logo.webp","ניצני מודיעין"],["images/ziva-logo.webp","זיוה"],["images/These%20curtains.webp","These Curtains"],["images/Gold%20Finance%20-%20Logo.webp","גולד פתרונות הגשה"],["images/logo-domli.webp","דומלי"],["images/shave-kesef-logo.webp","שווה כסף"],["images/buzz-cycle-logo.webp","מחזור באזז"],["images/hemdat-hadarom-logo.webp","אגודת הסטודנטים חמדת הדרום"],["images/origin-of-music-logo.webp","מקור המוזיקה"],["images/Social%20partnership_Logo.webp","שותפות חברתית"]]'>
+ <div class="cl-c" style="--i:0"><img class="on" src="images/agrosoft-logo.webp?v=3" alt="Agrosoft" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:1"><img class="on" src="images/ruth-shai-logo.webp" alt="רותי ושי בן אליהו" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:2"><img class="on" src="images/sapir-kitchen-logo.webp" alt="המטבח של ספיר" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:3"><img class="on" src="images/colorful%20heart.webp" alt="Shay Reshef" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:4"><img class="on" src="images/DJ%20Or%20Baumstein.webp" alt="DJ Or Baumstein" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:5"><img class="on" src="images/Good%20chocolate.webp?v=3" alt="Good chocolate" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:6"><img class="on" src="images/jewelry_Lian.webp" alt="Lian" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:7"><img class="on" src="images/NimrodGrisaru_Logo%20HEW.webp" alt="Nimrod Grisaru" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:8"><img class="on" src="images/oren-logo.webp" alt="Oren" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:9"><img class="on" src="images/Nitzanei_Modiin_Logo.webp" alt="ניצני מודיעין" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:10"><img class="on" src="images/ziva-logo.webp" alt="זיוה" loading="lazy" decoding="async"/></div>
+ <div class="cl-c" style="--i:11"><img class="on" src="images/These%20curtains.webp" alt="These Curtains" loading="lazy" decoding="async"/></div>
  </div>
-</div>
+ <p class="cl-more">ועוד 7+ עסקים וארגונים שעבדתי איתם</p>
+ </div>
+</section>
+
+<script>
+(function () {
+  var sec = document.getElementById('clGridSec'), grid = document.getElementById('clGrid'); if (!grid) return;
+  var all = JSON.parse(grid.getAttribute('data-logos')), cells = grid.querySelectorAll('.cl-c');
+  var shown = [].map.call(cells, function (c, i) { return i; }), next = cells.length, last = -1, timer = null;
+  function swap() {
+    if (all.length <= cells.length) return;
+    var k; do { k = Math.floor(Math.random() * cells.length); } while (k === last); last = k;
+    var cell = cells[k], old = cell.querySelector('img.on'), item = all[next % all.length];
+    var hidden = shown[k]; shown[k] = next % all.length; next = (next + 1) % all.length;
+    while (shown.indexOf(next % all.length) > -1) next = (next + 1) % all.length;
+    var img = new Image(); img.alt = item[1]; img.decoding = 'async'; img.src = item[0];
+    cell.appendChild(img);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { img.className = 'on'; if (old) old.className = 'out'; }); });
+    setTimeout(function () { if (old && old.parentNode) old.parentNode.removeChild(old); }, 1200);
+  }
+  function start() { if (!timer) timer = setInterval(swap, 2600); }
+  function stop() { clearInterval(timer); timer = null; }
+  grid.addEventListener('mouseenter', stop); grid.addEventListener('mouseleave', start);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { sec.classList.add('is-in'); start(); } else stop(); }, { threshold: .25 });
+    io.observe(sec);
+  } else { sec.classList.add('is-in'); start(); }
+})();
+</script>
+
+<!-- STATS -->
+<section class="stats-band" id="stats" aria-label="OMBee במספרים">
+ <div class="container stats-row">
+ <div class="st-c"><svg class="st-ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 6 21l26 13 26-13z"/><path d="M6 32l26 13 26-13"/><path d="M6 43l26 13 26-13"/></svg><div class="st-t"><div class="st-n"><span data-to="120">120</span><i>+</i></div><div class="st-l">פרויקטים</div></div></div>
+ <div class="st-c"><svg class="st-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22"/><path d="M32 20v14l10 6"/><path d="M24 6h16"/></svg><div class="st-t"><div class="st-n"><span data-to="12">12</span><i>+</i></div><div class="st-l">שנות ניסיון</div></div></div>
+ <div class="st-c"><svg class="st-ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31z"/></svg><div class="st-t"><div class="st-n"><span data-to="98">98</span><i>%</i></div><div class="st-l">שביעות רצון</div></div></div>
+ <div class="st-c"><svg class="st-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="20" height="20" rx="4"/><rect x="36" y="8" width="20" height="20" rx="4"/><rect x="8" y="36" width="20" height="20" rx="4"/><circle cx="46" cy="46" r="10"/></svg><div class="st-t"><div class="st-n"><span data-to="7">7</span></div><div class="st-l">תחומי שירות</div></div></div>
+ </div>
+</section>
+
+<script>
+(function(){var band=document.getElementById("stats");if(!band)return;var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function run(){band.classList.add("is-in");band.querySelectorAll("[data-to]").forEach(function(el){var to=+el.getAttribute("data-to"),t0=null;el.textContent="0";function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});}
+function watch(){if(!("IntersectionObserver" in window)){run();return;}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){run();io.disconnect();}},{threshold:.35});io.observe(band);}
+var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||!document.body.contains(sp))return true;var cs=getComputedStyle(sp);return cs.display==="none"||cs.visibility==="hidden"||+cs.opacity<.05;}
+(function wait(){if(ready()||Date.now()-t0>3000){setTimeout(watch,150);}else{setTimeout(wait,100);}})();})();
+</script>
 
 <!-- SERVICES -->
 <section class="services section" id="services">
  <div class="container">
  <div class="section-header reveal">
- <p class="eyebrow">מה אני עושה</p>
- <h2 class="section-title">חמישה תחומים, <span class="title-out">תוצאה מושלמת</span></h2>
+ <p class="script-word" lang="en" aria-hidden="true">Services</p>
+ <h2 class="section-title">מה אני <span class="title-out">יודע ליצור</span></h2>
+ <p class="cr-sub">מהאפיון הראשון, דרך העיצוב והבנייה, ועד הליווי אחרי ההשקה — כל מה שהעסק שלך צריך, במקום אחד.</p>
  </div>
- <div class="svc-grid svc-grid-mini">
- <a href="graphic-design.html" class="svc-mini reveal">
- <div class="svc-mini-head"><span class="svc-mini-ico c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>עיצוב גרפי ו־UI/UX</h3></div>
- <p>עיצוב גרפי, ממשקי משתמש (UI/UX), מיתוג לעסקים ועיצובים לדיגיטל ולדפוס.</p>
- </a>
- <a href="website-design.html" class="svc-mini reveal">
- <div class="svc-mini-head"><span class="svc-mini-ico c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M9.3 14.5l1.5-5h.4l1.5 5M9.8 13h2.4M14.6 9.5v5" stroke-width="1.5"/></svg></span><h3>אתרי AI וחנויות אונליין</h3></div>
- <p>בניית אתרים חכמים ומתקדמים, כולל חנויות אינטרנטיות מבוססות AI, בהתאמה אישית לצורכי העסק.</p>
- </a>
- <a href="website-redesign.html" class="svc-mini reveal">
- <div class="svc-mini-head"><span class="svc-mini-ico c-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>שיפוץ אתר</h3></div>
- <p>רענון ועיצוב מחדש לאתר קיים — מראה מודרני, ביצועים טובים יותר והתאמה מלאה לכל מסך.</p>
- </a>
- <a href="web-accessibility.html" class="svc-mini reveal">
- <div class="svc-mini-head"><span class="svc-mini-ico c-green"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="3.8" r="2.2"/><path d="M20.5 8.7c-2.6.7-5.5 1.1-8.5 1.1s-5.9-.4-8.5-1.1c-.5-.1-1 .2-1.1.7-.1.5.2 1 .7 1.1 2.3.6 4.7 1 7.2 1.1v3.6L7.5 21c-.2.5 0 1.1.5 1.3.5.2 1.1 0 1.3-.5L11.7 16h.6l2.4 5.8c.2.5.8.7 1.3.5.5-.2.7-.8.5-1.3L13.7 15v-3.5c2.5-.1 4.9-.5 7.2-1.1.5-.1.8-.6.7-1.1-.1-.5-.6-.8-1.1-.7z"/></svg></span><h3>נגישות – תו נגישות</h3></div>
- <p>הנגשת אתרים לפי התקן, בדיקה, תיקונים והתאמות נגישות לשיפור חוויית המשתמש.</p>
- </a>
- <a href="maintenance-support.html" class="svc-mini reveal">
- <div class="svc-mini-head"><span class="svc-mini-ico c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><h3>תחזוקה ותמיכה</h3></div>
- <p>עדכונים, אבטחה, גיבויים וליווי שוטף כדי שהאתר ימשיך לעבוד חלק.</p>
- </a>
+ <div class="cr-grid">
+ <ul class="cr-list reveal" id="createList">
+ <li class="cr-row is-open" data-img="images/mockup-sapir-kitchen-2026.webp" data-alt="המטבח של ספיר — לוגו ומיתוג">
+ <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="true" aria-controls="crB0" id="crH0"><span class="cr-num">01</span><span class="cr-t">עיצוב גרפי ומיתוג</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
+ <div class="cr-body" id="crB0" role="region" aria-labelledby="crH0">
+ <p>לוגו וזהות מותגית שמספרים את הסיפור של העסק — מהסקיצה הראשונה ועד חוברת מותג, לדיגיטל ולדפוס.</p>
+ <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>לוגו</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>זהות מותגית</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>דפוס ודיגיטל</li></ul>
+ <a class="cr-link" href="graphic-design.html">לעבודות מיתוג ולפרטים</a>
  </div>
+ </li>
+ <li class="cr-row" data-img="images/Mockup_Agrosoft_AgroSmart%202026.webp" data-alt="AgroSmart — אפיון ועיצוב אפליקציה">
+ <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB1" id="crH1"><span class="cr-num">02</span><span class="cr-t">אפיון אתרים ומערכות</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
+ <div class="cr-body" id="crB1" role="region" aria-labelledby="crH1" hidden>
+ <p>לפני שמעצבים ובונים — ממפים יחד מסכים, תהליכים ומשתמשים, כדי שכולם ידברו על אותו דבר מהיום הראשון.</p>
+ <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>מחקר</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>מפת אתר</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Wireframes</li></ul>
+ <a class="cr-link" href="ux-planning.html">לפרטים על אפיון</a>
+ </div>
+ </li>
+ <li class="cr-row" data-img="images/mockup-web-new-agrosoft%202026.webp?v=5" data-alt="Agrosoft — בניית אתר">
+ <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB2" id="crH2"><span class="cr-num">03</span><span class="cr-t">בניית אתרים וחנויות אונליין</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
+ <div class="cr-body" id="crB2" role="region" aria-labelledby="crH2" hidden>
+ <p>אתר בעיצוב אישי, בלי תבניות — מעוצב ב-Figma, נבנה ב-AI ומותאם לכל מסך, כדי להביא לעסק פניות ולקוחות.</p>
+ <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>עיצוב ב-Figma</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>בנייה ב-AI</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>התאמה לכל מסך</li></ul>
+ <a class="cr-link" href="website-design.html">לפרטים על בניית אתרים</a>
+ </div>
+ </li>
+ <li class="cr-row" data-img="images/Mockup_Good%20chocolate%202026.webp" data-alt="Good Chocolate — אתר תדמית">
+ <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB3" id="crH3"><span class="cr-num">04</span><span class="cr-t">שיפוץ אתר קיים</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
+ <div class="cr-body" id="crB3" role="region" aria-labelledby="crH3" hidden>
+ <p>אתר שנראה ישן מאבד לקוחות. מחדשים את העיצוב, משפרים את המהירות ושומרים על התוכן והדירוג בגוגל.</p>
+ <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>עיצוב מחדש</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>מהירות</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>חוויית משתמש</li></ul>
+ <a class="cr-link" href="website-redesign.html">לפרטים על שיפוץ אתר</a>
+ </div>
+ </li>
+ <li class="cr-row" data-img="images/mockup-arava-heritage-2026.webp" data-alt="רותי ושי בן אליהו — אתר מורשת">
+ <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB4" id="crH4"><span class="cr-num">05</span><span class="cr-t">נגישות אתרים</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
+ <div class="cr-body" id="crB4" role="region" aria-labelledby="crH4" hidden>
+ <p>הנגשה לפי התקן הישראלי ת"י 5568 — בדיקה, תיקונים, תו נגישות והצהרת נגישות, כדי שכל גולש יוכל להשתמש באתר.</p>
+ <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ת"י 5568</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>תו נגישות</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>הצהרת נגישות</li></ul>
+ <a class="cr-link" href="web-accessibility.html">לפרטים על נגישות</a>
+ </div>
+ </li>
+ <li class="cr-row" data-img="images/Mockup_Agrosoft_Service%20Calls%20System%202026.webp" data-alt="Agrosoft — מערכת קריאות שירות">
+ <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB5" id="crH5"><span class="cr-num">06</span><span class="cr-t">תחזוקה ותמיכה</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
+ <div class="cr-body" id="crB5" role="region" aria-labelledby="crH5" hidden>
+ <p>עדכונים, אבטחה, גיבויים וליווי שוטף — כדי שהאתר יישאר מהיר, בטוח ומעודכן, ואת/ה תתרכז/י בעסק.</p>
+ <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>עדכונים</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>אבטחה וגיבויים</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>תמיכה זמינה</li></ul>
+ <a class="cr-link" href="maintenance-support.html">לפרטים על תחזוקה</a>
+ </div>
+ </li>
+ </ul>
+ <div class="cr-media reveal" aria-hidden="true"><img id="createImg" src="images/mockup-sapir-kitchen-2026.webp" alt="" loading="lazy" decoding="async"/><span class="cr-cap" id="createCap">המטבח של ספיר — לוגו ומיתוג</span></div>
+ </div>
+ <p class="cr-quiz reveal">לא בטוח/ה מה מתאים לך? <a href="website-quiz.html">למילוי שאלון התאמת אתר</a></p>
  </div>
 </section>
+
+<script>
+(function () {
+  var list = document.getElementById('createList'), img = document.getElementById('createImg'), cap = document.getElementById('createCap');
+  if (!list) return;
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('.cr-head'); if (!b) return;
+    var row = b.closest('.cr-row'), open = row.classList.contains('is-open');
+    [].forEach.call(list.children, function (r) {
+      var on = r === row && !open;
+      r.classList.toggle('is-open', on);
+      r.querySelector('.cr-head').setAttribute('aria-expanded', on ? 'true' : 'false');
+      r.querySelector('.cr-body').hidden = !on;
+    });
+    if (!open && img) {
+      img.classList.add('is-swap');
+      setTimeout(function () { img.src = row.getAttribute('data-img'); cap.textContent = row.getAttribute('data-alt'); img.classList.remove('is-swap'); }, 180);
+    }
+  });
+})();
+</script>
 
 <!-- WORK -->
 <section class="work section" id="work">
  <div class="container">
  <div class="section-header reveal">
- <p class="eyebrow">פורטפוליו</p>
+ <p class="script-word" lang="en" aria-hidden="true">Portfolio</p>
  <h2 class="section-title">עבודות <span class="title-out">נבחרות</span></h2>
  </div>
  <div class="work-grid">
+ <a href="arava-heritage.html" class="wcard reveal"><div class="wcard-bg wcard-bg-11"></div><div class="wcat">אתר · UI/UX</div><div class="wcard-content"><div class="wtags"><span>אתר מורשת</span><span>UI/UX</span></div><h3>רותי ושי בן אליהו</h3></div></a>
+ <a href="sapir-kitchen.html" class="wcard reveal"><div class="wcard-bg wcard-bg-12"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>עיצוב לוגו</span><span>מיתוג</span></div><h3>המטבח של ספיר</h3></div></a>
  <a href="agrosoft.html" class="wcard reveal"><div class="wcard-bg wcard-bg-1"></div><div class="wcat">אתר · UI/UX</div><div class="wcard-content"><div class="wtags"><span>AI</span><span>Figma</span><span>UI/UX</span></div><h3>Agrosoft</h3></div></a>
- <a href="hofit-dala.html" class="wcard reveal"><div class="wcard-bg wcard-bg-2"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Hofit Dala</h3></div></a>
  <a href="yevulei-hakfar.html" class="wcard reveal"><div class="wcard-bg wcard-bg-3"></div><div class="wcat">e-Commerce</div><div class="wcard-content"><div class="wtags"><span>WooCommerce</span><span>UX</span></div><h3>WooCommerce</h3></div></a>
  <a href="oren-repairs.html" class="wcard reveal"><div class="wcard-bg wcard-bg-4"></div><div class="wcat">זהות מותגית</div><div class="wcard-content"><div class="wtags"><span>Brand</span><span>Print</span></div><h3>Oren Repairs</h3></div></a>
  <a href="agrotalk.html" class="wcard reveal"><div class="wcard-bg wcard-bg-5"></div><div class="wcat">אפליקציה · UX</div><div class="wcard-content"><div class="wtags"><span>App Design</span><span>Prototype</span><span>Figma</span></div><h3>AgroTalk</h3></div></a>
@@ -671,11 +988,31 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  </div>
 </section>
 
+<!-- TOOLS -->
+<section class="tools-sec" id="tools" aria-labelledby="toolsTitle">
+ <div class="container">
+ <div class="section-header reveal">
+ <p class="script-word" lang="en" aria-hidden="true">Daily Tools</p>
+ <h2 class="section-title" id="toolsTitle">הכלים שאני <span class="title-out">עובד איתם</span></h2>
+ <p class="tools-sub">כל יום — לעיצוב, לבנייה ולפתרון בעיות.</p>
+ </div>
+ <ul class="tools-grid reveal">
+ <li class="tool"><span class="tool-ic" style="--c:#A259FF" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span><span class="tool-txt"><strong lang="en">Figma</strong><span>עיצוב ממשקים ופרוטוטייפ</span></span></li>
+ <li class="tool"><span class="tool-ic" style="--c:#FF9A00" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg></span><span class="tool-txt"><strong lang="en">Illustrator</strong><span>לוגואים ואיורים</span></span></li>
+ <li class="tool"><span class="tool-ic" style="--c:#31A8FF" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg></span><span class="tool-txt"><strong lang="en">Photoshop</strong><span>עיבוד תמונה ומוקאפים</span></span></li>
+ <li class="tool"><span class="tool-ic" style="--c:#FF3366" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M4.25.3C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm11.31 5.13h2.03c.05-.01.09.03.1.07v9.54c0 .18.01.38.02.6.02.21.03.41.04.58 0 .07-.03.13-.1.16-.52.22-1.07.38-1.63.48-.5.09-1.02.14-1.54.14-.74.01-1.48-.14-2.15-.45-.63-.29-1.15-.77-1.51-1.36-.37-.61-.55-1.37-.55-2.28-.01-.74.18-1.47.55-2.11.38-.65.93-1.19 1.59-1.55.7-.39 1.54-.58 2.53-.58.05 0 .12 0 .21.01s.19.01.31.02V5.54c0-.07.03-.11.1-.11zm-8.93.86h1.95c.06-.01.12.03.13.1.01.01.01.02.01.03v10.26c0 .11-.05.16-.14.16H6.62c-.09 0-.13-.05-.13-.16V6.42c0-.09.05-.13.14-.13zm8.23 4.24c-.39 0-.78.08-1.13.26-.34.17-.63.42-.85.74-.22.32-.33.75-.33 1.27-.01.35.05.7.17 1.03.1.27.25.51.45.71.19.18.42.32.68.4.27.09.55.13.83.13.15 0 .29-.01.42-.02.13.01.25-.01.36-.05v-4.4c-.09-.02-.18-.04-.27-.05-.11-.01-.22-.02-.33-.02z"/></svg></span><span class="tool-txt"><strong lang="en">InDesign</strong><span>דפוס, קטלוגים ופליירים</span></span></li>
+ <li class="tool"><span class="tool-ic" style="--c:#D97757" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span class="tool-txt"><strong lang="en">Claude</strong><span>בנייה ופיתוח עם AI</span></span></li>
+ <li class="tool"><span class="tool-ic" style="--c:#7F54B3" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M.754 9.58a.754.754 0 00-.754.758v2.525c0 .42.339.758.758.758h3.135l1.431.799-.326-.799h2.373a.757.757 0 00.758-.758v-2.525a.757.757 0 00-.758-.758H.754zm2.709.445h.03c.065.001.124.023.179.067a.26.26 0 01.103.19.29.29 0 01-.033.16c-.13.239-.236.64-.322 1.199-.083.541-.114.965-.094 1.267a.392.392 0 01-.039.219.213.213 0 01-.176.12c-.086.006-.177-.034-.263-.124-.31-.316-.555-.788-.735-1.416-.216.425-.375.744-.478.957-.196.376-.363.568-.502.578-.09.007-.166-.069-.233-.228-.17-.436-.352-1.277-.548-2.524a.297.297 0 01.054-.222c.047-.064.116-.095.21-.102.169-.013.265.065.288.238.103.695.217 1.284.336 1.766l.727-1.387c.066-.126.15-.192.25-.199.146-.01.237.083.273.28.083.441.188.817.315 1.136.086-.844.233-1.453.44-1.828a.255.255 0 01.218-.147zm1.293.36c.056 0 .116.006.18.02.232.05.411.177.53.386.107.18.161.395.161.654 0 .343-.087.654-.26.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.158-.659c0-.342.085-.655.258-.937.202-.333.462-.498.78-.498zm2.084 0c.056 0 .116.006.18.02.236.05.411.177.53.386.107.18.16.395.16.654 0 .343-.086.654-.259.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.16-.659c0-.342.087-.655.26-.937.202-.333.462-.498.78-.498zm4.437.047c-.305 0-.546.102-.718.304-.173.203-.256.49-.256.856 0 .395.086.697.256.906.17.21.418.316.744.316.315 0 .559-.107.728-.316.17-.21.256-.504.256-.883s-.087-.673-.26-.879c-.176-.202-.424-.304-.75-.304zm-1.466.002a1.13 1.13 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.505.336.861.336.103 0 .22-.016.346-.052v-.54c-.117.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm12.414 0a1.135 1.135 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.506.336.861.336.103 0 .22-.016.346-.052v-.54c-.116.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm-9.598.06l-.29 2.264h.579l.156-1.559.395 1.559h.412l.379-1.555.164 1.555h.603l-.304-2.264h-.791l-.12.508c-.03.13-.06.264-.087.4l-.067.352a29.97 29.97 0 00-.258-1.26h-.771zm2.768 0l-.29 2.264h.579l.156-1.559.396 1.559h.412l.375-1.555.165 1.555h.603l-.305-2.264h-.789l-.119.508c-.03.13-.06.264-.086.4l-.066.352c-.063-.352-.15-.771-.26-1.26h-.771zm3.988 0v2.264h.611v-1.031h.012l.494 1.03h.645l-.489-1.019a.61.61 0 00.37-.552.598.598 0 00-.25-.506c-.167-.123-.394-.186-.68-.186h-.713zm3.377 0v2.264H24v-.483h-.63v-.414h.54v-.468h-.54v-.416h.626v-.483H22.76zm-4.793.004v2.264h1.24v-.483h-.627v-.416h.541v-.468h-.54v-.415h.622v-.482h-1.236zm2.025.432c.146.003.25.025.313.072.063.046.091.12.091.227 0 .156-.135.236-.404.24v-.54zm-15.22.011c-.104 0-.205.069-.301.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.016-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm2.083 0c-.103 0-.204.069-.3.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.013-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm4.428.006c.233 0 .354.218.354.66-.004.273-.038.46-.098.553a.293.293 0 01-.262.139.266.266 0 01-.242-.139c-.056-.093-.084-.28-.084-.562 0-.436.11-.65.332-.65Z"/></svg></span><span class="tool-txt"><strong lang="en">WooCommerce</strong><span>חנויות אונליין</span></span></li>
+ <li class="tool"><span class="tool-ic" style="--c:#F9AB00" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M22.84 2.9982v17.9987c.0086 1.6473-1.3197 2.9897-2.967 2.9984a2.9808 2.9808 0 01-.3677-.0208c-1.528-.226-2.6477-1.5558-2.6105-3.1V3.1204c-.0369-1.5458 1.0856-2.8762 2.6157-3.1 1.6361-.1915 3.1178.9796 3.3093 2.6158.014.1201.0208.241.0202.3619zM4.1326 18.0548c-1.6417 0-2.9726 1.331-2.9726 2.9726C1.16 22.6691 2.4909 24 4.1326 24s2.9726-1.3309 2.9726-2.9726-1.331-2.9726-2.9726-2.9726zm7.8728-9.0098c-.0171 0-.0342 0-.0513.0003-1.6495.0904-2.9293 1.474-2.891 3.1256v7.9846c0 2.167.9535 3.4825 2.3505 3.763 1.6118.3266 3.1832-.7152 3.5098-2.327.04-.1974.06-.3983.0593-.5998v-8.9585c.003-1.6474-1.33-2.9852-2.9773-2.9882z"/></svg></span><span class="tool-txt"><strong lang="en">Google Analytics</strong><span>מדידה ושיפור</span></span></li>
+ </ul>
+ </div>
+</section>
+
 <!-- PROCESS -->
 <section class="process section" id="process">
  <div class="container">
  <div class="section-header reveal">
- <p class="eyebrow">איך זה עובד</p>
+ <p class="script-word" lang="en" aria-hidden="true">Process</p>
  <h2 class="section-title">תהליך ברור, <span class="title-out">תוצאה מדויקת</span></h2>
  </div>
  <div class="process-grid">
@@ -697,7 +1034,7 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  <div class="about-badge"><span class="about-badge-y">2014</span><span class="about-badge-l">שנת הקמה</span></div>
  </div>
  <div class="about-content reveal">
- <p class="eyebrow">אודותיי</p>
+ <p class="script-word" lang="en" aria-hidden="true">About</p>
  <h2 class="section-title">היי, אני עמרי — <span class="title-out">המעצב שישנה</span> את המותג שלך</h2>
  <p class="about-txt">סטודיו OMBee הוקם בשנת 2014 ע"י עמרי בן אליהו.</p>
  <p class="about-txt">עיצוב לוגו, מיתוג עסקי, אפיון אתרים ואפליקציות, ובניית אתרים במערכת AI.</p>
@@ -714,38 +1051,100 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  </div>
 </section>
 
+<!-- PROMISE -->
+<section class="promise-sec" id="promise">
+ <div class="container">
+ <p class="promise-txt reveal">אני <img class="promise-pill" src="images/ben-eliyahu.webp" alt="" aria-hidden="true"/> לא נעלם אחרי ההשקה.<span class="promise-soft"> יש שאלה? אני זמין בוואטסאפ, בטלפון ובמייל — כי אתר טוב הוא תחילתו של שיתוף פעולה, לא הסוף שלו.</span></p>
+ <a href="#clients" class="promise-link reveal">לקריאת ההמלצות של הלקוחות שלי</a>
+ </div>
+</section>
+
 <!-- TESTIMONIALS -->
 <section class="clients section" id="clients">
  <div class="container">
  <div class="section-header reveal">
- <h2 class="section-title"><span class="title-out">המלצות</span></h2>
+ <p class="script-word" lang="en" aria-hidden="true">Testimonials</p>
+ <h2 class="section-title">לקוחות מספרים <span class="title-out">על עבודה איתי</span></h2>
  </div>
- <!-- Google reviews replace the testimonials below once loaded (js/google-reviews.js) -->
- <div id="googleReviews" data-replace=".clients .testi"></div>
- <div class="testi reveal">
- <div class="t-track" id="testimonialTrack">
- <div class="t-card"><div class="t-quote">"</div><p class="t-text">עמרי הוא עובד שלנו אבל הוא גם המעצב שלנו — הוא עיצב עבורנו את הלוגו ואת השפה הגרפית החדשה של החברה.</p><div class="t-foot"><div class="t-av">A</div><div><strong>Agrosoft Ltd</strong><span>לקוח</span></div><div class="t-stars">★★★★★</div></div></div>
- <div class="t-card"><div class="t-quote">"</div><p class="t-text">בעקבות רעיון שעלה לעמרי עבור הלוגו שלי, הוא היה סבלני אליי ונתן לי לוגו ומיתוג מלא שאני מאוד מרוצה ממנו.</p><div class="t-foot"><div class="t-av">S</div><div><strong>Shay Reshef</strong><span>לקוח</span></div><div class="t-stars">★★★★★</div></div></div>
- <div class="t-card"><div class="t-quote">"</div><p class="t-text">עמרי מקצועי ויצירתי. עיצב לי אתר ולוגו ברמה גבוהה מאוד. ממליצה בחום לכל מי שצריך עיצוב מקצועי.</p><div class="t-foot"><div class="t-av">H</div><div><strong>Hofit Dala</strong><span>לקוחה</span></div><div class="t-stars">★★★★★</div></div></div>
- <div class="t-card"><div class="t-quote">"</div><p class="t-text">עמרי הבין בדיוק מה אני צריכה, היה סבלני ותמיד זמין. קיבלתי לוגו שאני אוהבת ומזדהה איתו.</p><div class="t-foot"><div class="t-av">L</div><div><strong>Lian Brent Cohen</strong><span>לקוחה</span></div><div class="t-stars">★★★★★</div></div></div>
- <div class="t-card"><div class="t-quote">"</div><p class="t-text">שירות מהיר, מקצועי ויצירתי. עמרי הפתיע אותי עם רעיונות שלא חשבתי עליהם ותוצאה שעברה את הציפיות שלי.</p><div class="t-foot"><div class="t-av">D</div><div><strong>DJ Or Baumstein</strong><span>לקוח</span></div><div class="t-stars">★★★★★</div></div></div>
- <div class="t-card"><div class="t-quote">"</div><p class="t-text">עמרי מעצב מעולה שיודע לתרגם צורך של עסק לעיצוב יפהפה.</p><div class="t-foot"><div class="t-av">B</div><div><strong>Bar Ben David</strong><span>לקוחה</span></div><div class="t-stars">★★★★★</div></div></div>
- <div class="t-card"><div class="t-quote">"</div><p class="t-text">עמרי נותן שירות מצוין. הוא בנה לי לוגו בזמנו שאהבתי מאוד.</p><div class="t-foot"><div class="t-av">O</div><div><strong>Oren Repairs</strong><span>לקוח</span></div><div class="t-stars">★★★★★</div></div></div>
- <div class="t-card"><div class="t-quote">"</div><p class="t-text">עמרי בנה עבורי לוגו ושפה, והשתמש בידע שלו לעשות את הלוגו ברמה הגבוהה ביותר.</p><div class="t-foot"><div class="t-av">Z</div><div><strong>Ziva Events</strong><span>לקוחה</span></div><div class="t-stars">★★★★★</div></div></div>
+ <div class="testi tq reveal">
+ <div class="tq-stage" id="tqStage" aria-live="polite">
+ <blockquote class="tq-q is-on"><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">עמרי הוא עובד שלנו אבל הוא גם המעצב שלנו — הוא עיצב עבורנו את הלוגו ואת השפה הגרפית החדשה של החברה.</p><footer><span class="tq-name">Agrosoft</span><span class="tq-meta"><a href="agrosoft.html">אתר, מערכות ומיתוג</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
+ <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">בעקבות רעיון שעלה לעמרי עבור הלוגו שלי, הוא היה סבלני אליי ונתן לי לוגו ומיתוג מלא שאני מאוד מרוצה ממנו.</p><footer><span class="tq-name">Shay Reshef</span><span class="tq-meta"><a href="colorful-heart.html">לב צבעוני · לוגו ומיתוג</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
+ <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">עמרי הבין בדיוק מה אני צריכה, היה סבלני ותמיד זמין. קיבלתי לוגו שאני אוהבת ומזדהה איתו.</p><footer><span class="tq-name">Lian Brent Cohen</span><span class="tq-meta">Lian · לוגו</span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
+ <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">שירות מהיר, מקצועי ויצירתי. עמרי הפתיע אותי עם רעיונות שלא חשבתי עליהם ותוצאה שעברה את הציפיות שלי.</p><footer><span class="tq-name">DJ Or Baumstein</span><span class="tq-meta"><a href="dj-or.html">לוגו ומיתוג</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
+ <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">עמרי מעצב מעולה שיודע לתרגם צורך של עסק לעיצוב יפהפה.</p><footer><span class="tq-name">Bar Ben David</span><span class="tq-meta">לקוח</span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
+ <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">עמרי נותן שירות מצוין. הוא בנה לי לוגו בזמנו שאהבתי מאוד.</p><footer><span class="tq-name">Oren Repairs</span><span class="tq-meta"><a href="oren-repairs.html">אורן תיקונים · לוגו</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
+ <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">עמרי בנה עבורי לוגו ושפה, והשתמש בידע שלו לעשות את הלוגו ברמה הגבוהה ביותר.</p><footer><span class="tq-name">Ziva Events</span><span class="tq-meta"><a href="ziva-events.html">זיוה · לוגו ומיתוג</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
  </div>
- <div class="t-dots" id="testimonialDots">
- <button class="dot active" data-index="0"></button>
- <button class="dot" data-index="1"></button>
- <button class="dot" data-index="2"></button>
- <button class="dot" data-index="3"></button>
- <button class="dot" data-index="4"></button>
- <button class="dot" data-index="5"></button>
- <button class="dot" data-index="6"></button>
- <button class="dot" data-index="7"></button>
+ <div class="tq-bars" aria-hidden="true"><span class="tq-bar is-on"><i></i></span><span class="tq-bar"><i></i></span><span class="tq-bar"><i></i></span><span class="tq-bar"><i></i></span><span class="tq-bar"><i></i></span><span class="tq-bar"><i></i></span><span class="tq-bar"><i></i></span></div>
+ <ul class="tq-people" aria-label="בחירת המלצה">
+ <li><button class="tq-p is-on" type="button" aria-pressed="true" data-i="0"><span class="tq-av"><img src="images/agrosoft-logo.webp?v=3" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>Agrosoft</b><small>אתר, מערכות ומיתוג</small></span></button></li>
+ <li><button class="tq-p" type="button" aria-pressed="false" data-i="1"><span class="tq-av"><img src="images/colorful%20heart.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>Shay Reshef</b><small>לב צבעוני · לוגו ומיתוג</small></span></button></li>
+ <li><button class="tq-p" type="button" aria-pressed="false" data-i="2"><span class="tq-av"><img src="images/jewelry_Lian.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>Lian Brent Cohen</b><small>Lian · לוגו</small></span></button></li>
+ <li><button class="tq-p" type="button" aria-pressed="false" data-i="3"><span class="tq-av"><img src="images/DJ%20Or%20Baumstein.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>DJ Or Baumstein</b><small>לוגו ומיתוג</small></span></button></li>
+ <li><button class="tq-p" type="button" aria-pressed="false" data-i="4"><span class="tq-av"><span class="tq-letter">B</span></span><span class="tq-pn"><b>Bar Ben David</b><small>לקוח</small></span></button></li>
+ <li><button class="tq-p" type="button" aria-pressed="false" data-i="5"><span class="tq-av"><img src="images/oren-logo.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>Oren Repairs</b><small>אורן תיקונים · לוגו</small></span></button></li>
+ <li><button class="tq-p" type="button" aria-pressed="false" data-i="6"><span class="tq-av"><img src="images/ziva-logo.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>Ziva Events</b><small>זיוה · לוגו ומיתוג</small></span></button></li>
+ </ul>
  </div>
- </div>
+ <!-- Google reviews are added below the on-site testimonials (js/google-reviews.js); they never hide them -->
+ <div id="googleReviews"></div>
  </div>
 </section>
+
+<script>
+(function () {
+  var stage = document.getElementById('tqStage'); if (!stage) return;
+  var qs, bars, ps;
+  function refresh() { qs = stage.querySelectorAll('.tq-q'); bars = document.querySelectorAll('.tq-bar'); ps = document.querySelectorAll('.tq-p'); }
+  refresh();
+  var cur = 0, timer = null, DUR = 6500;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i) {
+    cur = i;
+    qs.forEach(function (q, k) { var on = k === i; q.classList.toggle('is-on', on); q.hidden = !on; });
+    bars.forEach(function (b, k) { b.classList.remove('is-on', 'is-done'); if (k < i) b.classList.add('is-done'); });
+    void (bars[i] && bars[i].offsetWidth); if (bars[i]) bars[i].classList.add('is-on');
+    ps.forEach(function (p, k) { var on = k === i; p.classList.toggle('is-on', on); p.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var row = ps[i] && ps[i].closest('.tq-people'); /* tq-people-c */
+    if (row) {
+      var wrap = row.parentNode;
+      if (!wrap.classList.contains('tq-pwrap')) { wrap = document.createElement('div'); wrap.className = 'tq-pwrap'; row.parentNode.insertBefore(wrap, row); wrap.appendChild(row); }
+      wrap.scrollLeft = 0;
+      var li = ps[i].parentNode, cur = parseFloat(row.dataset.x || 0);
+      var w = wrap.getBoundingClientRect(), r = li.getBoundingClientRect();
+      var nx = cur + ((w.left + w.width / 2) - (r.left + r.width / 2));
+      row.dataset.x = nx; row.style.transform = 'translateX(' + nx + 'px)';
+    }
+  }
+  function start() { if (reduce) return; stop(); timer = setInterval(function () { show((cur + 1) % qs.length); }, DUR); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  document.addEventListener('click', function (e) { var p = e.target.closest && e.target.closest('.tq-p'); if (p) { show(+p.getAttribute('data-i')); start(); } });
+  /* Google reviews (js/google-reviews.js) are added into this same carousel, after the on-site testimonials */
+  window.ombeeTqAdd = function (items) {
+    var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
+    var people = document.querySelector('.tq-people'), barsBox = document.querySelector('.tq-bars');
+    items.forEach(function (it) {
+      var n = stage.querySelectorAll('.tq-q').length;
+      var q = document.createElement('blockquote'); q.className = 'tq-q tq-g'; q.hidden = true;
+      q.innerHTML = '<span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt" dir="auto">' + esc(it.text) + '</p><footer><span class="tq-name">' + esc(it.name) + '</span><span class="tq-meta">' + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">ביקורת בגוגל</a>' : 'ביקורת בגוגל') + '</span><span class="tq-stars" aria-label="' + it.rating + ' כוכבים">' + '★★★★★'.slice(0, Math.round(it.rating || 5)) + '</span></footer>';
+      stage.appendChild(q);
+      var bar = document.createElement('span'); bar.className = 'tq-bar'; bar.innerHTML = '<i></i>'; barsBox.appendChild(bar);
+      var li = document.createElement('li');
+      li.innerHTML = '<button class="tq-p" type="button" aria-pressed="false" data-i="' + n + '"><span class="tq-av">' + (it.photo ? '<img src="' + esc(it.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover"/>' : '<span class="tq-letter">' + esc((it.name || '?').trim().charAt(0)) + '</span>') + '</span><span class="tq-pn"><b>' + esc(it.name) + '</b><small>Google</small></span></button>';
+      people.appendChild(li);
+    });
+    refresh();
+  };
+  var box = stage.closest('.tq');
+  box.addEventListener('mouseenter', function () { stop(); box.classList.add('is-paused'); });
+  box.addEventListener('mouseleave', function () { box.classList.remove('is-paused'); start(); });
+  box.addEventListener('focusin', function () { stop(); box.classList.add('is-paused'); });
+  box.addEventListener('focusout', function () { box.classList.remove('is-paused'); start(); });
+  if (reduce) box.classList.add('is-static');
+  show(0); start();
+})();
+</script>
 
 <!-- CONTACT -->
 <!-- FOOTER -->
@@ -760,16 +1159,15 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  <div class="footer-links">
  <div class="footer-col"><h4>פתרונות</h4><ul><li><a href="website-design.html">בניית אתרים</a></li><li><a href="website-redesign.html">שיפוץ אתר</a></li><li><a href="app-design.html">עיצוב אפליקציה</a></li><li><a href="web-accessibility.html">נגישות אתרים</a></li><li><a href="maintenance-support.html">תחזוקה ותמיכה</a></li></ul></div>
  <div class="footer-col"><h4>ניווט</h4><ul><li><a href="portfolio.html">עבודות</a></li><li><a href="clients.html">לקוחות</a></li><li><a href="about.html">אודותיי</a></li><li><a href="contact.html">יצירת קשר</a></li></ul></div>
- <div class="footer-col"><h4>יצירת קשר</h4><ul><li><a href="tel:0523777468">052-377-7468</a></li><li><a href="mailto:helloombee@gmail.com">helloombee@gmail.com</a></li><li><a href="accessibility-statement.html">הצהרת נגישות</a></li><li><a href="privacy-policy.html">מדיניות פרטיות</a></li></ul></div>
+ <div class="footer-col"><h4>יצירת קשר</h4><ul><li><a href="tel:0523777468">052-377-7468</a></li><li><a href="mailto:helloombee@gmail.com">helloombee@gmail.com</a></li></ul></div>
  </div>
  </div>
  <div class="footer-bottom">
  <div class="container" style="padding:0">
  <span>© 2014-2026 כל הזכויות שמורות ל-<bdi>OMBee Graphic Design And UI/UX</bdi></span>
+ <span><a href="accessibility-statement.html" style="color:#AEC1E7;transition:color .3s" onmouseover="this.style.color='#015CFD'" onmouseout="this.style.color='#AEC1E7'">הצהרת נגישות</a><span aria-hidden="true" style="display:inline-block;width:1px;height:14px;background:#AEC1E7;margin:0 12px;vertical-align:middle;opacity:.7"></span><a href="privacy-policy.html" style="color:#AEC1E7;transition:color .3s" onmouseover="this.style.color='#015CFD'" onmouseout="this.style.color='#AEC1E7'">מדיניות פרטיות</a></span>
  <span>OMBee • עוסק פטור • רשום ברשות המסים בישראל</span>
- <span><a href="accessibility-statement.html" style="color:#AEC1E7;transition:color .3s" onmouseover="this.style.color='#015CFD'" onmouseout="this.style.color='#AEC1E7'">הצהרת נגישות</a> · <a href="privacy-policy.html" style="color:#AEC1E7;transition:color .3s" onmouseover="this.style.color='#015CFD'" onmouseout="this.style.color='#AEC1E7'">מדיניות פרטיות</a></span>
  </div>
- <p class="footer-legal">עיצוב ובנייה ע"י OMBee - Graphic Design And UI/UX</p>
  </div>
  </div>
 </footer>
@@ -790,10 +1188,10 @@ input,textarea,select,button{font-family:'Heebo',sans-serif}
  setTimeout(function(){ if (splash.parentNode) splash.remove(); }, 1900);
 })();
 </script>
-<script src="js/script.js?v=11"></script>
+<script src="js/script.js?v=15"></script>
 <script src="js/accessibility.js?v=32"></script>
-<script src="js/chat-widget.js?v=19" defer></script>
+<script src="js/chat-widget.js?v=20" defer></script>
 <script src="js/google-config.js?v=1" defer></script>
-<script src="js/google-reviews.js?v=4" defer></script>
+<script src="js/google-reviews.js?v=6" defer></script>
 </body>
 </html>

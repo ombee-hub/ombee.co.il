@@ -7,13 +7,14 @@
 (function () {
   /* ── הגדרות: למלא כאן את המפתח ומזהה העסק ── */
   var API_KEY  = window.OMBEE_GOOGLE_API_KEY || '';   // set in js/google-config.js (kept out of git)
-  var PLACE_ID = '';   // Google Place ID (ChIJ...) — optional; if empty it is looked up once by name+location and cached
+  var PLACE_ID = 'ChIJ9UI0pKbNAhURMbGo3KALlvg';   // OMBee on Google Maps (cid 17912517353437442353). Fixed ID — the name lookup matched a different business.
   var PLACE_QUERY = 'OMBee-Grahpics Desiger and UI/UX';        // the business name as it appears on Google Maps
   var PLACE_LOC   = { lat: 31.9107414, lng: 35.0114023 };      // business pin
   var MAPS_URL    = 'https://maps.app.goo.gl/YvQXDfdnwJtFSmN67';
 
   var root = document.getElementById('googleReviews');
-  if (!root || !API_KEY) return;
+  var DEMO = location.protocol === 'file:' && /greviews-demo/.test(location.search + location.hash);
+  if (!root || (!API_KEY && !DEMO)) return;
 
   var css = document.createElement('style');
   css.textContent = [
@@ -60,6 +61,15 @@
   function render(place) {
     var reviews = (place.reviews || []).filter(function (r) { return r.text; });
     if (!reviews.length) return;
+
+    /* Add Google reviews into the on-site testimonials carousel (both are shown) */
+    if (window.ombeeTqAdd) {
+      window.ombeeTqAdd(reviews.map(function (r) { var au = r.authorAttribution || {}; return { text: r.text, name: au.displayName || '', photo: au.photoURI || '', url: au.uri || '', rating: r.rating }; }));
+      var wUrl = 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(place.id);
+      root.className = 'greviews';
+      root.innerHTML = '<div class="greviews-summary">' + G_LOGO + '<span class="greviews-score">' + (place.rating || 0).toFixed(1) + '</span><span class="greviews-stars">' + stars(place.rating) + '</span>' + (place.userRatingCount ? '<span class="greviews-count">מבוסס על ' + place.userRatingCount + ' ביקורות בגוגל</span>' : '') + '</div><div class="greviews-actions"><a class="btn btn-out" target="_blank" rel="noopener" href="' + (place.googleMapsURI || MAPS_URL) + '">לכל הביקורות בגוגל</a><a class="btn btn-cy" target="_blank" rel="noopener" href="' + wUrl + '">כתבו ביקורת</a></div>';
+      return;
+    }
 
     var mapsUrl = place.googleMapsURI || MAPS_URL;
     var writeUrl = 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(place.id);
@@ -132,6 +142,7 @@
 
   /* מוצא את מזהה העסק פעם אחת לפי שם ומיקום ושומר אותו בדפדפן */
   function resolveId(lib) {
+    try { localStorage.removeItem('ombee-place-id'); } catch (e) {}
     if (PLACE_ID) return Promise.resolve(PLACE_ID);
     var KEY = 'ombee-place-id';
     try { var c = localStorage.getItem(KEY); if (c) return Promise.resolve(c); } catch (e) {}
@@ -162,6 +173,12 @@
     document.head.appendChild(s);
   }
 
+  if (DEMO) {
+    window.addEventListener('load', function () { render({ id: 'demo', rating: 5, userRatingCount: 2, googleMapsURI: MAPS_URL, reviews: [
+      { text: '(תצוגה מקדימה בלבד — לא ביקורת אמיתית) כאן תופיע ביקורת מגוגל, באותו עיצוב כמו ההמלצות.', rating: 5, authorAttribution: { displayName: 'דוגמה מגוגל' } },
+      { text: '(תצוגה מקדימה בלבד) ביקורת נוספת מגוגל תתווסף אחרי ההמלצות הקיימות.', rating: 5, authorAttribution: { displayName: 'דוגמה נוספת' } }] }); });
+    return;
+  }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }

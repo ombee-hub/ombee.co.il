@@ -263,6 +263,7 @@ if (form) {
       phone:      val('phone')      || '—',
       company:    val('company')    || '—',
       company_id: val('company-id') || '—',
+      site_url:   val('site-url')   || '—',
       service:    val('service')    || '—',
       budget:     val('budget')     || '—',
       start:      val('start')      || '—',
@@ -335,3 +336,81 @@ const counterObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.5 });
 
 document.querySelectorAll('.stat__num').forEach(el => counterObserver.observe(el));
+
+/* ── FLOATING "START A PROJECT" TAB (all pages except contact) ── */
+(function () {
+  if (/contact\.html$/i.test(location.pathname) || document.querySelector('.ombee-start-tab')) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '.ombee-start-tab{position:fixed;right:0;bottom:96px;z-index:9990;display:flex;align-items:center;gap:10px;' +
+    'padding:12px 16px 12px 20px;border-radius:16px 0 0 16px;background:linear-gradient(135deg,#015CFD,#0141E7);color:#fff;' +
+    'font-family:Assistant, sans-serif;font-size:15px;font-weight:800;line-height:1.15;text-decoration:none;' +
+    'box-shadow:0 10px 30px rgba(1,92,253,.35);transition:padding .25s,box-shadow .25s,background .25s}' +
+    '.ombee-start-tab:hover{padding-left:28px;background:linear-gradient(135deg,#0141E7,#00164D);box-shadow:0 14px 38px rgba(1,92,253,.45)}' +
+    '.ombee-start-tab:focus-visible{outline:3px solid #009AFE;outline-offset:3px}' +
+    '.ombee-start-tab svg{width:26px;height:26px;flex-shrink:0}' +
+    '.ombee-start-tab span{display:block;text-align:right}' +
+    'body:has(.mob-menu.open) .ombee-start-tab,body:has(.obee-chat-panel.open) .ombee-start-tab{opacity:0;pointer-events:none}' +
+    '@media(max-width:600px){.ombee-start-tab{bottom:84px;font-size:13px;padding:10px 12px 10px 14px;gap:8px}.ombee-start-tab svg{width:22px;height:22px}}' +
+    '@media print{.ombee-start-tab{display:none}}';
+  document.head.appendChild(css);
+  var a = document.createElement('a');
+  a.href = 'contact.html';
+  a.className = 'ombee-start-tab';
+  a.setAttribute('aria-label', 'להתחיל פרויקט יחד — מעבר לדף יצירת קשר');
+  a.innerHTML =
+    '<span aria-hidden="true">להתחיל<br/>פרויקט יחד</span>' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M4 20L15 9"/><path d="M17.5 2.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/>' +
+    '<path d="M9 3.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="currentColor"/>' +
+    '<path d="M19.5 12l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z" fill="currentColor"/></svg>';
+  document.body.appendChild(a);
+})();
+
+/* ── MOBILE BOTTOM BAR: "להתחיל פרויקט יחד" + WhatsApp (replaces the side tab on phones) ── */
+(function () {
+  if (/contact\.html$/i.test(location.pathname) || document.querySelector('.ombee-mbar')) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '.ombee-mbar{display:none}' +
+    '@media(max-width:600px){' +
+      '.ombee-start-tab{display:none!important}' +
+      '.ombee-mbar{position:fixed;left:0;right:0;bottom:0;z-index:9990;display:flex;align-items:center;gap:10px;' +
+      'padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.72);' +
+      '-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);' +
+      'border-top:1px solid rgba(1,92,253,.14);box-shadow:0 -8px 24px rgba(0,22,77,.08);' +
+      'transform:translateY(115%);transition:transform .35s cubic-bezier(.22,1,.36,1)}' +
+      '.ombee-mbar.is-on{transform:none}' +
+      '.ombee-mbar__cta{flex:1 1 auto;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;' +
+      'background:linear-gradient(135deg,#015CFD,#0141E7);color:#fff;font-family:Assistant, sans-serif;font-size:16px;font-weight:800;text-decoration:none;' +
+      'box-shadow:0 8px 20px rgba(1,92,253,.3)}' +
+      '.ombee-mbar__wa{flex:none;width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;box-shadow:0 8px 20px rgba(37,211,102,.3)}' +
+      '.ombee-mbar__wa svg{width:26px;height:26px}' +
+      '.ombee-mbar__cta:focus-visible,.ombee-mbar__wa:focus-visible{outline:3px solid #009AFE;outline-offset:2px}' +
+      'body.has-mbar .obee-chat-btn{bottom:84px!important}body.has-mbar .obee-chat-hint{bottom:96px!important}' +
+      'body.has-mbar .ombee-a11y-btn{bottom:84px!important}' +
+      'body.has-mbar .obee-chat-panel{bottom:150px!important}' +
+      'body.has-mbar footer{padding-bottom:76px}' +
+    '}' +
+    'body:has(.mob-menu.open) .ombee-mbar,body:has(.obee-chat-panel.open) .ombee-mbar,body:has(.ombee-cookie-banner:not(.hide)) .ombee-mbar{transform:translateY(115%)}' +
+    '@media print{.ombee-mbar{display:none!important}}';
+  document.head.appendChild(css);
+  var bar = document.createElement('div');
+  bar.className = 'ombee-mbar';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'להתחיל פרויקט יחד');
+  bar.innerHTML =
+    '<a class="ombee-mbar__cta" href="contact.html">להתחיל פרויקט יחד</a>' +
+    '<a class="ombee-mbar__wa" href="https://wa.me/972523777468" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">' +
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>';
+  document.body.appendChild(bar);
+  var mq = window.matchMedia('(max-width:600px)');
+  function update() {
+    var on = mq.matches && window.scrollY > 320;
+    bar.classList.toggle('is-on', on);
+    document.body.classList.toggle('has-mbar', on);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  (mq.addEventListener ? mq.addEventListener('change', update) : mq.addListener(update));
+  update();
+})();
