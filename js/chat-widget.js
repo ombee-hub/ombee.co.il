@@ -13,8 +13,8 @@
 
   /* ── עיצוב ── */
   var css = ''
-  + '.obee-chat-btn{position:fixed;bottom:16px;right:16px;width:56px;height:56px;border-radius:50%;background:#015CFD;color:#fff;border:none;cursor:pointer;z-index:10000;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(1,92,253,.4);transition:all .3s cubic-bezier(.4,0,.2,1)}'
-  + '.obee-chat-btn:hover{background:#0141E7;transform:translateY(-3px);box-shadow:0 14px 36px rgba(1,92,253,.5)}'
+  + '.obee-chat-btn{position:fixed;bottom:24px;right:24px;width:50px;height:50px;border-radius:50%;background:#015CFD;color:#fff;border:none;cursor:pointer;z-index:10000;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(1,92,253,.4);transition:none}'
+  + '.obee-chat-btn:hover{background:#0141E7}'
   + '.obee-chat-btn svg,.obee-chat-btn img{transition:transform .3s}.obee-chat-btn img{width:30px;height:30px;object-fit:contain;display:block}'
   + '.obee-chat-btn.open svg,.obee-chat-btn.open img{transform:rotate(90deg)}'
   + '.obee-chat-hint{position:fixed;bottom:28px;right:84px;background:#fff;color:#00164D;font-size:13px;font-weight:600;padding:10px 16px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 28px rgba(0,22,77,.16);z-index:10000;opacity:0;transform:translateY(6px);transition:all .4s;pointer-events:none;white-space:nowrap}'
@@ -49,7 +49,7 @@
   + '.obee-chat-input:focus{border-color:#015CFD}'
   + '.obee-chat-send{background:#015CFD;color:#fff;border:none;width:42px;height:42px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}'
   + '.obee-chat-send:hover{background:#0141E7}'
-  + '@media(max-width:480px){.obee-chat-panel{right:12px;left:12px;width:auto;bottom:78px;height:65vh;height:65dvh;max-height:calc(100dvh - 96px)}.obee-chat-btn{bottom:14px;right:14px}.obee-chat-hint{right:78px;bottom:26px}.obee-chat-input{font-size:16px}}';
+  + '@media(max-width:480px){.obee-chat-panel{right:12px;left:12px;width:auto;bottom:78px;height:65vh;height:65dvh;max-height:calc(100dvh - 96px)}.obee-chat-btn{bottom:16px;right:16px}.obee-chat-hint{right:78px;bottom:26px}.obee-chat-input{font-size:16px}}';
 
   /* ── בסיס ידע ── */
   var CONTACT_HTML = 'אפשר לדבר עם עמרי ישירות:<br/>'
@@ -295,19 +295,49 @@
       var h = (banner && !banner.classList.contains('hide')) ? banner.offsetHeight : 0;
       var card = window.innerWidth <= 1100;
       /* הכפתור מיושר לגובה שורת הכפתורים של הבאנר בכל רוחב מסך */
+      var phone = window.innerWidth <= 600;
+      var a11y = document.querySelector('.ombee-a11y-btn');
       if (h) {
         var act = banner.querySelector('.ombee-cookie-actions');
-        btn.style.bottom = Math.round(parseFloat(getComputedStyle(banner).bottom) + banner.offsetHeight - (act.offsetTop + act.offsetHeight / 2) - 28) + 'px';
+        /* desktop: open room on both sides of the banner buttons for the two round buttons */
+        act.style.margin = phone ? '' : '0 74px';
+        /* both round buttons centred on the banner's button row, right next to its buttons:
+           the assistant beside 'מאשר/ת', the accessibility button beside 'ביטול' */
+        /* measured from layout offsets, not on-screen position, so the banner's slide-in animation can't skew it */
+        var mid = parseFloat(getComputedStyle(banner).bottom) + banner.offsetHeight - (act.offsetTop + act.offsetHeight / 2);
+        btn.style.setProperty('bottom', Math.round(mid - btn.offsetHeight / 2) + 'px', 'important');
+        if (a11y) a11y.style.setProperty('bottom', Math.round(mid - a11y.offsetHeight / 2) + 'px', 'important');
+        var acc = act.querySelector('.ombee-cookie-accept'), dec = act.querySelector('.ombee-cookie-decline');
+        if (acc && dec) {
+          var A = acc.getBoundingClientRect(), D = dec.getBoundingClientRect(), GAP = 20;
+          var rightBtn = A.left > D.left ? A : D, leftBtn = A.left > D.left ? D : A;
+          /* desktop: assistant sits right beside the cookie icon; phone: right beside 'מאשר/ת' */
+          var ck = banner.querySelector('.ombee-cookie-icon');
+          if (!phone && ck) {
+            var C = ck.getBoundingClientRect(), cmid = parseFloat(getComputedStyle(banner).bottom) + banner.offsetHeight - (ck.offsetTop + ck.offsetHeight / 2);
+            btn.style.setProperty('bottom', Math.round(cmid - btn.offsetHeight / 2) + 'px', 'important');
+            btn.style.setProperty('right', Math.round(window.innerWidth - C.right - 26 - btn.offsetWidth) + 'px', 'important');
+          } else {
+            btn.style.setProperty('right', Math.round(window.innerWidth - rightBtn.right - GAP - btn.offsetWidth) + 'px', 'important');
+          }
+          if (a11y) { a11y.style.setProperty('left', Math.round(leftBtn.left - GAP - a11y.offsetWidth) + 'px', 'important'); }
+        }
       } else {
-        btn.style.bottom = '';
+        btn.style.removeProperty('bottom'); btn.style.removeProperty('right');
+        if (a11y) { a11y.style.removeProperty('bottom'); a11y.style.removeProperty('left'); }
+        var act0 = banner && banner.querySelector('.ombee-cookie-actions'); if (act0) act0.style.margin = '';
       }
-      hint.style.bottom = h ? (h + (card ? 92 : 16)) + 'px' : '';
+      hint.style.bottom = h ? (h + (card ? 92 : 16) + (phone ? 60 : 0)) + 'px' : '';
       panel.style.bottom = h ? (h + (card ? 92 : 16)) + 'px' : '';
     }
     liftAboveCookieBanner();
     var bannerWatch = new MutationObserver(liftAboveCookieBanner);
-    bannerWatch.observe(document.body, { childList: true, subtree: false });
+    bannerWatch.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     window.addEventListener('resize', liftAboveCookieBanner);
+    /* re-measure once the banner has finished sliding in (and shortly after, for slow phones/fonts) */
+    document.addEventListener('animationend', function (e) { if (e.target.classList && e.target.classList.contains('ombee-cookie-banner')) liftAboveCookieBanner(); }, true);
+    [400, 1000, 2500].forEach(function (t) { setTimeout(liftAboveCookieBanner, t); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(liftAboveCookieBanner);
   }
 
   if (document.readyState === 'loading') {

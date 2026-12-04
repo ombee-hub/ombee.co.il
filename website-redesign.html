@@ -248,6 +248,8 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 .mob-social a{width:42px;height:42px;border-radius:50%;display:flex!important;align-items:center;justify-content:center;background:#EEF4FF;border:1.5px solid rgba(1,92,253,.18);color:#015CFD!important}
 .mob-social a:hover{background:#015CFD;color:#fff!important}
 .mob-social svg{width:18px;height:18px;color:inherit!important}
+@media(max-width:768px){.footer-bottom{background:linear-gradient(180deg,transparent 30%,rgba(0,22,77,.82) 62%,rgba(0,22,77,.92)),#00164D url('images/footer-bg.webp') center 12%/cover no-repeat!important}.footer-bottom span,.footer-bottom a{color:#fff!important;text-shadow:0 1px 6px rgba(0,22,77,.6)}}
+@media(max-width:420px){.script-word{font-size:clamp(40px,14.5vw,64px)!important;max-width:100%}}
 </style>
 </head>
 <body>
@@ -516,8 +518,8 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 </footer>
 
 <script src="js/script.js?v=15"></script>
-<script src="js/accessibility.js?v=32"></script>
-<script src="js/chat-widget.js?v=20" defer></script>
+<script src="js/accessibility.js?v=36"></script>
+<script src="js/chat-widget.js?v=31" defer></script>
 <script>
 document.querySelectorAll('.faq-q').forEach(q => {
  q.addEventListener('click', () => {

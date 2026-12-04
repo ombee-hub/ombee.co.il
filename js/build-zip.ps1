@@ -11,6 +11,8 @@ $add = { param($file, $name) [void][IO.Compression.ZipFileExtensions]::CreateEnt
 Get-ChildItem -File | Where-Object { $_.Extension -eq ".html" -or $_.Name -in "robots.txt","sitemap.xml" } | ForEach-Object { & $add $_.FullName $_.Name }
 Get-ChildItem js -File -Filter *.js | ForEach-Object { & $add $_.FullName ("js/" + $_.Name) }
 Get-ChildItem images -File -Filter *.webp | ForEach-Object { & $add $_.FullName ("images/" + $_.Name) }
+# PNG logo for the EmailJS template (some mail apps show WebP transparency as black)
+if (Test-Path "images/ombee-logo-email.png") { & $add (Join-Path $root "images/ombee-logo-email.png") "images/ombee-logo-email.png" }
 $z.Dispose()
 $r = [IO.Compression.ZipFile]::OpenRead($zip)
 "total: " + $r.Entries.Count + "  backslash entries: " + ($r.Entries | Where-Object { $_.FullName -like "*\*" }).Count

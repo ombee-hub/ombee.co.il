@@ -277,7 +277,7 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 .cl-c img{position:absolute;left:50%;top:50%;max-height:56%;max-width:72%;width:auto;height:auto;object-fit:contain;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 .cl-sec.is-in .cl-c img.on{opacity:.9;transform:translate(-50%,-50%) scale(1);transition-delay:calc(.2s + var(--i,0)*.05s)}
 .cl-c img.on{transition-delay:0s}
-.cl-c img.out{opacity:0;transform:translate(-50%,-50%) scale(1.06);transition-delay:0s}
+.cl-c img.out{opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .35s ease,transform .35s ease;transition-delay:0s}
 .cl-c:hover img.on{opacity:1}
 .cl-more{text-align:center;margin-top:30px;font-size:16px;font-weight:700;color:#4B5563}
 @media(max-width:900px){.cl-grid{grid-template-columns:repeat(3,1fr)}.cl-c:not(:nth-child(6n+1)){border-right:none}.cl-c:not(:nth-child(3n+1)){border-right:1.5px solid rgba(1,92,253,.14)}}
@@ -286,6 +286,25 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 .mob-social a{width:42px;height:42px;border-radius:50%;display:flex!important;align-items:center;justify-content:center;background:#EEF4FF;border:1.5px solid rgba(1,92,253,.18);color:#015CFD!important}
 .mob-social a:hover{background:#015CFD;color:#fff!important}
 .mob-social svg{width:18px;height:18px;color:inherit!important}
+
+.stats-band{position:relative;overflow:hidden;background:#F0F5FF url('images/ombee-background.webp') center/cover no-repeat;color:#00164D;isolation:isolate}
+.stats-band::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.55);z-index:-1}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr)}
+.st-c{display:flex;align-items:center;gap:16px;padding:40px 24px;justify-content:center}
+.st-c+.st-c{border-right:1px solid rgba(1,92,253,.16)}
+.st-ic{width:52px;height:52px;flex:none;color:#015CFD;overflow:visible}
+.st-ic *{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
+.stats-band.is-in .st-ic *{stroke-dashoffset:0}
+.st-t{display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.stats-band.is-in .st-t{opacity:1;transform:none}
+.st-c:nth-child(2) .st-t,.st-c:nth-child(2) .st-ic *{transition-delay:.12s}.st-c:nth-child(3) .st-t,.st-c:nth-child(3) .st-ic *{transition-delay:.24s}.st-c:nth-child(4) .st-t,.st-c:nth-child(4) .st-ic *{transition-delay:.36s}
+.st-n{color:#00164D;font-size:clamp(34px,3.4vw,48px);font-weight:900;line-height:.95;direction:ltr;display:flex;justify-content:flex-end;letter-spacing:-.02em}
+.st-n i{font-style:normal;font-size:.6em;margin-left:.05em;color:#015CFD}
+.st-l{font-size:16px;font-weight:600;color:#374151}
+@media(min-width:1025px){.hero .orbit-stats{display:none}}
+@media(max-width:900px){.stats-row{grid-template-columns:1fr 1fr}.st-c{padding:28px 12px;flex-direction:column;text-align:center;gap:10px}.st-c+.st-c{border-right:none}.st-c:nth-child(odd){border-left:1px solid rgba(1,92,253,.16)}.st-c:nth-child(-n+2){border-bottom:1px solid rgba(1,92,253,.16)}.st-n{justify-content:center}.st-ic{width:42px;height:42px}}
+@media(max-width:768px){.footer-bottom{background:linear-gradient(180deg,transparent 30%,rgba(0,22,77,.82) 62%,rgba(0,22,77,.92)),#00164D url('images/footer-bg.webp') center 12%/cover no-repeat!important}.footer-bottom span,.footer-bottom a{color:#fff!important;text-shadow:0 1px 6px rgba(0,22,77,.6)}}
+@media(max-width:420px){.script-word{font-size:clamp(40px,14.5vw,64px)!important;max-width:100%}}
 </style>
 </head>
 <body>
@@ -398,17 +417,23 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
  </div>
 </section>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
- <div class="container">
- <div class="stats-inner">
- <div class="stat-item reveal"><span class="stat-num">120+</span><span class="stat-lbl">פרויקטים מוצלחים</span></div>
- <div class="stat-item reveal"><span class="stat-num">12+</span><span class="stat-lbl">שנות ניסיון</span></div>
- <div class="stat-item reveal"><span class="stat-num">98%</span><span class="stat-lbl">שביעות רצון</span></div>
- <div class="stat-item reveal"><span class="stat-num">50+</span><span class="stat-lbl">לקוחות מרוצים</span></div>
+<!-- STATS -->
+<section class="stats-band" id="stats" aria-label="OMBee במספרים">
+ <div class="container stats-row">
+ <div class="st-c"><svg class="st-ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 6 21l26 13 26-13z"/><path d="M6 32l26 13 26-13"/><path d="M6 43l26 13 26-13"/></svg><div class="st-t"><div class="st-n"><span data-to="120">120</span><i>+</i></div><div class="st-l">פרויקטים</div></div></div>
+ <div class="st-c"><svg class="st-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22"/><path d="M32 20v14l10 6"/><path d="M24 6h16"/></svg><div class="st-t"><div class="st-n"><span data-to="12">12</span><i>+</i></div><div class="st-l">שנות ניסיון</div></div></div>
+ <div class="st-c"><svg class="st-ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31z"/></svg><div class="st-t"><div class="st-n"><span data-to="98">98</span><i>%</i></div><div class="st-l">שביעות רצון</div></div></div>
+ <div class="st-c"><svg class="st-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="22" r="9"/><path d="M8 52c0-9 7-15 16-15s16 6 16 15"/><circle cx="44" cy="24" r="7"/><path d="M42 37c8 0 14 5 14 13"/></svg><div class="st-t"><div class="st-n"><span data-to="50">50</span><i>+</i></div><div class="st-l">לקוחות מרוצים</div></div></div>
  </div>
- </div>
-</div>
+</section>
+
+<script>
+(function(){var band=document.getElementById("stats");if(!band)return;var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function run(){band.classList.add("is-in");band.querySelectorAll("[data-to]").forEach(function(el){var to=+el.getAttribute("data-to"),t0=null;el.textContent="0";function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});}
+function watch(){if(!("IntersectionObserver" in window)){run();return;}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){run();io.disconnect();}},{threshold:.35});io.observe(band);}
+var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||!document.body.contains(sp))return true;var cs=getComputedStyle(sp);return cs.display==="none"||cs.visibility==="hidden"||+cs.opacity<.05;}
+(function wait(){if(ready()||Date.now()-t0>3000){setTimeout(watch,150);}else{setTimeout(wait,100);}})();})();
+</script>
 
 <!-- CLIENT LOGOS -->
 <section class="cl-sec" id="clGridSec">
@@ -438,15 +463,19 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
   var all = JSON.parse(grid.getAttribute('data-logos')), cells = grid.querySelectorAll('.cl-c');
   var shown = [].map.call(cells, function (c, i) { return i; }), next = cells.length, last = -1, timer = null;
   function swap() {
-    if (all.length <= cells.length) return;
+    if (all.length <= cells.length || document.hidden) return;
     var k; do { k = Math.floor(Math.random() * cells.length); } while (k === last); last = k;
-    var cell = cells[k], old = cell.querySelector('img.on'), item = all[next % all.length];
+    var cell = cells[k], old = cell.querySelector('img'), item = all[next % all.length];
     var hidden = shown[k]; shown[k] = next % all.length; next = (next + 1) % all.length;
     while (shown.indexOf(next % all.length) > -1) next = (next + 1) % all.length;
     var img = new Image(); img.alt = item[1]; img.decoding = 'async'; img.src = item[0];
-    cell.appendChild(img);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { img.className = 'on'; if (old) old.className = 'out'; }); });
-    setTimeout(function () { if (old && old.parentNode) old.parentNode.removeChild(old); }, 1200);
+    /* sequential: the old logo fades out fully, only then the new one fades in (no overlap) */
+    if (old) old.className = 'out';
+    setTimeout(function () {
+      [].forEach.call(cell.querySelectorAll('img'), function (x) { x.parentNode.removeChild(x); }); /* never more than one logo per cell */
+      cell.appendChild(img);
+      void img.offsetWidth; img.className = 'on';
+    }, 380);
   }
   function start() { if (!timer) timer = setInterval(swap, 2600); }
   function stop() { clearInterval(timer); timer = null; }
@@ -510,13 +539,13 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
       var wrap = row.parentNode;
       if (!wrap.classList.contains('tq-pwrap')) { wrap = document.createElement('div'); wrap.className = 'tq-pwrap'; row.parentNode.insertBefore(wrap, row); wrap.appendChild(row); }
       wrap.scrollLeft = 0;
-      var li = ps[i].parentNode, cur = parseFloat(row.dataset.x || 0);
+      var li = ps[i].parentNode, curX = parseFloat(row.dataset.x || 0);
       var w = wrap.getBoundingClientRect(), r = li.getBoundingClientRect();
-      var nx = cur + ((w.left + w.width / 2) - (r.left + r.width / 2));
+      var nx = curX + ((w.left + w.width / 2) - (r.left + r.width / 2));
       row.dataset.x = nx; row.style.transform = 'translateX(' + nx + 'px)';
     }
   }
-  function start() { if (reduce) return; stop(); timer = setInterval(function () { show((cur + 1) % qs.length); }, DUR); }
+  function start() { stop(); timer = setInterval(function () { show((cur + 1) % qs.length); }, DUR); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
   document.addEventListener('click', function (e) { var p = e.target.closest && e.target.closest('.tq-p'); if (p) { show(+p.getAttribute('data-i')); start(); } });
   /* Google reviews (js/google-reviews.js) are added into this same carousel, after the on-site testimonials */
@@ -540,7 +569,6 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
   box.addEventListener('mouseleave', function () { box.classList.remove('is-paused'); start(); });
   box.addEventListener('focusin', function () { stop(); box.classList.add('is-paused'); });
   box.addEventListener('focusout', function () { box.classList.remove('is-paused'); start(); });
-  if (reduce) box.classList.add('is-static');
   show(0); start();
 })();
 </script>
@@ -580,8 +608,8 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 </footer>
 
 <script src="js/script.js?v=15"></script>
-<script src="js/accessibility.js?v=32"></script>
-<script src="js/chat-widget.js?v=20" defer></script>
+<script src="js/accessibility.js?v=36"></script>
+<script src="js/chat-widget.js?v=31" defer></script>
 <script src="js/google-config.js?v=1" defer></script>
 <script src="js/google-reviews.js?v=6" defer></script>
 </body>

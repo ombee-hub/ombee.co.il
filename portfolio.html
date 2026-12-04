@@ -275,6 +275,52 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 .mob-social a{width:42px;height:42px;border-radius:50%;display:flex!important;align-items:center;justify-content:center;background:#EEF4FF;border:1.5px solid rgba(1,92,253,.18);color:#015CFD!important}
 .mob-social a:hover{background:#015CFD;color:#fff!important}
 .mob-social svg{width:18px;height:18px;color:inherit!important}
+@media(max-width:768px){.footer-bottom{background:linear-gradient(180deg,transparent 30%,rgba(0,22,77,.82) 62%,rgba(0,22,77,.92)),#00164D url('images/footer-bg.webp') center 12%/cover no-repeat!important}.footer-bottom span,.footer-bottom a{color:#fff!important;text-shadow:0 1px 6px rgba(0,22,77,.6)}}
+
+/* ── PORTFOLIO split layout ── */
+.pf2{background:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(1,92,253,.09),transparent 70%),radial-gradient(ellipse 50% 35% at 100% 6%,rgba(0,154,254,.08),transparent 70%),#fff;padding:150px 0 40px}
+.pf2-in{max-width:1300px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0}
+/* list on the right, sticky side on the left (as in the reference) */
+.pf2-in{direction:ltr}.pf2-in>*{direction:rtl}
+.pf2-side{grid-column:1;grid-row:1}
+.pf2-list{grid-column:2;grid-row:1;padding-left:44px;border-left:1.5px solid rgba(1,92,253,.15)}
+.pf2-sticky{position:sticky;top:120px;padding-right:44px}
+.pf2-intro{font-size:17px;line-height:1.9;color:#374151;margin:0 0 54px;max-width:440px}
+.pf2-h{font-size:clamp(54px,7vw,104px);font-weight:900;line-height:1;letter-spacing:-.03em;color:#00164D;margin:0 0 38px}
+.pf2-h span{color:#015CFD}
+.pf2-filters{background:#fff;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid rgba(1,92,253,.18);border-right:1.5px solid rgba(1,92,253,.18);max-width:520px}
+.pf2-f{background:#fff!important;display:flex;align-items:center;justify-content:center;gap:7px;padding:15px 8px;background:transparent;border:none;border-bottom:1.5px solid rgba(1,92,253,.18);border-left:1.5px solid rgba(1,92,253,.18);font-family:inherit;font-size:16px;font-weight:700;color:#00164D;cursor:pointer;transition:background .3s,color .3s}
+.pf2-f small{font-size:12px;font-weight:700;color:#015CFD;opacity:.75}
+.pf2-f:hover{background:#EEF4FF!important}
+.pf2-f.is-on{background:#015CFD!important;color:#fff}.pf2-f.is-on small{color:#fff;opacity:.85}
+.pf2-f:focus-visible{outline:3px solid #009AFE;outline-offset:-3px}
+.pf2-card{display:block;text-decoration:none;color:inherit;padding:0 0 30px;margin-bottom:40px;border-bottom:1.5px solid rgba(1,92,253,.13);opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.pf2-card.is-in{opacity:1;transform:none}
+.pf2-card[hidden]{display:none}
+.pf2-img{position:relative;display:block;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#EAF1FF}
+.pf2-bg{position:absolute;inset:0;display:block;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.pf2-bg.is-fit{background-size:contain!important;background-color:#EAF1FF!important;inset:22px}
+.pf2-card:hover .pf2-bg{transform:scale(1.04)}
+.pf2-tags{position:absolute;top:16px;right:16px;display:flex;flex-wrap:wrap;gap:8px;z-index:1}
+.pf2-tags em{font-style:normal;font-size:14px;font-weight:700;color:#fff;padding:5px 14px;border-radius:30px;border:1.5px solid rgba(255,255,255,.85);background:rgba(0,22,77,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pf2-meta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:18px}
+.pf2-t{font-size:23px;font-weight:800;color:#00164D;transition:color .3s}
+.pf2-card:hover .pf2-t{color:#015CFD}
+.pf2-c{font-size:15px;color:#6B7280;white-space:nowrap}
+@media(max-width:900px){
+ .pf2{padding:110px 0 20px}
+ .pf2-in{grid-template-columns:1fr;padding:0 20px}
+ .pf2-side,.pf2-list{grid-column:1}.pf2-side{grid-row:1}.pf2-list{grid-row:2;padding-left:0;border-left:none}
+ .pf2-sticky{position:static;padding-right:0}
+ .pf2-intro{margin-bottom:26px;font-size:16px}
+ .pf2-h{margin-bottom:24px}
+ .pf2-filters{max-width:none;margin-bottom:34px;grid-template-columns:repeat(3,1fr)}
+ .pf2-f{font-size:14.5px;padding:13px 4px}
+ .pf2-t{font-size:20px}.pf2-c{font-size:13.5px}
+ .pf2-card{margin-bottom:30px;padding-bottom:24px}
+ .pf2-tags em{font-size:12.5px;padding:4px 11px}
+}
+@media(max-width:420px){.pf2-filters{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -376,69 +422,176 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
  </div>
 </div>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
- <div class="page-hero-grid"></div>
- <div class="page-hero-glow"></div>
- <div class="container" style="position:relative;z-index:1">
- <p class="script-word reveal" lang="en" aria-hidden="true">Portfolio</p>
- <h1 class="reveal">עבודות <span class="out">נבחרות</span></h1>
- <p class="reveal">לוגואים, אתרים, אפליקציות — כל פרויקט עם אישיות משלו</p>
+<!-- PORTFOLIO (split layout) -->
+<section class="pf2" id="works">
+ <div class="pf2-in">
+ <aside class="pf2-side">
+ <div class="pf2-sticky">
+ <p class="pf2-intro">כאן תמצאו עבודות שלי בעיצוב גרפי, מיתוג, UI/UX ובניית אתרים — לוגואים, אתרים, אפליקציות ופליירים.<br/>כל פרויקט נבנה בהתאמה אישית, עם אישיות משלו.</p>
+ <h1 class="pf2-h">כל <span>העבודות</span></h1>
+ <div class="pf2-filters" role="group" aria-label="סינון עבודות לפי קטגוריה">
+ <button type="button" class="pf2-f is-on" data-filter="all" aria-pressed="true">כל העבודות<small>38</small></button>
+ <button type="button" class="pf2-f" data-filter="אתרים" aria-pressed="false">אתרים<small>5</small></button>
+ <button type="button" class="pf2-f" data-filter="לוגו ומיתוג" aria-pressed="false">לוגו ומיתוג<small>15</small></button>
+ <button type="button" class="pf2-f" data-filter="UI/UX" aria-pressed="false">UI/UX<small>2</small></button>
+ <button type="button" class="pf2-f" data-filter="אפליקציות" aria-pressed="false">אפליקציות<small>2</small></button>
+ <button type="button" class="pf2-f" data-filter="פליירים ומודעות" aria-pressed="false">פליירים ומודעות<small>16</small></button>
  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section class="section" style="background:#fff;padding-top:0">
- <div class="container">
- <div class="filter-tabs reveal">
- <button class="ftab active" data-filter="all">הכל</button>
- <button class="ftab" data-filter="אתרים">אתרים</button>
- <button class="ftab" data-filter="לוגו ומיתוג">לוגו ומיתוג</button>
- <button class="ftab" data-filter="UI/UX">UI/UX</button>
- <button class="ftab" data-filter="אפליקציות">אפליקציות</button>
- <button class="ftab" data-filter="דפי נחיתה">דפי נחיתה</button>
- <button class="ftab" data-filter="פליירים ומודעות">פליירים ומודעות</button>
  </div>
- <div class="works-soon" id="worksSoon" hidden><strong>בקרוב</strong><span>עבודות חדשות בקטגוריה הזו יעלו ממש בקרוב</span></div>
- <div class="work-grid">
- <a href="arava-heritage.html" class="wcard reveal" data-cat="אתרים"><div class="wcard-bg wcard-bg-38"></div><div class="wcat">אתר · UI/UX</div><div class="wcard-content"><div class="wtags"><span>אתר מורשת</span><span>UI/UX</span></div><h3>רותי ושי בן אליהו</h3></div></a>
- <a href="agrosoft.html" class="wcard reveal" data-cat="אתרים,UI/UX"><div class="wcard-bg wcard-bg-1"></div><div class="wcat">אתר · UI/UX</div><div class="wcard-content"><div class="wtags"><span>AI</span><span>Figma</span><span>UI/UX</span></div><h3>Agrosoft</h3></div></a>
- <a href="sapir-kitchen.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-39"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>Brand</span><span>Logo</span></div><h3>המטבח של ספיר</h3></div></a>
- <a href="yevulei-hakfar.html" class="wcard reveal" data-cat="אתרים"><div class="wcard-bg wcard-bg-3"></div><div class="wcat">e-Commerce</div><div class="wcard-content"><div class="wtags"><span>WooCommerce</span><span>UX</span></div><h3>WooCommerce</h3></div></a>
- <a href="shave-kesef-logo.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-37"></div><div class="wcat">זהות מותגית</div><div class="wcard-content"><div class="wtags"><span>Logo</span><span>Brand</span></div><h3>שווה כסף</h3></div></a>
- <a href="oren-repairs.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-4"></div><div class="wcat">זהות מותגית</div><div class="wcard-content"><div class="wtags"><span>Brand</span><span>Print</span></div><h3>Oren Repairs</h3></div></a>
- <a href="agrotalk.html" class="wcard reveal" data-cat="אפליקציות,UI/UX"><div class="wcard-bg wcard-bg-5"></div><div class="wcat">אפליקציה · UX</div><div class="wcard-content"><div class="wtags"><span>App Design</span><span>Prototype</span><span>Figma</span></div><h3>AgroTalk</h3></div></a>
- <a href="dj-or.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-6"></div><div class="wcat">לוגו</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>זהות</span></div><h3>DJ Or Baumstein</h3></div></a>
- <a href="source-music.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-7"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Source Music</h3></div></a>
- <a href="nimrod-grisaru.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-8"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Dr. Nimrod Grisaru</h3></div></a>
- <a href="colorful-heart.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-9"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Shay Reshef</h3></div></a>
- <a href="agrosmart.html" class="wcard reveal" data-cat="אפליקציות"><div class="wcard-bg wcard-bg-10"></div><div class="wcat">אפליקציה</div><div class="wcard-content"><div class="wtags"><span>App Design</span><span>Figma</span></div><h3>AgroSmart</h3></div></a>
- <a href="agrosoft-service-calls.html" class="wcard reveal" data-cat="אתרים"><div class="wcard-bg wcard-bg-11"></div><div class="wcat">אתר</div><div class="wcard-content"><div class="wtags"><span>AI</span><span>UI/UX</span></div><h3>Agrosoft Service Calls</h3></div></a>
- <a href="dog-training.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-19"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>Brand</span><span>Logo</span></div><h3>Dog Training Workshop</h3></div></a>
- <a href="hemdat-hadrom.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-12"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Hemdat HaDrom Student Union</h3></div></a>
- <a href="buzz.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-13"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Buzzz Cycle</h3></div></a>
- <a href="motis-house.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-14"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Moti's House</h3></div></a>
- <a href="obvious-stutterer.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-15"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Obvious Stutterer</h3></div></a>
- <a href="female-approach.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-16"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Female Approach</h3></div></a>
- <a href="family-history.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-17"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>לוגו</span><span>מיתוג</span></div><h3>Family History</h3></div></a>
- <a href="ziva-events.html" class="wcard reveal" data-cat="לוגו ומיתוג"><div class="wcard-bg wcard-bg-18"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>Brand</span><span>Print</span></div><h3>Ziva Events</h3></div></a>
- <a href="good-chocolate.html" class="wcard reveal" data-cat="אתרים"><div class="wcard-bg wcard-bg-20"></div><div class="wcat">אתר · UI/UX</div><div class="wcard-content"><div class="wtags"><span>AI</span><span>UI/UX</span></div><h3>Good Chocolate</h3></div></a>
- <a href="flyer-baby-products.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-21"></div><div class="wcat">פלייר · מודעה</div><div class="wcard-content"><div class="wtags"><span>פלייר</span><span>שותפות חברתית</span></div><h3>מיזם למוצרי תינוקות</h3></div></a>
- <a href="flyer-social-partnership.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-22"></div><div class="wcat">פלייר · מודעה</div><div class="wcard-content"><div class="wtags"><span>פלייר</span><span>שותפות חברתית</span></div><h3>פלייר תדמית לעמותה</h3></div></a>
- <a href="flyer-dear-public.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-23"></div><div class="wcat">פלייר · מודעה</div><div class="wcard-content"><div class="wtags"><span>פלייר</span><span>שותפות חברתית</span></div><h3>מודעה לציבור</h3></div></a>
- <a href="flyer-hungry-babies.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-24"></div><div class="wcat">פלייר · מודעה</div><div class="wcard-content"><div class="wtags"><span>פלייר</span><span>שותפות חברתית</span></div><h3>קמפיין תינוקות רעבים</h3></div></a>
- <a href="flyer-competing-together.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-25"></div><div class="wcat">פלייר · מודעה</div><div class="wcard-content"><div class="wtags"><span>פלייר</span><span>שותפות חברתית</span></div><h3>פרויקט מתחרים יחד</h3></div></a>
- <a href="flyer-economic-rehab.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-26"></div><div class="wcat">פלייר · מודעה</div><div class="wcard-content"><div class="wtags"><span>פלייר</span><span>שותפות חברתית</span></div><h3>פרויקט שיקום כלכלי</h3></div></a>
- <a href="flyer-social-security.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-27"></div><div class="wcat">פלייר · מודעה</div><div class="wcard-content"><div class="wtags"><span>פלייר</span><span>שותפות חברתית</span></div><h3>מודעת זכויות ביטוח לאומי</h3></div></a>
- <a href="flyer-wrapped-in-love.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-28"></div><div class="wcat">פלייר · מודעה</div><div class="wcard-content"><div class="wtags"><span>פלייר</span><span>שותפות חברתית</span></div><h3>עטופים באהבה</h3></div></a>
- <a href="friendly-catalog.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-29"></div><div class="wcat">פלייר · מודעה</div><div class="wcard-content"><div class="wtags"><span>פלייר</span><span>קטלוג</span></div><h3>קטלוג מוצרים — Friendly</h3></div></a>
- <a href="shave-kesef-metals.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-30"></div><div class="wcat">מודעה</div><div class="wcard-content"><div class="wtags"><span>מודעה</span><span>שווה כסף</span></div><h3>קניית מתכות ואלקטרוניקה</h3></div></a>
- <a href="shave-kesef-office.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-31"></div><div class="wcat">מודעה</div><div class="wcard-content"><div class="wtags"><span>מודעה</span><span>שווה כסף</span></div><h3>פינוי ציוד משרדים</h3></div></a>
- <a href="shave-kesef-moving.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-32"></div><div class="wcat">מודעה</div><div class="wcard-content"><div class="wtags"><span>מודעה</span><span>שווה כסף</span></div><h3>הובלות קטנות בנתניה</h3></div></a>
- <a href="shave-kesef-silver.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-33"></div><div class="wcat">מודעה</div><div class="wcard-content"><div class="wtags"><span>מודעה</span><span>שווה כסף</span></div><h3>קניית כלי כסף ותכשיטים</h3></div></a>
- <a href="shave-kesef-bottles.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-34"></div><div class="wcat">מודעה</div><div class="wcard-content"><div class="wtags"><span>מודעה</span><span>שווה כסף</span></div><h3>בקבוקים ופחיות</h3></div></a>
- <a href="shave-kesef-buys-all.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-35"></div><div class="wcat">מודעה</div><div class="wcard-content"><div class="wtags"><span>מודעה</span><span>שווה כסף</span></div><h3>חיים קונה הכל</h3></div></a>
- <a href="shave-kesef-ac.html" class="wcard reveal" data-cat="פליירים ומודעות"><div class="wcard-bg wcard-bg-36"></div><div class="wcat">מודעה</div><div class="wcard-content"><div class="wtags"><span>מודעה</span><span>שווה כסף</span></div><h3>קניית מזגנים</h3></div></a>
+ </aside>
+ <div class="pf2-list" id="pfList">
+ <a href="arava-heritage.html" class="pf2-card" data-cat="אתרים">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-38"></span><span class="pf2-tags"><em>אתר מורשת</em><em>UI/UX</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">רותי ושי בן אליהו</b><span class="pf2-c">אתר | UI/UX</span></span>
+ </a>
+ <a href="agrosoft.html" class="pf2-card" data-cat="אתרים,UI/UX">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-1"></span><span class="pf2-tags"><em>AI</em><em>Figma</em><em>UI/UX</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Agrosoft</b><span class="pf2-c">אתר | UI/UX</span></span>
+ </a>
+ <a href="sapir-kitchen.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-39"></span><span class="pf2-tags"><em>Brand</em><em>Logo</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">המטבח של ספיר</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="yevulei-hakfar.html" class="pf2-card" data-cat="אתרים">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-3"></span><span class="pf2-tags"><em>WooCommerce</em><em>UX</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">WooCommerce</b><span class="pf2-c">e-Commerce</span></span>
+ </a>
+ <a href="shave-kesef-logo.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-37"></span><span class="pf2-tags"><em>Logo</em><em>Brand</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">שווה כסף</b><span class="pf2-c">זהות מותגית</span></span>
+ </a>
+ <a href="oren-repairs.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-4"></span><span class="pf2-tags"><em>Brand</em><em>Print</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Oren Repairs</b><span class="pf2-c">זהות מותגית</span></span>
+ </a>
+ <a href="agrotalk.html" class="pf2-card" data-cat="אפליקציות,UI/UX">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-5"></span><span class="pf2-tags"><em>App Design</em><em>Prototype</em><em>Figma</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">AgroTalk</b><span class="pf2-c">אפליקציה | UX</span></span>
+ </a>
+ <a href="dj-or.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-6"></span><span class="pf2-tags"><em>לוגו</em><em>זהות</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">DJ Or Baumstein</b><span class="pf2-c">לוגו</span></span>
+ </a>
+ <a href="source-music.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-7"></span><span class="pf2-tags"><em>לוגו</em><em>מיתוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Source Music</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="nimrod-grisaru.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-8"></span><span class="pf2-tags"><em>לוגו</em><em>מיתוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Dr. Nimrod Grisaru</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="colorful-heart.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-9"></span><span class="pf2-tags"><em>לוגו</em><em>מיתוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Shay Reshef</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="agrosmart.html" class="pf2-card" data-cat="אפליקציות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-10"></span><span class="pf2-tags"><em>App Design</em><em>Figma</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">AgroSmart</b><span class="pf2-c">אפליקציה</span></span>
+ </a>
+ <a href="agrosoft-service-calls.html" class="pf2-card" data-cat="אתרים">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-11"></span><span class="pf2-tags"><em>AI</em><em>UI/UX</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Agrosoft Service Calls</b><span class="pf2-c">אתר</span></span>
+ </a>
+ <a href="dog-training.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-19"></span><span class="pf2-tags"><em>Brand</em><em>Logo</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Dog Training Workshop</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="hemdat-hadrom.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-12"></span><span class="pf2-tags"><em>לוגו</em><em>מיתוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Hemdat HaDrom Student Union</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="buzz.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-13"></span><span class="pf2-tags"><em>לוגו</em><em>מיתוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Buzzz Cycle</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="motis-house.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-14"></span><span class="pf2-tags"><em>לוגו</em><em>מיתוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Moti's House</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="obvious-stutterer.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-15"></span><span class="pf2-tags"><em>לוגו</em><em>מיתוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Obvious Stutterer</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="female-approach.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-16"></span><span class="pf2-tags"><em>לוגו</em><em>מיתוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Female Approach</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="family-history.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-17"></span><span class="pf2-tags"><em>לוגו</em><em>מיתוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Family History</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="ziva-events.html" class="pf2-card" data-cat="לוגו ומיתוג">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-18"></span><span class="pf2-tags"><em>Brand</em><em>Print</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Ziva Events</b><span class="pf2-c">לוגו | מיתוג</span></span>
+ </a>
+ <a href="good-chocolate.html" class="pf2-card" data-cat="אתרים">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-20"></span><span class="pf2-tags"><em>AI</em><em>UI/UX</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">Good Chocolate</b><span class="pf2-c">אתר | UI/UX</span></span>
+ </a>
+ <a href="flyer-baby-products.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-21 is-fit"></span><span class="pf2-tags"><em>פלייר</em><em>שותפות חברתית</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">מיזם למוצרי תינוקות</b><span class="pf2-c">פלייר | מודעה</span></span>
+ </a>
+ <a href="flyer-social-partnership.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-22 is-fit"></span><span class="pf2-tags"><em>פלייר</em><em>שותפות חברתית</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">פלייר תדמית לעמותה</b><span class="pf2-c">פלייר | מודעה</span></span>
+ </a>
+ <a href="flyer-dear-public.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-23 is-fit"></span><span class="pf2-tags"><em>פלייר</em><em>שותפות חברתית</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">מודעה לציבור</b><span class="pf2-c">פלייר | מודעה</span></span>
+ </a>
+ <a href="flyer-hungry-babies.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-24 is-fit"></span><span class="pf2-tags"><em>פלייר</em><em>שותפות חברתית</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">קמפיין תינוקות רעבים</b><span class="pf2-c">פלייר | מודעה</span></span>
+ </a>
+ <a href="flyer-competing-together.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-25 is-fit"></span><span class="pf2-tags"><em>פלייר</em><em>שותפות חברתית</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">פרויקט מתחרים יחד</b><span class="pf2-c">פלייר | מודעה</span></span>
+ </a>
+ <a href="flyer-economic-rehab.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-26 is-fit"></span><span class="pf2-tags"><em>פלייר</em><em>שותפות חברתית</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">פרויקט שיקום כלכלי</b><span class="pf2-c">פלייר | מודעה</span></span>
+ </a>
+ <a href="flyer-social-security.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-27 is-fit"></span><span class="pf2-tags"><em>פלייר</em><em>שותפות חברתית</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">מודעת זכויות ביטוח לאומי</b><span class="pf2-c">פלייר | מודעה</span></span>
+ </a>
+ <a href="flyer-wrapped-in-love.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-28 is-fit"></span><span class="pf2-tags"><em>פלייר</em><em>שותפות חברתית</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">עטופים באהבה</b><span class="pf2-c">פלייר | מודעה</span></span>
+ </a>
+ <a href="friendly-catalog.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-29 is-fit"></span><span class="pf2-tags"><em>פלייר</em><em>קטלוג</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">קטלוג מוצרים — Friendly</b><span class="pf2-c">פלייר | מודעה</span></span>
+ </a>
+ <a href="shave-kesef-metals.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-30 is-fit"></span><span class="pf2-tags"><em>מודעה</em><em>שווה כסף</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">קניית מתכות ואלקטרוניקה</b><span class="pf2-c">מודעה</span></span>
+ </a>
+ <a href="shave-kesef-office.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-31 is-fit"></span><span class="pf2-tags"><em>מודעה</em><em>שווה כסף</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">פינוי ציוד משרדים</b><span class="pf2-c">מודעה</span></span>
+ </a>
+ <a href="shave-kesef-moving.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-32 is-fit"></span><span class="pf2-tags"><em>מודעה</em><em>שווה כסף</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">הובלות קטנות בנתניה</b><span class="pf2-c">מודעה</span></span>
+ </a>
+ <a href="shave-kesef-silver.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-33 is-fit"></span><span class="pf2-tags"><em>מודעה</em><em>שווה כסף</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">קניית כלי כסף ותכשיטים</b><span class="pf2-c">מודעה</span></span>
+ </a>
+ <a href="shave-kesef-bottles.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-34 is-fit"></span><span class="pf2-tags"><em>מודעה</em><em>שווה כסף</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">בקבוקים ופחיות</b><span class="pf2-c">מודעה</span></span>
+ </a>
+ <a href="shave-kesef-buys-all.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-35 is-fit"></span><span class="pf2-tags"><em>מודעה</em><em>שווה כסף</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">חיים קונה הכל</b><span class="pf2-c">מודעה</span></span>
+ </a>
+ <a href="shave-kesef-ac.html" class="pf2-card" data-cat="פליירים ומודעות">
+ <span class="pf2-img"><span class="pf2-bg wcard-bg-36 is-fit"></span><span class="pf2-tags"><em>מודעה</em><em>שווה כסף</em></span></span>
+ <span class="pf2-meta"><b class="pf2-t">קניית מזגנים</b><span class="pf2-c">מודעה</span></span>
+ </a>
  </div>
  </div>
 </section>
@@ -478,41 +631,26 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 </footer>
 
 <script src="js/script.js?v=15"></script>
-<script src="js/accessibility.js?v=32"></script>
-<script src="js/chat-widget.js?v=20" defer></script>
+<script src="js/accessibility.js?v=36"></script>
+<script src="js/chat-widget.js?v=31" defer></script>
 <script>
-// Bento layout: size cards by their position among the visible ones
-function layoutWorks(){
- const vis=[...document.querySelectorAll('.wcard')].filter(c=>c.style.display!=='none');
- vis.forEach((c,i)=>{
- c.classList.remove('w7','w5','w12');
- let cls=(i%4===0||i%4===3)?'w7':'w5';
- if(i===vis.length-1&&i%2===0)cls='w12';
- c.classList.add(cls);
- });
-}
-layoutWorks();
-// Filter tabs
-document.querySelectorAll('.ftab').forEach(tab => {
- tab.addEventListener('click', () => {
- document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
- tab.classList.add('active');
- const filter = tab.dataset.filter;
- let shown = 0;
- document.querySelectorAll('.wcard').forEach(card => {
- if (filter === 'all' || (card.dataset.cat && card.dataset.cat.includes(filter))) {
- card.style.display = '';
- card.classList.add('visible');
- shown++;
- } else {
- card.style.display = 'none';
- }
- });
- const soon = document.getElementById('worksSoon');
- if (soon) soon.hidden = shown > 0;
- layoutWorks();
- });
-});
+(function () {
+  var list = document.getElementById('pfList'); if (!list) return;
+  var cards = list.querySelectorAll('.pf2-card'), btns = document.querySelectorAll('.pf2-f');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    cards.forEach(function (c) { io.observe(c); });
+  } else cards.forEach(function (c) { c.classList.add('is-in'); });
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      btns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      cards.forEach(function (c) { var ok = f === 'all' || c.getAttribute('data-cat').split(',').indexOf(f) > -1; c.hidden = !ok; if (ok) c.classList.add('is-in'); });
+      var top = list.getBoundingClientRect().top + scrollY - 110;
+      if (scrollY > top) scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+})();
 </script>
 </body>
 </html>

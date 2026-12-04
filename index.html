@@ -592,7 +592,10 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 .cr-media img.is-swap{opacity:0;transform:scale(.98)}
 .cr-cap{position:absolute;bottom:18px;right:28px;font-size:14px;font-weight:800;color:#00164D;background:rgba(255,255,255,.92);padding:6px 14px;border-radius:20px}
 .cr-quiz{text-align:center;margin-top:40px;font-size:17px;font-weight:700;color:#00164D}
-.cr-quiz a{color:#015CFD;text-decoration:underline;text-underline-offset:4px;margin-right:6px}
+.cr-quiz{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 18px}
+.cr-quiz a{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:8px;background:#015CFD;color:#fff!important;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(1,92,253,.25);transition:background .3s,transform .3s}
+.cr-quiz a:hover{background:#0141E7;transform:translateY(-2px)}
+.cr-quiz a:focus-visible{outline:3px solid #009AFE;outline-offset:3px}
 @media(max-width:900px){.cr-grid{grid-template-columns:1fr;gap:28px}.cr-media{position:relative;top:auto;order:-1;padding:22px 16px 52px}.cr-body{padding-left:0}}
 
 /* ── TESTIMONIALS (quote stage) ── */
@@ -659,7 +662,7 @@ html[dir=rtl] .hero-stack,.hero-stack{align-items:flex-end}
 .cl-c img{position:absolute;left:50%;top:50%;max-height:56%;max-width:72%;width:auto;height:auto;object-fit:contain;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 .cl-sec.is-in .cl-c img.on{opacity:.9;transform:translate(-50%,-50%) scale(1);transition-delay:calc(.2s + var(--i,0)*.05s)}
 .cl-c img.on{transition-delay:0s}
-.cl-c img.out{opacity:0;transform:translate(-50%,-50%) scale(1.06);transition-delay:0s}
+.cl-c img.out{opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .35s ease,transform .35s ease;transition-delay:0s}
 .cl-c:hover img.on{opacity:1}
 .cl-more{text-align:center;margin-top:30px;font-size:16px;font-weight:700;color:#4B5563}
 @media(max-width:900px){.cl-grid{grid-template-columns:repeat(3,1fr)}.cl-c:not(:nth-child(6n+1)){border-right:none}.cl-c:not(:nth-child(3n+1)){border-right:1.5px solid rgba(1,92,253,.14)}}
@@ -669,6 +672,115 @@ html[dir=rtl] .hero-stack,.hero-stack{align-items:flex-end}
 .mob-social a{width:42px;height:42px;border-radius:50%;display:flex!important;align-items:center;justify-content:center;background:#EEF4FF;border:1.5px solid rgba(1,92,253,.18);color:#015CFD!important}
 .mob-social a:hover{background:#015CFD;color:#fff!important}
 .mob-social svg{width:18px;height:18px;color:inherit!important}
+
+/* ── WHAT I CREATE v2 (full-width rows, image inside) ── */
+.cr2-list{list-style:none;margin:44px 0 0;padding:0}
+.cr2-list::before,.cr2-row::after{content:"";display:block;height:1.5px;background:rgba(1,92,253,.2);transform-origin:right;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.65,0,.35,1)}
+.cr2-sec.is-in .cr2-list::before,.cr2-sec.is-in .cr2-row::after{transform:scaleX(1)}
+.cr2-sec.is-in .cr2-row:nth-child(2)::after{transition-delay:.1s}.cr2-sec.is-in .cr2-row:nth-child(3)::after{transition-delay:.2s}.cr2-sec.is-in .cr2-row:nth-child(4)::after{transition-delay:.3s}.cr2-sec.is-in .cr2-row:nth-child(5)::after{transition-delay:.4s}.cr2-sec.is-in .cr2-row:nth-child(6)::after{transition-delay:.5s}
+.cr2-h{margin:0}
+.cr2-head{width:100%;display:grid;grid-template-columns:64px 1fr 48px;align-items:center;gap:18px;padding:30px 0;background:none;border:none;cursor:pointer;font-family:inherit;text-align:right;color:#00164D}
+.cr2-head:focus-visible{outline:3px solid #009AFE;outline-offset:4px}
+.cr2-num{font-size:17px;font-weight:800;color:#015CFD}
+.cr2-t{font-size:clamp(23px,2.6vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.2;transition:transform .5s cubic-bezier(.22,1,.36,1),color .3s}
+.cr2-head:hover .cr2-t{transform:translateX(-10px);color:#015CFD}
+.cr2-row.is-open .cr2-t{color:#015CFD}
+.cr2-ic{position:relative;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(1,92,253,.35);justify-self:end;transition:background .4s,border-color .4s}
+.cr2-ic svg{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;fill:none;stroke:#015CFD;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1)}
+.cr2-ic .ar{opacity:0;transform:rotate(-90deg)}
+.cr2-head:hover .cr2-ic .pl{transform:rotate(90deg)}
+.cr2-row.is-open .cr2-ic{background:#015CFD;border-color:#015CFD}
+.cr2-row.is-open .cr2-ic svg{stroke:#fff}
+.cr2-row.is-open .cr2-ic .pl{opacity:0;transform:rotate(90deg) scale(.6)}
+.cr2-row.is-open .cr2-ic .ar{opacity:1;transform:none}
+.cr2-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.65,0,.35,1)}
+.cr2-row.is-open .cr2-body{grid-template-rows:1fr}
+.cr2-bi{overflow:hidden}
+.cr2-grid{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(30px,5vw,72px);padding:4px 0 44px;align-items:center}
+.cr2-txt{padding-right:82px;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.cr2-row.is-open .cr2-txt{opacity:1;transform:none;transition-delay:.25s}
+.cr2-txt p{font-size:18px;line-height:1.8;color:#374151;margin:0 0 30px;max-width:520px}
+.cr2-inc{list-style:none;display:flex;flex-wrap:wrap;gap:16px 26px;margin:0 0 32px;padding:0}
+.cr2-inc li{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#00164D;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
+.cr2-row.is-open .cr2-inc li{opacity:1;transform:none}
+.cr2-row.is-open .cr2-inc li:nth-child(1){transition-delay:.4s}.cr2-row.is-open .cr2-inc li:nth-child(2){transition-delay:.52s}.cr2-row.is-open .cr2-inc li:nth-child(3){transition-delay:.64s}
+.cr2-inc i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#E3EDFF;color:#015CFD}
+.cr2-inc li:nth-child(2) i{background:#E4F6FA;color:#0891B2}
+.cr2-inc li:nth-child(3) i{background:#EEEAFF;color:#6D28D9}
+.cr2-inc svg{width:17px;height:17px}
+.cr2-lnk{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:8px;background:#015CFD;color:#fff!important;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(1,92,253,.25);transition:background .3s,transform .3s,box-shadow .3s}
+.cr2-lnk:hover{background:#0141E7;transform:translateY(-2px);box-shadow:0 12px 28px rgba(1,92,253,.35)}
+.cr2-lnk:focus-visible{outline:3px solid #009AFE;outline-offset:3px}
+@media(max-width:600px){.cr2-lnk{width:100%;justify-content:center}}
+.cr2-img{border-radius:22px;overflow:hidden;background:#E9F0FF url('images/ombee-background.webp') center/cover no-repeat;padding:22px;opacity:0;transform:scale(.97);transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1);box-shadow:0 20px 50px rgba(0,22,77,.12)}
+.cr2-row.is-open .cr2-img{opacity:1;transform:none;transition-delay:.2s}
+.cr2-img img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+@media(max-width:900px){.cr2-head{grid-template-columns:40px 1fr 44px;gap:10px;padding:22px 0}.cr2-grid{grid-template-columns:1fr;gap:22px;padding-bottom:32px}.cr2-img{order:-1;padding:14px}.cr2-txt{padding-right:0}.cr2-txt p{font-size:16.5px;margin-bottom:22px}.cr2-inc{gap:12px 18px;margin-bottom:22px}.cr2-inc i{width:36px;height:36px}}
+@media(max-width:768px){.footer-bottom{background:linear-gradient(180deg,transparent 30%,rgba(0,22,77,.82) 62%,rgba(0,22,77,.92)),#00164D url('images/footer-bg.webp') center 12%/cover no-repeat!important}.footer-bottom span,.footer-bottom a{color:#fff!important;text-shadow:0 1px 6px rgba(0,22,77,.6)}}
+
+/* ── HOME WORKS: dark draggable carousel ── */
+.wk{position:relative;overflow:hidden;isolation:isolate;background:#F3F7FF;color:#00164D;padding:clamp(70px,7vw,110px) 0 clamp(64px,6vw,100px)}
+.wk::before{content:"";position:absolute;inset:0;z-index:-1;background:url('images/ombee-background.webp') center/cover no-repeat;opacity:.18;pointer-events:none}
+.wk .script-word.wk-script{margin:0 auto!important}
+.wk-h{text-align:center;font-size:clamp(32px,3.6vw,52px);font-weight:900;letter-spacing:-.02em;margin:0 0 12px;color:#00164D}
+.wk-h span{color:#015CFD}
+.wk-sub{text-align:center;font-size:clamp(16.5px,1.3vw,19px);color:#4B5563;margin:0 0 clamp(34px,4vw,54px)}
+.wk-wrap{position:relative}
+.wk-track{--gap:clamp(16px,1.8vw,28px);--pad:clamp(20px,5vw,80px);display:flex;gap:var(--gap);overflow-x:auto;overflow-y:hidden;padding:6px var(--pad) 10px;scroll-padding:0 var(--pad);scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain}
+.wk-track::-webkit-scrollbar{display:none}
+.wk-track:focus-visible{outline:3px solid #009AFE;outline-offset:-3px}
+.wk-track.is-drag{scroll-snap-type:none}
+.wk-track.is-drag .wk-it{transform:scale(.965)}
+.wk-wrap.has-cur .wk-track{cursor:none}
+.wk-it{flex:0 0 calc((100% - 2 * var(--pad) - var(--gap)) / 2);scroll-snap-align:start;display:block;text-decoration:none;color:#00164D;transition:transform .5s cubic-bezier(.22,1,.36,1);-webkit-user-drag:none}
+.wk-img{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#E3EDFF;box-shadow:0 16px 40px rgba(0,22,77,.12);opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.wk.is-in .wk-img{opacity:1;transform:none}
+.wk.is-in .wk-it:nth-child(2) .wk-img{transition-delay:.1s}.wk.is-in .wk-it:nth-child(3) .wk-img{transition-delay:.2s}.wk.is-in .wk-it:nth-child(4) .wk-img{transition-delay:.3s}
+.wk-img img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.wk-it:hover .wk-img img{transform:scale(1.07)}
+.wk-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 2px 0}
+.wk-meta b{font-size:clamp(17px,1.35vw,21px);font-weight:800}
+.wk-meta span{font-size:14.5px;color:#6B7280;white-space:nowrap;transition:color .3s}
+.wk-it:hover .wk-meta span,.wk-it:hover .wk-meta b{color:#015CFD}
+.wk-cur{position:absolute;left:0;top:0;z-index:5;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:rgba(1,92,253,.78);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(255,255,255,.6);color:#fff;box-shadow:0 10px 30px rgba(1,92,253,.3);display:grid;place-items:center;font-size:15px;font-weight:700;pointer-events:none;transform:scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.wk-cur.is-on{transform:scale(1)}
+.wk-track.is-drag~.wk-cur{transform:scale(.78)}
+.wk-bar{display:flex;align-items:center;gap:clamp(18px,2vw,28px);padding-top:clamp(26px,3vw,40px)}
+.wk-nav{display:flex;gap:10px}
+.wk-arr{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(1,92,253,.45);background:#fff;color:#015CFD;display:grid;place-items:center;padding:0;cursor:pointer;transition:background .3s,color .3s}
+.wk-arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wk-arr:hover{background:#015CFD;color:#fff}
+.wk-arr:focus-visible{outline:3px solid #009AFE;outline-offset:3px}
+.wk-prog{position:relative;flex:1;height:1px;background:rgba(1,92,253,.2)}
+.wk-prog i{position:absolute;top:-1px;right:0;height:3px;width:12%;background:#015CFD;border-radius:2px;transition:width .2s linear}
+.wk-btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 32px;border-radius:8px;background:#015CFD;color:#fff!important;font-size:15.5px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 10px 26px rgba(1,92,253,.35);transition:background .3s,transform .3s}
+.wk-btn:hover{background:#0141E7;transform:translateY(-2px)}
+@media(max-width:900px){.wk-it{flex-basis:calc(100% - 2 * var(--pad) - 40px)}}
+@media(max-width:600px){.wk-bar{flex-wrap:wrap}.wk-prog{order:-1;flex-basis:100%}.wk-nav{order:1}.wk-btn{order:2;flex:1}.wk-meta span{font-size:13px}}
+
+/* about stats v2 */
+.as2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:30px}
+.as2 .astat,.as2 .astat:nth-child(2){position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 12px 18px;background:#fff;border:1.5px solid rgba(1,92,253,.14);border-radius:18px;box-shadow:0 8px 22px rgba(0,22,77,.06);overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s}
+.as2 .astat::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#009AFE,#015CFD)}
+.as2 .astat:hover{border-color:rgba(1,92,253,.45);transform:translateY(-3px);box-shadow:0 14px 30px rgba(1,92,253,.13)}
+.as2-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#E9F1FF;color:#015CFD;margin-bottom:4px}
+.as2-ic svg{width:21px;height:21px}
+.as2 .snum,.as2 .astat:nth-child(2) .snum{display:flex;align-items:flex-start;justify-content:center;font-size:38px;font-weight:900;letter-spacing:-.03em;color:#00164D;line-height:1;margin:0}
+.as2 .snum sup{font-size:.5em;color:#015CFD;margin-left:2px;margin-top:2px;line-height:1}
+.as2 .slbl,.as2 .astat:nth-child(2) .slbl{font-size:14px;font-weight:600;color:#6B7280}
+@media(max-width:420px){.as2{gap:8px}.as2 .astat,.as2 .astat:nth-child(2){padding:14px 4px}.as2-ic{width:34px;height:34px}.as2 .snum{font-size:clamp(24px,7.5vw,30px)}.as2 .slbl{font-size:12px}}
+
+/* skills v2: tool cards with real logos */
+.sk2{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 34px}
+.sk2-i{display:flex;align-items:center;gap:11px;padding:11px 12px;background:#fff;border:1.5px solid rgba(1,92,253,.14);border-radius:14px;box-shadow:0 6px 18px rgba(0,22,77,.05);transition:border-color .3s,transform .3s,box-shadow .3s}
+.sk2-i:hover{border-color:rgba(1,92,253,.45);transform:translateY(-3px);box-shadow:0 12px 26px rgba(1,92,253,.12)}
+.sk2-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.sk2-ic svg{width:20px;height:20px}
+.sk2-t{display:flex;flex-direction:column;min-width:0;line-height:1.25;text-align:right}
+.sk2-t b{font-size:14.5px;font-weight:800;color:#00164D;white-space:nowrap}
+.sk2-t small{font-size:12.5px;color:#6B7280}
+@media(max-width:600px){.sk2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sk2-i{padding:10px}.sk2-ic{width:34px;height:34px}.sk2-t b{font-size:13.5px}}
+@media(max-width:420px){.script-word{font-size:clamp(40px,14.5vw,64px)!important;max-width:100%}}
 </style>
 </head>
 <body>
@@ -793,11 +905,11 @@ html[dir=rtl] .hero-stack,.hero-stack{align-items:flex-end}
  <div class="hero-glow"></div>
  <div class="hero-glow2"></div>
  <div class="container hero-inner">
- <div class="hero-photo reveal"><img src="images/ben-eliyahu.webp" alt="עמרי בן אליהו, מעצב גרפי ו-UI/UX" fetchpriority="high" decoding="async"/><span class="hero-photo-tag">עמרי בן אליהו · OMBee</span></div>
+ <div class="hero-photo reveal"><img src="images/ben-eliyahu.webp" alt="עמרי בן אליהו, מעצב גרפי ו-UI/UX" fetchpriority="high" decoding="async"/><span class="hero-photo-tag">עמרי בן אליהו · סטודיו OMBee · מאז 2014</span></div>
  <div>
  <p class="hero-stack" lang="en" aria-hidden="true"><span><b>Branding</b></span><span><b>UI UX</b></span><span><b>Web Design</b></span></p>
  <h1 class="sr-only">OMBee — מיתוג, עיצוב UI/UX ובניית אתרים, בהובלת עמרי בן אליהו</h1>
- <p class="hero-sub reveal">אמרו לך פעם שמגיע לעסק שלך משהו שמרגיש בדיוק כמוהו? עם הסטייל, הערכים והקול שלו — משהו שתתגאה להראות. אז הנה: מגיע לך מותג ונכס דיגיטלי משלך.<br/>אני אעצב ואבנה לך מיתוג ואתר שמתאימים לך ולקהל שלך, ויביאו אליך את הלקוחות הנכונים.<span class="hero-sign">עמרי בן אליהו · סטודיו OMBee · מאז 2014</span></p>
+ <p class="hero-sub reveal">אמרו לך פעם שמגיע לעסק שלך משהו שמרגיש בדיוק כמוהו? עם הסטייל, הערכים והקול שלו — משהו שתתגאה להראות. אז הנה: מגיע לך מותג ונכס דיגיטלי משלך.<br/>אני אעצב ואבנה לך מיתוג ואתר שמתאימים לך ולקהל שלך, ויביאו אליך את הלקוחות הנכונים.</p>
  <div class="hero-row reveal">
  <div class="hero-actions">
  <a href="portfolio.html" class="btn btn-cy">צפייה בעבודות</a>
@@ -841,15 +953,19 @@ html[dir=rtl] .hero-stack,.hero-stack{align-items:flex-end}
   var all = JSON.parse(grid.getAttribute('data-logos')), cells = grid.querySelectorAll('.cl-c');
   var shown = [].map.call(cells, function (c, i) { return i; }), next = cells.length, last = -1, timer = null;
   function swap() {
-    if (all.length <= cells.length) return;
+    if (all.length <= cells.length || document.hidden) return;
     var k; do { k = Math.floor(Math.random() * cells.length); } while (k === last); last = k;
-    var cell = cells[k], old = cell.querySelector('img.on'), item = all[next % all.length];
+    var cell = cells[k], old = cell.querySelector('img'), item = all[next % all.length];
     var hidden = shown[k]; shown[k] = next % all.length; next = (next + 1) % all.length;
     while (shown.indexOf(next % all.length) > -1) next = (next + 1) % all.length;
     var img = new Image(); img.alt = item[1]; img.decoding = 'async'; img.src = item[0];
-    cell.appendChild(img);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { img.className = 'on'; if (old) old.className = 'out'; }); });
-    setTimeout(function () { if (old && old.parentNode) old.parentNode.removeChild(old); }, 1200);
+    /* sequential: the old logo fades out fully, only then the new one fades in (no overlap) */
+    if (old) old.className = 'out';
+    setTimeout(function () {
+      [].forEach.call(cell.querySelectorAll('img'), function (x) { x.parentNode.removeChild(x); }); /* never more than one logo per cell */
+      cell.appendChild(img);
+      void img.offsetWidth; img.className = 'on';
+    }, 380);
   }
   function start() { if (!timer) timer = setInterval(swap, 2600); }
   function stop() { clearInterval(timer); timer = null; }
@@ -880,113 +996,130 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
 </script>
 
 <!-- SERVICES -->
-<section class="services section" id="services">
+<section class="services section cr2-sec" id="services">
  <div class="container">
  <div class="section-header reveal">
  <p class="script-word" lang="en" aria-hidden="true">Services</p>
  <h2 class="section-title">מה אני <span class="title-out">יודע ליצור</span></h2>
  <p class="cr-sub">מהאפיון הראשון, דרך העיצוב והבנייה, ועד הליווי אחרי ההשקה — כל מה שהעסק שלך צריך, במקום אחד.</p>
  </div>
- <div class="cr-grid">
- <ul class="cr-list reveal" id="createList">
- <li class="cr-row is-open" data-img="images/mockup-sapir-kitchen-2026.webp" data-alt="המטבח של ספיר — לוגו ומיתוג">
- <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="true" aria-controls="crB0" id="crH0"><span class="cr-num">01</span><span class="cr-t">עיצוב גרפי ומיתוג</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
- <div class="cr-body" id="crB0" role="region" aria-labelledby="crH0">
- <p>לוגו וזהות מותגית שמספרים את הסיפור של העסק — מהסקיצה הראשונה ועד חוברת מותג, לדיגיטל ולדפוס.</p>
- <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>לוגו</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>זהות מותגית</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>דפוס ודיגיטל</li></ul>
- <a class="cr-link" href="graphic-design.html">לעבודות מיתוג ולפרטים</a>
- </div>
+ <ul class="cr2-list" id="createList">
+ <li class="cr2-row is-open">
+ <h3 class="cr2-h"><button class="cr2-head" type="button" aria-expanded="true" aria-controls="crB0" id="crH0"><span class="cr2-num">01</span><span class="cr2-t">עיצוב גרפי ומיתוג</span><span class="cr2-ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></h3>
+ <div class="cr2-body" id="crB0" role="region" aria-labelledby="crH0"><div class="cr2-bi"><div class="cr2-grid">
+ <div class="cr2-txt"><p>לוגו וזהות מותגית שמספרים את הסיפור של העסק — מהסקיצה הראשונה ועד חוברת מותג, לדיגיטל ולדפוס.</p><ul class="cr2-inc"><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>לוגו</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>זהות מותגית</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>דפוס ודיגיטל</li></ul><a class="cr2-lnk" href="graphic-design.html">לעבודות מיתוג ולפרטים</a></div>
+ <div class="cr2-img"><img src="images/mockup-sapir-kitchen-2026.webp" alt="המטבח של ספיר — לוגו ומיתוג" loading="lazy" decoding="async"/></div>
+ </div></div></div>
  </li>
- <li class="cr-row" data-img="images/Mockup_Agrosoft_AgroSmart%202026.webp" data-alt="AgroSmart — אפיון ועיצוב אפליקציה">
- <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB1" id="crH1"><span class="cr-num">02</span><span class="cr-t">אפיון אתרים ומערכות</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
- <div class="cr-body" id="crB1" role="region" aria-labelledby="crH1" hidden>
- <p>לפני שמעצבים ובונים — ממפים יחד מסכים, תהליכים ומשתמשים, כדי שכולם ידברו על אותו דבר מהיום הראשון.</p>
- <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>מחקר</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>מפת אתר</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Wireframes</li></ul>
- <a class="cr-link" href="ux-planning.html">לפרטים על אפיון</a>
- </div>
+ <li class="cr2-row">
+ <h3 class="cr2-h"><button class="cr2-head" type="button" aria-expanded="false" aria-controls="crB1" id="crH1"><span class="cr2-num">02</span><span class="cr2-t">אפיון אתרים ומערכות</span><span class="cr2-ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></h3>
+ <div class="cr2-body" id="crB1" role="region" aria-labelledby="crH1"><div class="cr2-bi"><div class="cr2-grid">
+ <div class="cr2-txt"><p>לפני שמעצבים ובונים — ממפים יחד מסכים, תהליכים ומשתמשים, כדי שכולם ידברו על אותו דבר מהיום הראשון.</p><ul class="cr2-inc"><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>מחקר</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>מפת אתר</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Wireframes</li></ul><a class="cr2-lnk" href="ux-planning.html">לפרטים על אפיון</a></div>
+ <div class="cr2-img"><img src="images/Mockup_Agrosoft_AgroSmart%202026.webp" alt="AgroSmart — אפיון ועיצוב אפליקציה" loading="lazy" decoding="async"/></div>
+ </div></div></div>
  </li>
- <li class="cr-row" data-img="images/mockup-web-new-agrosoft%202026.webp?v=5" data-alt="Agrosoft — בניית אתר">
- <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB2" id="crH2"><span class="cr-num">03</span><span class="cr-t">בניית אתרים וחנויות אונליין</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
- <div class="cr-body" id="crB2" role="region" aria-labelledby="crH2" hidden>
- <p>אתר בעיצוב אישי, בלי תבניות — מעוצב ב-Figma, נבנה ב-AI ומותאם לכל מסך, כדי להביא לעסק פניות ולקוחות.</p>
- <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>עיצוב ב-Figma</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>בנייה ב-AI</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>התאמה לכל מסך</li></ul>
- <a class="cr-link" href="website-design.html">לפרטים על בניית אתרים</a>
- </div>
+ <li class="cr2-row">
+ <h3 class="cr2-h"><button class="cr2-head" type="button" aria-expanded="false" aria-controls="crB2" id="crH2"><span class="cr2-num">03</span><span class="cr2-t">בניית אתרים וחנויות אונליין</span><span class="cr2-ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></h3>
+ <div class="cr2-body" id="crB2" role="region" aria-labelledby="crH2"><div class="cr2-bi"><div class="cr2-grid">
+ <div class="cr2-txt"><p>אתר בעיצוב אישי, בלי תבניות — מעוצב ב-Figma, נבנה ב-AI ומותאם לכל מסך, כדי להביא לעסק פניות ולקוחות.</p><ul class="cr2-inc"><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>עיצוב ב-Figma</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>בנייה ב-AI</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>התאמה לכל מסך</li></ul><a class="cr2-lnk" href="website-design.html">לפרטים על בניית אתרים</a></div>
+ <div class="cr2-img"><img src="images/Mockup_Good%20chocolate%202026.webp" alt="Good Chocolate — אתר לחנות שוקולד בוטיק" loading="lazy" decoding="async"/></div>
+ </div></div></div>
  </li>
- <li class="cr-row" data-img="images/Mockup_Good%20chocolate%202026.webp" data-alt="Good Chocolate — אתר תדמית">
- <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB3" id="crH3"><span class="cr-num">04</span><span class="cr-t">שיפוץ אתר קיים</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
- <div class="cr-body" id="crB3" role="region" aria-labelledby="crH3" hidden>
- <p>אתר שנראה ישן מאבד לקוחות. מחדשים את העיצוב, משפרים את המהירות ושומרים על התוכן והדירוג בגוגל.</p>
- <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>עיצוב מחדש</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>מהירות</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>חוויית משתמש</li></ul>
- <a class="cr-link" href="website-redesign.html">לפרטים על שיפוץ אתר</a>
- </div>
+ <li class="cr2-row">
+ <h3 class="cr2-h"><button class="cr2-head" type="button" aria-expanded="false" aria-controls="crB3" id="crH3"><span class="cr2-num">04</span><span class="cr2-t">שיפוץ אתר קיים</span><span class="cr2-ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></h3>
+ <div class="cr2-body" id="crB3" role="region" aria-labelledby="crH3"><div class="cr2-bi"><div class="cr2-grid">
+ <div class="cr2-txt"><p>אתר שנראה ישן מאבד לקוחות. מחדשים את העיצוב, משפרים את המהירות ושומרים על התוכן והדירוג בגוגל.</p><ul class="cr2-inc"><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>עיצוב מחדש</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>מהירות</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>חוויית משתמש</li></ul><a class="cr2-lnk" href="website-redesign.html">לפרטים על שיפוץ אתר</a></div>
+ <div class="cr2-img"><img src="images/mockup-web-new-agrosoft%202026.webp?v=5" alt="Agrosoft — שיפוץ ועיצוב מחדש לאתר" loading="lazy" decoding="async"/></div>
+ </div></div></div>
  </li>
- <li class="cr-row" data-img="images/mockup-arava-heritage-2026.webp" data-alt="רותי ושי בן אליהו — אתר מורשת">
- <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB4" id="crH4"><span class="cr-num">05</span><span class="cr-t">נגישות אתרים</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
- <div class="cr-body" id="crB4" role="region" aria-labelledby="crH4" hidden>
- <p>הנגשה לפי התקן הישראלי ת"י 5568 — בדיקה, תיקונים, תו נגישות והצהרת נגישות, כדי שכל גולש יוכל להשתמש באתר.</p>
- <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ת"י 5568</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>תו נגישות</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>הצהרת נגישות</li></ul>
- <a class="cr-link" href="web-accessibility.html">לפרטים על נגישות</a>
- </div>
+ <li class="cr2-row">
+ <h3 class="cr2-h"><button class="cr2-head" type="button" aria-expanded="false" aria-controls="crB4" id="crH4"><span class="cr2-num">05</span><span class="cr2-t">נגישות אתרים</span><span class="cr2-ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></h3>
+ <div class="cr2-body" id="crB4" role="region" aria-labelledby="crH4"><div class="cr2-bi"><div class="cr2-grid">
+ <div class="cr2-txt"><p>הנגשה לפי התקן הישראלי ת"י 5568 — בדיקה, תיקונים, תו נגישות והצהרת נגישות, כדי שכל גולש יוכל להשתמש באתר.</p><ul class="cr2-inc"><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>ת"י 5568</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>תו נגישות</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>הצהרת נגישות</li></ul><a class="cr2-lnk" href="web-accessibility.html">לפרטים על נגישות</a></div>
+ <div class="cr2-img"><img src="images/mockup-arava-heritage-2026.webp" alt="רותי ושי בן אליהו — אתר מורשת" loading="lazy" decoding="async"/></div>
+ </div></div></div>
  </li>
- <li class="cr-row" data-img="images/Mockup_Agrosoft_Service%20Calls%20System%202026.webp" data-alt="Agrosoft — מערכת קריאות שירות">
- <h3 class="cr-h"><button class="cr-head" type="button" aria-expanded="false" aria-controls="crB5" id="crH5"><span class="cr-num">06</span><span class="cr-t">תחזוקה ותמיכה</span><span class="cr-ic" aria-hidden="true"></span></button></h3>
- <div class="cr-body" id="crB5" role="region" aria-labelledby="crH5" hidden>
- <p>עדכונים, אבטחה, גיבויים וליווי שוטף — כדי שהאתר יישאר מהיר, בטוח ומעודכן, ואת/ה תתרכז/י בעסק.</p>
- <ul class="cr-tags"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>עדכונים</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>אבטחה וגיבויים</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>תמיכה זמינה</li></ul>
- <a class="cr-link" href="maintenance-support.html">לפרטים על תחזוקה</a>
- </div>
+ <li class="cr2-row">
+ <h3 class="cr2-h"><button class="cr2-head" type="button" aria-expanded="false" aria-controls="crB5" id="crH5"><span class="cr2-num">06</span><span class="cr2-t">תחזוקה ותמיכה</span><span class="cr2-ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></h3>
+ <div class="cr2-body" id="crB5" role="region" aria-labelledby="crH5"><div class="cr2-bi"><div class="cr2-grid">
+ <div class="cr2-txt"><p>עדכונים, אבטחה, גיבויים וליווי שוטף — כדי שהאתר יישאר מהיר, בטוח ומעודכן, ואת/ה תתרכז/י בעסק.</p><ul class="cr2-inc"><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>עדכונים</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>אבטחה וגיבויים</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>תמיכה זמינה</li></ul><a class="cr2-lnk" href="maintenance-support.html">לפרטים על תחזוקה</a></div>
+ <div class="cr2-img"><img src="images/Mockup_Agrosoft_Service%20Calls%20System%202026.webp" alt="Agrosoft — מערכת קריאות שירות" loading="lazy" decoding="async"/></div>
+ </div></div></div>
  </li>
  </ul>
- <div class="cr-media reveal" aria-hidden="true"><img id="createImg" src="images/mockup-sapir-kitchen-2026.webp" alt="" loading="lazy" decoding="async"/><span class="cr-cap" id="createCap">המטבח של ספיר — לוגו ומיתוג</span></div>
- </div>
  <p class="cr-quiz reveal">לא בטוח/ה מה מתאים לך? <a href="website-quiz.html">למילוי שאלון התאמת אתר</a></p>
  </div>
 </section>
 
 <script>
 (function () {
-  var list = document.getElementById('createList'), img = document.getElementById('createImg'), cap = document.getElementById('createCap');
-  if (!list) return;
+  var list = document.getElementById('createList'); if (!list) return;
+  var sec = list.closest('section');
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { threshold: .15 }); io.observe(sec); } else sec.classList.add('is-in');
   list.addEventListener('click', function (e) {
-    var b = e.target.closest('.cr-head'); if (!b) return;
-    var row = b.closest('.cr-row'), open = row.classList.contains('is-open');
-    [].forEach.call(list.children, function (r) {
-      var on = r === row && !open;
-      r.classList.toggle('is-open', on);
-      r.querySelector('.cr-head').setAttribute('aria-expanded', on ? 'true' : 'false');
-      r.querySelector('.cr-body').hidden = !on;
-    });
-    if (!open && img) {
-      img.classList.add('is-swap');
-      setTimeout(function () { img.src = row.getAttribute('data-img'); cap.textContent = row.getAttribute('data-alt'); img.classList.remove('is-swap'); }, 180);
-    }
+    var b = e.target.closest('.cr2-head'); if (!b) return;
+    var row = b.closest('.cr2-row'), open = row.classList.contains('is-open');
+    [].forEach.call(list.children, function (r) { var on = r === row && !open; r.classList.toggle('is-open', on); r.querySelector('.cr2-head').setAttribute('aria-expanded', on ? 'true' : 'false'); });
   });
 })();
 </script>
 
 <!-- WORK -->
-<section class="work section" id="work">
+<section class="wk" id="work">
  <div class="container">
- <div class="section-header reveal">
- <p class="script-word" lang="en" aria-hidden="true">Portfolio</p>
- <h2 class="section-title">עבודות <span class="title-out">נבחרות</span></h2>
+ <p class="script-word wk-script" lang="en" aria-hidden="true">Portfolio</p>
+ <h2 class="wk-h">עבודות <span>נבחרות</span></h2>
+ <p class="wk-sub">כמה מהפרויקטים שעיצבתי ובניתי לאחרונה.</p>
  </div>
- <div class="work-grid">
- <a href="arava-heritage.html" class="wcard reveal"><div class="wcard-bg wcard-bg-11"></div><div class="wcat">אתר · UI/UX</div><div class="wcard-content"><div class="wtags"><span>אתר מורשת</span><span>UI/UX</span></div><h3>רותי ושי בן אליהו</h3></div></a>
- <a href="sapir-kitchen.html" class="wcard reveal"><div class="wcard-bg wcard-bg-12"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>עיצוב לוגו</span><span>מיתוג</span></div><h3>המטבח של ספיר</h3></div></a>
- <a href="agrosoft.html" class="wcard reveal"><div class="wcard-bg wcard-bg-1"></div><div class="wcat">אתר · UI/UX</div><div class="wcard-content"><div class="wtags"><span>AI</span><span>Figma</span><span>UI/UX</span></div><h3>Agrosoft</h3></div></a>
- <a href="yevulei-hakfar.html" class="wcard reveal"><div class="wcard-bg wcard-bg-3"></div><div class="wcat">e-Commerce</div><div class="wcard-content"><div class="wtags"><span>WooCommerce</span><span>UX</span></div><h3>WooCommerce</h3></div></a>
- <a href="oren-repairs.html" class="wcard reveal"><div class="wcard-bg wcard-bg-4"></div><div class="wcat">זהות מותגית</div><div class="wcard-content"><div class="wtags"><span>Brand</span><span>Print</span></div><h3>Oren Repairs</h3></div></a>
- <a href="agrotalk.html" class="wcard reveal"><div class="wcard-bg wcard-bg-5"></div><div class="wcat">אפליקציה · UX</div><div class="wcard-content"><div class="wtags"><span>App Design</span><span>Prototype</span><span>Figma</span></div><h3>AgroTalk</h3></div></a>
- <a href="dog-training.html" class="wcard reveal"><div class="wcard-bg wcard-bg-8"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>Brand</span><span>Logo</span></div><h3>Dog Training Workshop</h3></div></a>
- <a href="agrosoft-service-calls.html" class="wcard reveal"><div class="wcard-bg wcard-bg-9"></div><div class="wcat">אתר · UI/UX</div><div class="wcard-content"><div class="wtags"><span>AI</span><span>UI/UX</span></div><h3>Agrosoft Service Calls</h3></div></a>
- <a href="agrosmart.html" class="wcard reveal"><div class="wcard-bg wcard-bg-6"></div><div class="wcat">אפליקציה</div><div class="wcard-content"><div class="wtags"><span>App Design</span><span>Figma</span></div><h3>AgroSmart</h3></div></a>
- <a href="ziva-events.html" class="wcard reveal"><div class="wcard-bg wcard-bg-7"></div><div class="wcat">לוגו · מיתוג</div><div class="wcard-content"><div class="wtags"><span>Brand</span><span>Print</span></div><h3>Ziva Events</h3></div></a>
- <a href="good-chocolate.html" class="wcard reveal"><div class="wcard-bg wcard-bg-10"></div><div class="wcat">אתר · UI/UX</div><div class="wcard-content"><div class="wtags"><span>AI</span><span>UI/UX</span></div><h3>Good Chocolate</h3></div></a>
+ <div class="wk-wrap">
+ <div class="wk-track" id="wkTrack" tabindex="0" aria-label="עבודות נבחרות, אפשר לגלול לצדדים">
+ <a class="wk-it" href="arava-heritage.html" draggable="false"><span class="wk-img"><img src="images/mockup-arava-heritage-2026.webp" alt="רותי ושי בן אליהו" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>רותי ושי בן אליהו</b><span>אתר | UI/UX</span></span></a>
+ <a class="wk-it" href="sapir-kitchen.html" draggable="false"><span class="wk-img"><img src="images/mockup-sapir-kitchen-2026.webp" alt="המטבח של ספיר" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>המטבח של ספיר</b><span>לוגו | מיתוג</span></span></a>
+ <a class="wk-it" href="agrosoft.html" draggable="false"><span class="wk-img"><img src="images/mockup-web-new-agrosoft%202026.webp?v=5" alt="Agrosoft" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>Agrosoft</b><span>אתר | UI/UX</span></span></a>
+ <a class="wk-it" href="yevulei-hakfar.html" draggable="false"><span class="wk-img"><img src="images/yevulei-hakfar_Web.webp?v=2" alt="WooCommerce" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>WooCommerce</b><span>e-Commerce</span></span></a>
+ <a class="wk-it" href="oren-repairs.html" draggable="false"><span class="wk-img"><img src="images/Mockup_Oren.webp" alt="Oren Repairs" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>Oren Repairs</b><span>זהות מותגית</span></span></a>
+ <a class="wk-it" href="agrotalk.html" draggable="false"><span class="wk-img"><img src="images/Mockup_Agrosoft_AgtoTalk%202026.webp" alt="AgroTalk" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>AgroTalk</b><span>אפליקציה | UX</span></span></a>
+ <a class="wk-it" href="dog-training.html" draggable="false"><span class="wk-img"><img src="images/Mockup_Dog%20training%20workshop%202022.webp" alt="Dog Training Workshop" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>Dog Training Workshop</b><span>לוגו | מיתוג</span></span></a>
+ <a class="wk-it" href="agrosoft-service-calls.html" draggable="false"><span class="wk-img"><img src="images/Mockup_Agrosoft_Service%20Calls%20System%202026.webp" alt="Agrosoft Service Calls" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>Agrosoft Service Calls</b><span>אתר | UI/UX</span></span></a>
+ <a class="wk-it" href="agrosmart.html" draggable="false"><span class="wk-img"><img src="images/Mockup_Agrosoft_AgroSmart%202026.webp" alt="AgroSmart" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>AgroSmart</b><span>אפליקציה</span></span></a>
+ <a class="wk-it" href="ziva-events.html" draggable="false"><span class="wk-img"><img src="images/Mockup_Ziva%20Events%202022.webp" alt="Ziva Events" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>Ziva Events</b><span>לוגו | מיתוג</span></span></a>
+ <a class="wk-it" href="good-chocolate.html" draggable="false"><span class="wk-img"><img src="images/Mockup_Good%20chocolate%202026.webp" alt="Good Chocolate" loading="lazy" decoding="async" draggable="false"/></span><span class="wk-meta"><b>Good Chocolate</b><span>אתר | UI/UX</span></span></a>
  </div>
+ <div class="wk-cur" aria-hidden="true">לצפייה</div>
+ </div>
+ <div class="container wk-bar">
+ <div class="wk-nav"><button type="button" class="wk-arr" data-d="-1" aria-label="לעבודה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="wk-arr" data-d="1" aria-label="לעבודה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+ <div class="wk-prog" aria-hidden="true"><i></i></div>
+ <a class="wk-btn" href="portfolio.html">לכל העבודות</a>
  </div>
 </section>
+
+<script>
+(function () {
+  var sec = document.getElementById('work'), tr = document.getElementById('wkTrack'); if (!tr) return;
+  var bar = sec.querySelector('.wk-prog i'), cur = sec.querySelector('.wk-cur'), wrap = sec.querySelector('.wk-wrap');
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { threshold: .15 }); io.observe(sec); } else sec.classList.add('is-in');
+  function max() { return tr.scrollWidth - tr.clientWidth; }
+  function prog() { var m = max(), p = m > 0 ? Math.abs(tr.scrollLeft) / m : 1; bar.style.width = (12 + p * 88) + '%'; }
+  tr.addEventListener('scroll', prog, { passive: true }); window.addEventListener('resize', prog); prog();
+  function step() { var it = tr.querySelector('.wk-it'); return it ? it.offsetWidth + parseFloat(getComputedStyle(tr).columnGap || 0) : 300; }
+  /* RTL: "next" moves toward the left (negative scrollLeft) */
+  sec.querySelectorAll('.wk-arr').forEach(function (b) { b.addEventListener('click', function () { tr.scrollBy({ left: -(+b.getAttribute('data-d')) * step(), behavior: 'smooth' }); }); });
+  tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') tr.scrollBy({ left: -step(), behavior: 'smooth' }); if (e.key === 'ArrowRight') tr.scrollBy({ left: step(), behavior: 'smooth' }); });
+  /* mouse drag (touch scrolls natively) */
+  var down = false, moved = false, sx = 0, sl = 0;
+  tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; tr.classList.add('is-drag'); });
+  window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 5) moved = true; tr.scrollLeft = sl - dx; });
+  window.addEventListener('pointerup', function () { if (!down) return; down = false; tr.classList.remove('is-drag'); });
+  tr.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+  /* glass "drag" cursor (desktop with a fine pointer only) */
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    wrap.classList.add('has-cur');
+    tr.addEventListener('pointermove', function (e) { var r = wrap.getBoundingClientRect(); cur.style.left = (e.clientX - r.left) + 'px'; cur.style.top = (e.clientY - r.top) + 'px'; cur.classList.add('is-on'); });
+    tr.addEventListener('pointerleave', function () { cur.classList.remove('is-on'); });
+  }
+})();
+</script>
 
 <!-- TOOLS -->
 <section class="tools-sec" id="tools" aria-labelledby="toolsTitle">
@@ -1039,14 +1172,14 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
  <p class="about-txt">סטודיו OMBee הוקם בשנת 2014 ע"י עמרי בן אליהו.</p>
  <p class="about-txt">עיצוב לוגו, מיתוג עסקי, אפיון אתרים ואפליקציות, ובניית אתרים במערכת AI.</p>
  <p class="about-txt">מוזמנים ליצור איתי קשר להתחלת עבודה משותפת.</p>
- <div class="skills">
- <span class="skill">Figma</span><span class="skill">Illustrator</span><span class="skill">Photoshop</span><span class="skill">UI/UX</span>
- </div>
- <div class="astats">
- <div class="astat"><span class="snum">120+</span><span class="slbl">פרויקטים</span></div>
- <div class="astat"><span class="snum">12+</span><span class="slbl">שנות ניסיון</span></div>
- <div class="astat"><span class="snum">98%</span><span class="slbl">שביעות רצון</span></div>
- </div>
+ <ul class="skills sk2" aria-label="כלים ותחומים">
+ <li class="sk2-i"><span class="sk2-ic" style="--c:#A259FF" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span><span class="sk2-t"><b lang="en">Figma</b><small>עיצוב ממשקים</small></span></li>
+ <li class="sk2-i"><span class="sk2-ic" style="--c:#FF9A00" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg></span><span class="sk2-t"><b lang="en">Illustrator</b><small>לוגואים ואיורים</small></span></li>
+ <li class="sk2-i"><span class="sk2-ic" style="--c:#31A8FF" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg></span><span class="sk2-t"><b lang="en">Photoshop</b><small>עיבוד תמונה</small></span></li>
+ <li class="sk2-i"><span class="sk2-ic" style="--c:#7F54B3" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M.754 9.58a.754.754 0 00-.754.758v2.525c0 .42.339.758.758.758h3.135l1.431.799-.326-.799h2.373a.757.757 0 00.758-.758v-2.525a.757.757 0 00-.758-.758H.754zm2.709.445h.03c.065.001.124.023.179.067a.26.26 0 01.103.19.29.29 0 01-.033.16c-.13.239-.236.64-.322 1.199-.083.541-.114.965-.094 1.267a.392.392 0 01-.039.219.213.213 0 01-.176.12c-.086.006-.177-.034-.263-.124-.31-.316-.555-.788-.735-1.416-.216.425-.375.744-.478.957-.196.376-.363.568-.502.578-.09.007-.166-.069-.233-.228-.17-.436-.352-1.277-.548-2.524a.297.297 0 01.054-.222c.047-.064.116-.095.21-.102.169-.013.265.065.288.238.103.695.217 1.284.336 1.766l.727-1.387c.066-.126.15-.192.25-.199.146-.01.237.083.273.28.083.441.188.817.315 1.136.086-.844.233-1.453.44-1.828a.255.255 0 01.218-.147zm1.293.36c.056 0 .116.006.18.02.232.05.411.177.53.386.107.18.161.395.161.654 0 .343-.087.654-.26.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.158-.659c0-.342.085-.655.258-.937.202-.333.462-.498.78-.498zm2.084 0c.056 0 .116.006.18.02.236.05.411.177.53.386.107.18.16.395.16.654 0 .343-.086.654-.259.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.16-.659c0-.342.087-.655.26-.937.202-.333.462-.498.78-.498zm4.437.047c-.305 0-.546.102-.718.304-.173.203-.256.49-.256.856 0 .395.086.697.256.906.17.21.418.316.744.316.315 0 .559-.107.728-.316.17-.21.256-.504.256-.883s-.087-.673-.26-.879c-.176-.202-.424-.304-.75-.304zm-1.466.002a1.13 1.13 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.505.336.861.336.103 0 .22-.016.346-.052v-.54c-.117.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm12.414 0a1.135 1.135 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.506.336.861.336.103 0 .22-.016.346-.052v-.54c-.116.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm-9.598.06l-.29 2.264h.579l.156-1.559.395 1.559h.412l.379-1.555.164 1.555h.603l-.304-2.264h-.791l-.12.508c-.03.13-.06.264-.087.4l-.067.352a29.97 29.97 0 00-.258-1.26h-.771zm2.768 0l-.29 2.264h.579l.156-1.559.396 1.559h.412l.375-1.555.165 1.555h.603l-.305-2.264h-.789l-.119.508c-.03.13-.06.264-.086.4l-.066.352c-.063-.352-.15-.771-.26-1.26h-.771zm3.988 0v2.264h.611v-1.031h.012l.494 1.03h.645l-.489-1.019a.61.61 0 00.37-.552.598.598 0 00-.25-.506c-.167-.123-.394-.186-.68-.186h-.713zm3.377 0v2.264H24v-.483h-.63v-.414h.54v-.468h-.54v-.416h.626v-.483H22.76zm-4.793.004v2.264h1.24v-.483h-.627v-.416h.541v-.468h-.54v-.415h.622v-.482h-1.236zm2.025.432c.146.003.25.025.313.072.063.046.091.12.091.227 0 .156-.135.236-.404.24v-.54zm-15.22.011c-.104 0-.205.069-.301.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.016-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm2.083 0c-.103 0-.204.069-.3.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.013-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm4.428.006c.233 0 .354.218.354.66-.004.273-.038.46-.098.553a.293.293 0 01-.262.139.266.266 0 01-.242-.139c-.056-.093-.084-.28-.084-.562 0-.436.11-.65.332-.65Z"/></svg></span><span class="sk2-t"><b lang="en">WooCommerce</b><small>חנויות אונליין</small></span></li>
+ <li class="sk2-i"><span class="sk2-ic" style="--c:#015CFD" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8.5h18M8 21h8M12 18v3"/></svg></span><span class="sk2-t"><b lang="en">UI/UX</b><small>חוויית משתמש</small></span></li>
+ <li class="sk2-i"><span class="sk2-ic" style="--c:#E11D74" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="sk2-t"><b lang="en">Brand Design</b><small>מיתוג וזהות</small></span></li>
+ </ul>
  </div>
  </div>
 </section>
@@ -1111,13 +1244,13 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
       var wrap = row.parentNode;
       if (!wrap.classList.contains('tq-pwrap')) { wrap = document.createElement('div'); wrap.className = 'tq-pwrap'; row.parentNode.insertBefore(wrap, row); wrap.appendChild(row); }
       wrap.scrollLeft = 0;
-      var li = ps[i].parentNode, cur = parseFloat(row.dataset.x || 0);
+      var li = ps[i].parentNode, curX = parseFloat(row.dataset.x || 0);
       var w = wrap.getBoundingClientRect(), r = li.getBoundingClientRect();
-      var nx = cur + ((w.left + w.width / 2) - (r.left + r.width / 2));
+      var nx = curX + ((w.left + w.width / 2) - (r.left + r.width / 2));
       row.dataset.x = nx; row.style.transform = 'translateX(' + nx + 'px)';
     }
   }
-  function start() { if (reduce) return; stop(); timer = setInterval(function () { show((cur + 1) % qs.length); }, DUR); }
+  function start() { stop(); timer = setInterval(function () { show((cur + 1) % qs.length); }, DUR); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
   document.addEventListener('click', function (e) { var p = e.target.closest && e.target.closest('.tq-p'); if (p) { show(+p.getAttribute('data-i')); start(); } });
   /* Google reviews (js/google-reviews.js) are added into this same carousel, after the on-site testimonials */
@@ -1141,7 +1274,6 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
   box.addEventListener('mouseleave', function () { box.classList.remove('is-paused'); start(); });
   box.addEventListener('focusin', function () { stop(); box.classList.add('is-paused'); });
   box.addEventListener('focusout', function () { box.classList.remove('is-paused'); start(); });
-  if (reduce) box.classList.add('is-static');
   show(0); start();
 })();
 </script>
@@ -1189,9 +1321,14 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
 })();
 </script>
 <script src="js/script.js?v=15"></script>
-<script src="js/accessibility.js?v=32"></script>
-<script src="js/chat-widget.js?v=20" defer></script>
+<script src="js/accessibility.js?v=36"></script>
+<script src="js/chat-widget.js?v=31" defer></script>
 <script src="js/google-config.js?v=1" defer></script>
 <script src="js/google-reviews.js?v=6" defer></script>
+
+<script>
+(function(){var box=document.querySelector(".as2");if(!box)return;var ns=box.querySelectorAll(".as2-n");function run(){ns.forEach(function(n){var to=+n.getAttribute("data-to"),t0=null;n.textContent="0";function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);});}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();run();}},{threshold:.4});io.observe(box);}})();
+</script>
 </body>
 </html>
