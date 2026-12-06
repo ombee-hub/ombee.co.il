@@ -340,7 +340,7 @@ html.a11y-textAlign body>:not(.ombee-a11y-root) *{text-align:right!important}
 @media(max-width:1100px){
   .ombee-cookie-banner{left:12px;right:12px;bottom:12px;max-width:640px;margin:0 auto;display:grid;grid-template-columns:40px 1fr;align-items:start;gap:0 3px;padding:16px 18px 14px;border:1.5px solid rgba(1,92,253,.18);border-radius:24px;box-shadow:0 14px 40px rgba(0,22,77,.18);background-position:center;text-align:right;transform:translateY(120%)}
   .ombee-cookie-icon{width:40px;height:40px;margin-top:2px;margin-left:0}
-  .ombee-cookie-text{min-width:0;font-size:13.5px;line-height:1.55;margin-bottom:14px;align-self:center}
+  .ombee-cookie-text{min-width:0;font-size:13.5px;line-height:1.55;margin-bottom:9px;align-self:center}
   .ombee-cookie-actions{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 58px}
   .ombee-cookie-actions button{min-width:0;padding:11px 6px;font-size:15px;border-radius:10px}
 }

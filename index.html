@@ -781,6 +781,92 @@ html[dir=rtl] .hero-stack,.hero-stack{align-items:flex-end}
 .sk2-t small{font-size:12.5px;color:#6B7280}
 @media(max-width:600px){.sk2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sk2-i{padding:10px}.sk2-ic{width:34px;height:34px}.sk2-t b{font-size:13.5px}}
 @media(max-width:420px){.script-word{font-size:clamp(40px,14.5vw,64px)!important;max-width:100%}}
+
+/* ── "הידעת?" ticker ── */
+.dyk{position:relative;overflow:hidden;background:#fff;border-top:1.5px solid rgba(1,92,253,.13);border-bottom:1.5px solid rgba(1,92,253,.13);padding:17px 0;direction:ltr}
+.dyk-track{display:flex;width:max-content;animation:dykRun 90s linear infinite}
+.dyk:hover .dyk-track{animation-play-state:paused}
+.dyk-g{display:flex;align-items:center;flex:none}
+.dyk-i{display:inline-flex;align-items:center;gap:9px;direction:rtl;white-space:nowrap;font-size:17px;font-weight:500;color:#374151;padding:0 30px}
+.dyk-i svg{flex:none;width:20px;height:20px;color:#015CFD}
+.dyk-i b{font-weight:900;color:#015CFD}
+.dyk-sep{font-style:normal;color:#015CFD;font-size:12px;opacity:.55}
+@keyframes dykRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.dyk{padding:14px 0}.dyk-i{font-size:15px;padding:0 22px}.dyk-track{animation-duration:75s}}
+
+/* ── BLOG ── */
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.bl-grid.bl-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.bl-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1.5px solid rgba(1,92,253,.12);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,22,77,.06);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .3s}
+.bl-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(1,92,253,.14);border-color:rgba(1,92,253,.35)}
+.bl-card:focus-visible{outline:3px solid #009AFE;outline-offset:3px}
+.bl-img{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#EAF1FF}
+.bl-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.bl-card:hover .bl-img img{transform:scale(1.05)}
+.bl-img em{position:absolute;top:14px;right:14px;font-style:normal;font-size:13px;font-weight:800;color:#fff;background:#015CFD;padding:5px 13px;border-radius:30px;box-shadow:0 6px 16px rgba(1,92,253,.3)}
+.bl-meta{display:flex;gap:14px;padding:18px 22px 0;font-size:13.5px;font-weight:600;color:#6B7280}
+.bl-meta span+span::before{content:"·";margin-left:14px;color:#AEC1E7}
+.bl-t{display:block;padding:8px 22px 0;font-size:20px;font-weight:800;line-height:1.4;color:#00164D;transition:color .3s}
+.bl-card:hover .bl-t{color:#015CFD}
+.bl-ex{display:block;padding:8px 22px 0;font-size:15.5px;line-height:1.7;color:#4B5563;flex:1}
+.bl-more{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:18px 22px 22px;padding:11px 24px;border-radius:8px;background:#015CFD;color:#fff;font-size:15px;font-weight:700;box-shadow:0 8px 20px rgba(1,92,253,.25);transition:background .3s}.bl-card:hover .bl-more{background:#0141E7}
+.bl-more b{transition:transform .3s}.bl-card:hover .bl-more b{transform:translateX(-4px)}
+.bl-cta-row{display:flex;justify-content:center;margin-top:40px}
+.bl-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:8px;background:#015CFD;color:#fff!important;font-size:15.5px;font-weight:700;text-decoration:none!important;box-shadow:0 10px 26px rgba(1,92,253,.28);transition:background .3s,transform .3s}
+.bl-btn:hover{background:#0141E7;transform:translateY(-2px)}
+.bl-sec{padding:70px 0 90px;background:#fff}
+/* article */
+.ar-hero{padding:140px 0 34px;background:radial-gradient(ellipse 60% 60% at 100% 0%,rgba(1,92,253,.09),transparent 70%),radial-gradient(ellipse 50% 50% at 0% 10%,rgba(0,154,254,.08),transparent 70%),#fff}
+.ar-in{max-width:820px;margin:0 auto}
+.ar-crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:#6B7280;margin-bottom:18px}
+.ar-crumbs a{color:#015CFD;font-weight:700}
+.ar-crumbs span[aria-hidden]{color:#AEC1E7}
+.ar-chip{display:inline-block;font-size:13px;font-weight:800;color:#015CFD;background:#EAF1FF;padding:5px 14px;border-radius:30px;margin-bottom:14px}
+.ar-h1{font-size:clamp(30px,4.2vw,48px);font-weight:900;line-height:1.2;letter-spacing:-.02em;color:#00164D;margin:0 0 18px}
+.ar-lead{font-size:18.5px;line-height:1.8;color:#4B5563;margin:0 0 22px}
+.ar-by{display:flex;align-items:center;gap:12px;font-size:14.5px;color:#6B7280}
+.ar-by img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:35% 25%;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,22,77,.15)}
+.ar-by b{display:block;color:#00164D;font-size:15px}
+.ar-sec{padding-top:10px}
+.ar-fig{margin:0 0 30px;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(0,22,77,.12)}
+.ar-fig img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.ar-content{font-size:17px}
+.ar-content .legal-toc{margin-bottom:10px}
+.ar-cta{margin-top:40px;padding:30px 30px 28px;border-radius:20px;background:linear-gradient(135deg,#015CFD,#0141E7);color:#fff;text-align:center;box-shadow:0 18px 40px rgba(1,92,253,.28)}
+.ar-cta h2{border:none!important;padding:0!important;margin:0 0 8px!important;color:#fff!important;font-size:24px!important}
+.ar-cta p{color:rgba(255,255,255,.88);margin:0 0 18px!important}
+.ar-cta a.ar-cta-btn{display:inline-flex;padding:13px 30px;border-radius:8px;background:#fff;color:#015CFD!important;font-weight:800;text-decoration:none!important;transition:transform .3s}
+.ar-cta a.ar-cta-btn:hover{transform:translateY(-2px)}
+.ar-more{padding:20px 0 90px;background:#fff}
+.ar-more h2{text-align:center;font-size:clamp(24px,2.6vw,32px);font-weight:900;color:#00164D;margin:0 0 30px}
+@media(max-width:900px){.bl-grid,.bl-grid.bl-2{grid-template-columns:1fr;gap:22px}.ar-hero{padding:110px 0 24px}.ar-content{font-size:16px}.ar-lead{font-size:17px}}
+
+/* ── HERO (Element-style: text + tilted site) ── */
+.hero{padding:120px 0 60px}
+.hx{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;position:relative;z-index:1}
+.hx-badge{display:inline-block;background:#00164D;color:#fff;font-size:14px;font-weight:700;padding:8px 18px;border-radius:30px;margin-bottom:22px}
+.hx-h{font-size:clamp(38px,4.6vw,66px);font-weight:900;line-height:1.08;letter-spacing:-.035em;color:#00164D;margin:0 0 20px;text-wrap:balance}
+.hx-h span{display:block;background:linear-gradient(135deg,#015CFD,#009AFE);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+.hx-sub{font-size:18px;color:#4B5563;line-height:1.8;max-width:520px;margin:0 0 34px}
+.hx-vis{position:relative;display:block;height:500px;perspective:1700px;text-decoration:none}
+.hx-band{position:absolute;inset:40px 6% 30px 10%;border-radius:32px;background:linear-gradient(135deg,#015CFD,#009AFE);transform:rotate(-6deg);box-shadow:0 30px 70px rgba(1,92,253,.25)}
+.hx-site{position:absolute;inset:10px 4% 0 8%;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(0,22,77,.28);transform:rotateY(14deg) rotateX(6deg) rotateZ(-3deg);transform-origin:center;transition:transform .6s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column}
+.hx-vis:hover .hx-site{transform:rotateY(6deg) rotateX(3deg) rotateZ(-1deg)}
+.hx-bar{flex:none;display:flex;align-items:center;gap:6px;direction:ltr;padding:10px 14px;background:#F1F4FA;border-bottom:1px solid #E3E8F2}
+.hx-bar i{width:10px;height:10px;border-radius:50%;background:#D5DCE8}.hx-bar i:first-child{background:#FF6B6B}.hx-bar i:nth-child(2){background:#FFC94D}.hx-bar i:nth-child(3){background:#3DD68C}
+.hx-bar em{font-style:normal;font-size:12px;color:#6B7280;background:#fff;border-radius:20px;padding:3px 14px;margin-left:12px}
+.hx-scr{flex:1;overflow:hidden;position:relative}
+.hx-scr img{display:block;width:100%;height:auto;animation:hxScroll 22s ease-in-out infinite alternate}
+@keyframes hxScroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 440px))}}
+.hx-chip{position:absolute;bottom:-6px;right:2%;background:#fff;color:#00164D;font-size:14px;font-weight:800;padding:9px 18px;border-radius:30px;box-shadow:0 12px 30px rgba(0,22,77,.18)}
+@media(prefers-reduced-motion:reduce){.hx-scr img{animation:none}}
+@media(max-width:1024px){.hx{grid-template-columns:1fr;gap:40px;text-align:center}.hx-sub{margin:0 auto 30px}.hx .hero-actions{justify-content:center}.hx-vis{height:440px;max-width:560px;width:100%;margin:0 auto}}
+@media(max-width:600px){.hero{padding:100px 0 40px}.hx-badge{font-size:12.5px;padding:7px 14px}.hx-sub{font-size:16px}.hx-vis{height:340px}.hx-band{inset:30px 4% 20px 6%;border-radius:24px}.hx-site{inset:8px 3% 0 5%;border-radius:14px}.hx-chip{font-size:12.5px;padding:7px 14px}@keyframes hxScroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 300px))}}}
+
+.hx-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;font-size:16px;font-weight:800;padding:0 28px;min-height:56px;border-radius:12px;text-decoration:none;box-shadow:0 12px 28px rgba(37,211,102,.32);transition:background .25s,transform .25s}
+.hx-wa:hover{background:#1EBE5A;transform:translateY(-2px)}
+.hx-wa svg{flex:none}
+@media(max-width:600px){.hx-act{flex-direction:column;align-items:stretch;max-width:320px;margin:0 auto}.hx-act>a{justify-content:center}}
 </style>
 </head>
 <body>
@@ -854,7 +940,7 @@ html[dir=rtl] .hero-stack,.hero-stack{align-items:flex-end}
  </li>
  <li><a href="services.html" class="nav-link">שירותים</a></li>
  <li><a href="portfolio.html" class="nav-link">עבודות</a></li>
- <li><a href="clients.html" class="nav-link">לקוחות</a></li>
+ <li><a href="clients.html" class="nav-link">לקוחות</a></li><li><a href="blog.html" class="nav-link">מאמרים</a></li>
  <li><a href="contact.html" class="nav-link nav-cta">יצירת קשר <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-inline-start:6px;transform:scaleX(-1)"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a></li>
  </ul>
  </nav>
@@ -887,6 +973,7 @@ html[dir=rtl] .hero-stack,.hero-stack{align-items:flex-end}
  <li><a href="services.html" class="mob-link"><span class="mob-t">שירותים</span><span class="mob-s">[מה אני עושה]</span></a></li>
  <li><a href="portfolio.html" class="mob-link"><span class="mob-t">עבודות</span><span class="mob-s">[תיק עבודות]</span></a></li>
  <li><a href="clients.html" class="mob-link"><span class="mob-t">לקוחות</span><span class="mob-s">[לקוחות והמלצות]</span></a></li>
+ <li><a href="blog.html" class="mob-link"><span class="mob-t">מאמרים</span><span class="mob-s">[טיפים ומדריכים]</span></a></li>
  <li><a href="contact.html" class="mob-link"><span class="mob-t">יצירת קשר</span><span class="mob-s">[בואו נדבר]</span></a></li>
  </ul>
  <div class="mob-foot">
@@ -904,24 +991,21 @@ html[dir=rtl] .hero-stack,.hero-stack{align-items:flex-end}
  <div class="hero-grid"></div>
  <div class="hero-glow"></div>
  <div class="hero-glow2"></div>
- <div class="container hero-inner">
- <div class="hero-photo reveal"><img src="images/ben-eliyahu.webp" alt="עמרי בן אליהו, מעצב גרפי ו-UI/UX" fetchpriority="high" decoding="async"/><span class="hero-photo-tag">עמרי בן אליהו · סטודיו OMBee · מאז 2014</span></div>
- <div>
- <p class="hero-stack" lang="en" aria-hidden="true"><span><b>Branding</b></span><span><b>UI UX</b></span><span><b>Web Design</b></span></p>
- <h1 class="sr-only">OMBee — מיתוג, עיצוב UI/UX ובניית אתרים, בהובלת עמרי בן אליהו</h1>
- <p class="hero-sub reveal">אמרו לך פעם שמגיע לעסק שלך משהו שמרגיש בדיוק כמוהו? עם הסטייל, הערכים והקול שלו — משהו שתתגאה להראות. אז הנה: מגיע לך מותג ונכס דיגיטלי משלך.<br/>אני אעצב ואבנה לך מיתוג ואתר שמתאימים לך ולקהל שלך, ויביאו אליך את הלקוחות הנכונים.</p>
- <div class="hero-row reveal">
- <div class="hero-actions">
- <a href="portfolio.html" class="btn btn-cy">צפייה בעבודות</a>
- <a href="contact.html" class="btn btn-out">יצירת קשר עכשיו <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
- </div>
- <div class="orbit-stats">
- <div class="h-stat"><div><div class="h-num">120<sup>+</sup></div><div class="h-lbl">פרויקטים</div></div></div>
- <div class="h-stat featured"><div><div class="h-num">12<sup>+</sup></div><div class="h-lbl">שנות ניסיון</div></div></div>
- <div class="h-stat"><div><div class="h-num">98<sup>%</sup></div><div class="h-lbl">שביעות רצון</div></div></div>
+ <div class="container hx">
+ <div class="hx-txt">
+ <span class="hx-badge">סטודיו OMBee · מיתוג, UI/UX ובניית אתרים</span>
+ <h1 class="hx-h">מותג ואתר <span>שמביאים לקוחות</span></h1>
+ <p class="hx-sub">אני מעצב ובונה לעסקים מיתוג ואתרים שמרגישים בדיוק כמוהם — עם הסטייל, הערכים והקול שלהם, ומותאמים לקהל הנכון.</p>
+ <div class="hero-actions hx-act">
+ <a href="https://wa.me/972523777468" target="_blank" rel="noopener" class="hx-wa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>דברו איתי בוואטסאפ</a>
+ <a href="portfolio.html" class="btn btn-out">צפייה בעבודות</a>
  </div>
  </div>
- </div>
+ <a class="hx-vis" href="agrosoft.html" aria-label="לפרויקט: אתר Agrosoft">
+ <span class="hx-band" aria-hidden="true"></span>
+ <span class="hx-site"><span class="hx-bar" aria-hidden="true"><i></i><i></i><i></i><em>agrosoft.co.il</em></span><span class="hx-scr"><img src="images/hero-site-agrosoft.webp" alt="אתר Agrosoft שעוצב ונבנה ב-OMBee" width="900" height="1406" fetchpriority="high" decoding="async"/></span></span>
+ <span class="hx-chip">Agrosoft · עיצוב ובניית אתר</span>
+ </a>
  </div>
 </section>
 
@@ -1063,6 +1147,12 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
   });
 })();
 </script>
+
+<!-- DID YOU KNOW -->
+<section class="dyk" aria-label="הידעת? עובדות על הסטודיו">
+ <p class="sr-only">הידעת? סטודיו OMBee הוקם ב-2014 על ידי עמרי בן אליהו, ומאז עבר את רף ה-120 פרויקטים. הידעת? כל אתר ב-OMBee מתחיל באפיון — תוכנית עבודה ברורה לפני שמעצבים פיקסל אחד. הידעת? עמרי עיצב ל-Agrosoft את הלוגו ואת השפה הגרפית החדשה של החברה. הידעת? האתרים נבנים ב-Figma ובשילוב AI — ומותאמים לכל מסך, מהמחשב ועד הטלפון. הידעת? 98% מהלקוחות של OMBee מרוצים — וחלק גדול מהעבודות מגיעות מהמלצות.</p>
+ <div class="dyk-track" aria-hidden="true"><div class="dyk-g"><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> סטודיו OMBee הוקם ב-2014 על ידי עמרי בן אליהו, ומאז עבר את רף ה-120 פרויקטים.</span><i class="dyk-sep" aria-hidden="true">✦</i><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> כל אתר ב-OMBee מתחיל באפיון — תוכנית עבודה ברורה לפני שמעצבים פיקסל אחד.</span><i class="dyk-sep" aria-hidden="true">✦</i><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> עמרי עיצב ל-Agrosoft את הלוגו ואת השפה הגרפית החדשה של החברה.</span><i class="dyk-sep" aria-hidden="true">✦</i><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> האתרים נבנים ב-Figma ובשילוב AI — ומותאמים לכל מסך, מהמחשב ועד הטלפון.</span><i class="dyk-sep" aria-hidden="true">✦</i><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> 98% מהלקוחות של OMBee מרוצים — וחלק גדול מהעבודות מגיעות מהמלצות.</span><i class="dyk-sep" aria-hidden="true">✦</i></div><div class="dyk-g"><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> סטודיו OMBee הוקם ב-2014 על ידי עמרי בן אליהו, ומאז עבר את רף ה-120 פרויקטים.</span><i class="dyk-sep" aria-hidden="true">✦</i><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> כל אתר ב-OMBee מתחיל באפיון — תוכנית עבודה ברורה לפני שמעצבים פיקסל אחד.</span><i class="dyk-sep" aria-hidden="true">✦</i><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> עמרי עיצב ל-Agrosoft את הלוגו ואת השפה הגרפית החדשה של החברה.</span><i class="dyk-sep" aria-hidden="true">✦</i><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> האתרים נבנים ב-Figma ובשילוב AI — ומותאמים לכל מסך, מהמחשב ועד הטלפון.</span><i class="dyk-sep" aria-hidden="true">✦</i><span class="dyk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>הידעת?</b> 98% מהלקוחות של OMBee מרוצים — וחלק גדול מהעבודות מגיעות מהמלצות.</span><i class="dyk-sep" aria-hidden="true">✦</i></div></div>
+</section>
 
 <!-- WORK -->
 <section class="wk" id="work">
@@ -1278,6 +1368,18 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
 })();
 </script>
 
+<!-- BLOG -->
+<section class="section bl-home" id="blogHome">
+ <div class="container">
+ <div class="section-header reveal">
+ <p class="script-word" lang="en" aria-hidden="true">Blog</p>
+ <h2 class="section-title">טיפים <span class="title-out">ומאמרים</span></h2>
+ </div>
+ <div class="bl-grid"><a class="bl-card" href="blog-logo-branding.html"><span class="bl-img"><img src="images/mockup-sapir-kitchen-2026.webp" alt="" loading="lazy" decoding="async"/><em>מיתוג</em></span><span class="bl-meta"><span>4 דקות קריאה</span><span>דצמבר 2026</span></span><span class="bl-t">מה ההבדל בין לוגו, מיתוג ושפה גרפית?</span><span class="bl-ex">שלושה מושגים שכולם משתמשים בהם כאילו הם אותו דבר. מה ההבדל, ולמה לוגו לבד כמעט אף פעם לא מספיק.</span><span class="bl-more">לקריאה</span></a><a class="bl-card" href="blog-ux-planning.html"><span class="bl-img"><img src="images/Mockup_Agrosoft_Service%20Calls%20System%202026.webp" alt="" loading="lazy" decoding="async"/><em>אפיון</em></span><span class="bl-meta"><span>3 דקות קריאה</span><span>דצמבר 2026</span></span><span class="bl-t">למה כל אתר צריך אפיון לפני עיצוב</span><span class="bl-ex">אף אחד לא בונה בית בלי תוכנית. אז למה לבנות אתר בלי אפיון? מה זה, מה מקבלים, ולמה זה משתלם.</span><span class="bl-more">לקריאה</span></a><a class="bl-card" href="blog-website-cost.html"><span class="bl-img"><img src="images/Mockup_Good%20chocolate%202026.webp" alt="" loading="lazy" decoding="async"/><em>בניית אתרים</em></span><span class="bl-meta"><span>3 דקות קריאה</span><span>דצמבר 2026</span></span><span class="bl-t">כמה עולה לבנות אתר לעסק, ומה משפיע על המחיר?</span><span class="bl-ex">שתי הצעות מחיר לאותו אתר יכולות להיות שונות פי כמה. מה באמת קובע את המחיר, ואיך משווים נכון.</span><span class="bl-more">לקריאה</span></a></div>
+ <div class="bl-cta-row"><a class="bl-btn" href="blog.html">לכל המאמרים</a></div>
+ </div>
+</section>
+
 <!-- CONTACT -->
 <!-- FOOTER -->
 <footer class="footer">
@@ -1290,7 +1392,7 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
  </div>
  <div class="footer-links">
  <div class="footer-col"><h4>פתרונות</h4><ul><li><a href="website-design.html">בניית אתרים</a></li><li><a href="website-redesign.html">שיפוץ אתר</a></li><li><a href="app-design.html">עיצוב אפליקציה</a></li><li><a href="web-accessibility.html">נגישות אתרים</a></li><li><a href="maintenance-support.html">תחזוקה ותמיכה</a></li></ul></div>
- <div class="footer-col"><h4>ניווט</h4><ul><li><a href="portfolio.html">עבודות</a></li><li><a href="clients.html">לקוחות</a></li><li><a href="about.html">אודותיי</a></li><li><a href="contact.html">יצירת קשר</a></li></ul></div>
+ <div class="footer-col"><h4>ניווט</h4><ul><li><a href="portfolio.html">עבודות</a></li><li><a href="clients.html">לקוחות</a></li><li><a href="blog.html">מאמרים</a></li><li><a href="about.html">אודותיי</a></li><li><a href="contact.html">יצירת קשר</a></li></ul></div>
  <div class="footer-col"><h4>יצירת קשר</h4><ul><li><a href="tel:0523777468">052-377-7468</a></li><li><a href="mailto:helloombee@gmail.com">helloombee@gmail.com</a></li></ul></div>
  </div>
  </div>
@@ -1321,8 +1423,8 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
 })();
 </script>
 <script src="js/script.js?v=15"></script>
-<script src="js/accessibility.js?v=36"></script>
-<script src="js/chat-widget.js?v=31" defer></script>
+<script src="js/accessibility.js?v=37"></script>
+<script src="js/chat-widget.js?v=32" defer></script>
 <script src="js/google-config.js?v=1" defer></script>
 <script src="js/google-reviews.js?v=6" defer></script>
 

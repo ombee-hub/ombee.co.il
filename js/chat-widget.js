@@ -300,7 +300,7 @@
       if (h) {
         var act = banner.querySelector('.ombee-cookie-actions');
         /* desktop: open room on both sides of the banner buttons for the two round buttons */
-        act.style.margin = phone ? '' : '0 74px';
+        act.style.margin = phone ? '' : '0 -10px 0 74px';
         /* both round buttons centred on the banner's button row, right next to its buttons:
            the assistant beside 'מאשר/ת', the accessibility button beside 'ביטול' */
         /* measured from layout offsets, not on-screen position, so the banner's slide-in animation can't skew it */

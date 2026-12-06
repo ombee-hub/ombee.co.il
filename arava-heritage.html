@@ -308,6 +308,16 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 .mob-social a:hover{background:#015CFD;color:#fff!important}
 .mob-social svg{width:18px;height:18px;color:inherit!important}
 @media(max-width:768px){.footer-bottom{background:linear-gradient(180deg,transparent 30%,rgba(0,22,77,.82) 62%,rgba(0,22,77,.92)),#00164D url('images/footer-bg.webp') center 12%/cover no-repeat!important}.footer-bottom span,.footer-bottom a{color:#fff!important;text-shadow:0 1px 6px rgba(0,22,77,.6)}}
+
+
+/* project tags v3 (icons) */
+.pj-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pj-tags span,.pj-tags span:first-child{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#00164D;background:#fff;border:1.5px solid rgba(1,92,253,.14);border-radius:30px;padding:5px 16px 5px 6px;box-shadow:0 4px 14px rgba(0,22,77,.06);transition:border-color .3s,transform .3s,box-shadow .3s}
+.pj-tags span::before{content:none}
+.pj-tags span:hover{border-color:color-mix(in srgb,var(--c,#015CFD) 50%,transparent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,22,77,.1)}
+.pj-tags i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--c,#015CFD);background:color-mix(in srgb,var(--c,#015CFD) 13%,#fff)}
+.pj-tags i svg{width:16px;height:16px}
+@media(max-width:600px){.pj-tags{gap:8px}.pj-tags span,.pj-tags span:first-child{font-size:13px;padding:4px 13px 4px 5px;gap:7px}.pj-tags i{width:25px;height:25px}.pj-tags i svg{width:14px;height:14px}}
 </style>
 </head>
 <body>
@@ -349,7 +359,7 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
  </li>
  <li><a href="services.html" class="nav-link">שירותים</a></li>
  <li><a href="portfolio.html" class="nav-link">עבודות</a></li>
- <li><a href="clients.html" class="nav-link">לקוחות</a></li>
+ <li><a href="clients.html" class="nav-link">לקוחות</a></li><li><a href="blog.html" class="nav-link">מאמרים</a></li>
  <li><a href="contact.html" class="nav-link nav-cta">יצירת קשר <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-inline-start:6px;transform:scaleX(-1)"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a></li>
  </ul>
  </nav>
@@ -383,6 +393,7 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
  <li><a href="services.html" class="mob-link"><span class="mob-t">שירותים</span><span class="mob-s">[מה אני עושה]</span></a></li>
  <li><a href="portfolio.html" class="mob-link"><span class="mob-t">עבודות</span><span class="mob-s">[תיק עבודות]</span></a></li>
  <li><a href="clients.html" class="mob-link"><span class="mob-t">לקוחות</span><span class="mob-s">[לקוחות והמלצות]</span></a></li>
+ <li><a href="blog.html" class="mob-link"><span class="mob-t">מאמרים</span><span class="mob-s">[טיפים ומדריכים]</span></a></li>
  <li><a href="contact.html" class="mob-link"><span class="mob-t">יצירת קשר</span><span class="mob-s">[בואו נדבר]</span></a></li>
  </ul>
  <div class="mob-foot">
@@ -408,7 +419,7 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
  <p>אתר מורשת לזכרם ולסיפורם של רותי ושי בן אליהו, מחלוצי ההתיישבות בערבה — מסיפור ההתיישבות ועד הערבה החקלאית של היום. האתר מרכז את הסיפור, התמונות, הסרטונים והתערוכה במקום אחד, ומעביר את המורשת לדורות הבאים.</p>
  <h2>התפקיד שלי</h2>
  <p>עיצוב ובנייה של האתר כולו — מבנה התוכן, העיצוב והבנייה, עם התאמה מלאה למחשב, לטאבלט ולטלפון.</p>
- <div class="pj-tags"><span>אתר מורשת</span><span>UI/UX</span><span>AI</span><span>התאמה לכל מסך</span></div>
+ <div class="pj-tags"><span style="--c:#B45309"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2.5 10L12 4l9.5 6z"/></svg></i>אתר מורשת</span><span style="--c:#015CFD"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></svg></i>UI/UX</span><span style="--c:#7C3AED"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i>AI</span><span style="--c:#0891B2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></svg></i>התאמה לכל מסך</span></div>
  </div>
  <div class="pj-media reveal">
  <img src="images/mockup-arava-heritage-2026.webp" alt="אתר רותי ושי בן אליהו — מוקאפ במחשב, בטאבלט ובטלפון" fetchpriority="high" decoding="async"/>
@@ -594,7 +605,7 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
  </div>
  <div class="footer-links">
  <div class="footer-col"><h4>פתרונות</h4><ul><li><a href="website-design.html">בניית אתרים</a></li><li><a href="website-redesign.html">שיפוץ אתר</a></li><li><a href="app-design.html">עיצוב אפליקציה</a></li><li><a href="web-accessibility.html">נגישות אתרים</a></li><li><a href="maintenance-support.html">תחזוקה ותמיכה</a></li></ul></div>
- <div class="footer-col"><h4>ניווט</h4><ul><li><a href="portfolio.html">עבודות</a></li><li><a href="clients.html">לקוחות</a></li><li><a href="about.html">אודותיי</a></li><li><a href="contact.html">יצירת קשר</a></li></ul></div>
+ <div class="footer-col"><h4>ניווט</h4><ul><li><a href="portfolio.html">עבודות</a></li><li><a href="clients.html">לקוחות</a></li><li><a href="blog.html">מאמרים</a></li><li><a href="about.html">אודותיי</a></li><li><a href="contact.html">יצירת קשר</a></li></ul></div>
  <div class="footer-col"><h4>יצירת קשר</h4><ul><li><a href="tel:0523777468">052-377-7468</a></li><li><a href="mailto:helloombee@gmail.com">helloombee@gmail.com</a></li></ul></div>
  </div>
  </div>
@@ -609,7 +620,7 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 </footer>
 
 <script src="js/script.js?v=15"></script>
-<script src="js/accessibility.js?v=36"></script>
-<script src="js/chat-widget.js?v=31" defer></script>
+<script src="js/accessibility.js?v=37"></script>
+<script src="js/chat-widget.js?v=32" defer></script>
 </body>
 </html>
