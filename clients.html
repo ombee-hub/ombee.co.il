@@ -305,6 +305,14 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 @media(max-width:900px){.stats-row{grid-template-columns:1fr 1fr}.st-c{padding:28px 12px;flex-direction:column;text-align:center;gap:10px}.st-c+.st-c{border-right:none}.st-c:nth-child(odd){border-left:1px solid rgba(1,92,253,.16)}.st-c:nth-child(-n+2){border-bottom:1px solid rgba(1,92,253,.16)}.st-n{justify-content:center}.st-ic{width:42px;height:42px}}
 @media(max-width:768px){.footer-bottom{background:linear-gradient(180deg,transparent 30%,rgba(0,22,77,.82) 62%,rgba(0,22,77,.92)),#00164D url('images/footer-bg.webp') center 12%/cover no-repeat!important}.footer-bottom span,.footer-bottom a{color:#fff!important;text-shadow:0 1px 6px rgba(0,22,77,.6)}}
 @media(max-width:420px){.script-word{font-size:clamp(40px,14.5vw,64px)!important;max-width:100%}}
+
+/* Google review badge in testimonials */
+.tq-gb{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:#00164D;background:#fff;border:1.5px solid #E3E8F2;border-radius:30px;padding:4px 12px 4px 10px;margin:2px 0;text-decoration:none}
+a.tq-gb:hover{border-color:#4285F4}
+.tq-gb .tq-gsvg{width:16px;height:16px;flex:none}
+.tq-p{position:relative}
+.tq-gdot{position:absolute;top:6px;left:calc(50% + 14px);width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,22,77,.18);display:grid;place-items:center}
+.tq-gdot .tq-gsvg{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -499,7 +507,7 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
  <div class="tq-stage" id="tqStage" aria-live="polite">
  <blockquote class="tq-q is-on"><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">עמרי הוא עובד שלנו אבל הוא גם המעצב שלנו — הוא עיצב עבורנו את הלוגו ואת השפה הגרפית החדשה של החברה.</p><footer><span class="tq-name">Agrosoft</span><span class="tq-meta"><a href="agrosoft.html">אתר, מערכות ומיתוג</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
  <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">בעקבות רעיון שעלה לעמרי עבור הלוגו שלי, הוא היה סבלני אליי ונתן לי לוגו ומיתוג מלא שאני מאוד מרוצה ממנו.</p><footer><span class="tq-name">Shay Reshef</span><span class="tq-meta"><a href="colorful-heart.html">לב צבעוני · לוגו ומיתוג</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
- <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">עמרי הבין בדיוק מה אני צריכה, היה סבלני ותמיד זמין. קיבלתי לוגו שאני אוהבת ומזדהה איתו.</p><footer><span class="tq-name">Lian Brent Cohen</span><span class="tq-meta"><a href="lian.html">Lian · לוגו</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
+ <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">הוא מאוד עוזר בכול מה שאת רוצה</p><footer><span class="tq-name">ליאן ברנט</span><span class="tq-meta"><a href="lian.html">Lian · לוגו</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
  <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">שירות מהיר, מקצועי ויצירתי. עמרי הפתיע אותי עם רעיונות שלא חשבתי עליהם ותוצאה שעברה את הציפיות שלי.</p><footer><span class="tq-name">DJ Or Baumstein</span><span class="tq-meta"><a href="dj-or.html">לוגו ומיתוג</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
  <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">עמרי מעצב מעולה שיודע לתרגם צורך של עסק לעיצוב יפהפה.</p><footer><span class="tq-name">Bar Ben David</span><span class="tq-meta">לקוח</span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
  <blockquote class="tq-q" hidden><span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt">עמרי נותן שירות מצוין. הוא בנה לי לוגו בזמנו שאהבתי מאוד.</p><footer><span class="tq-name">Oren Repairs</span><span class="tq-meta"><a href="oren-repairs.html">אורן תיקונים · לוגו</a></span><span class="tq-stars" aria-label="5 כוכבים">★★★★★</span></footer></blockquote>
@@ -509,7 +517,7 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
  <ul class="tq-people" aria-label="בחירת המלצה">
  <li><button class="tq-p is-on" type="button" aria-pressed="true" data-i="0"><span class="tq-av"><img src="images/agrosoft-logo.webp?v=3" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>Agrosoft</b><small>אתר, מערכות ומיתוג</small></span></button></li>
  <li><button class="tq-p" type="button" aria-pressed="false" data-i="1"><span class="tq-av"><img src="images/colorful%20heart.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>Shay Reshef</b><small>לב צבעוני · לוגו ומיתוג</small></span></button></li>
- <li><button class="tq-p" type="button" aria-pressed="false" data-i="2"><span class="tq-av"><img src="images/lian-logo.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>Lian Brent Cohen</b><small>Lian · לוגו</small></span></button></li>
+ <li><button class="tq-p" type="button" aria-pressed="false" data-i="2"><span class="tq-av"><img src="images/lian-logo.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>ליאן ברנט</b><small>Lian · לוגו</small></span></button></li>
  <li><button class="tq-p" type="button" aria-pressed="false" data-i="3"><span class="tq-av"><img src="images/DJ%20Or%20Baumstein.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>DJ Or Baumstein</b><small>לוגו ומיתוג</small></span></button></li>
  <li><button class="tq-p" type="button" aria-pressed="false" data-i="4"><span class="tq-av"><span class="tq-letter">B</span></span><span class="tq-pn"><b>Bar Ben David</b><small>לקוח</small></span></button></li>
  <li><button class="tq-p" type="button" aria-pressed="false" data-i="5"><span class="tq-av"><img src="images/oren-logo.webp" alt="" loading="lazy" decoding="async"/></span><span class="tq-pn"><b>Oren Repairs</b><small>אורן תיקונים · לוגו</small></span></button></li>
@@ -551,17 +559,42 @@ var sp=document.querySelector(".splash"),t0=Date.now();function ready(){if(!sp||
   document.addEventListener('click', function (e) { var p = e.target.closest && e.target.closest('.tq-p'); if (p) { show(+p.getAttribute('data-i')); start(); } });
   /* Google reviews (js/google-reviews.js) are added into this same carousel, after the on-site testimonials */
   window.ombeeTqAdd = function (items) {
+    var GL = '<svg class="tq-gsvg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+    var gBadge = function (url) { var inner = GL + '<span>ביקורת בגוגל</span>'; return url ? '<a class="tq-gb" href="' + esc(url) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<span class="tq-gb">' + inner + '</span>'; };
+    var gDot = function (btn) { if (btn && !btn.querySelector('.tq-gdot')) btn.insertAdjacentHTML('beforeend', '<span class="tq-gdot" aria-hidden="true">' + GL + '</span>'); };
     var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
     var people = document.querySelector('.tq-people'), barsBox = document.querySelector('.tq-bars');
+    /* A Google review replaces the old on-site testimonial of the same person (matched by name, or by data-g="שם בגוגל" on the blockquote) */
+    var norm = function (t) { return String(t || '').replace(/[s‏‎.-־]+/g, ' ').trim().toLowerCase(); };
+    var statics = Array.prototype.slice.call(stage.querySelectorAll('.tq-q:not(.tq-g)'));
+    items = items.filter(function (it) {
+      var key = norm(it.name); if (!key) return true;
+      var i = -1;
+      statics.forEach(function (q, k) {
+        var nm = q.querySelector('.tq-name'), alias = (q.getAttribute('data-g') || '').split('|').map(norm);
+        if (i < 0 && (norm(nm && nm.textContent) === key || alias.indexOf(key) > -1)) i = k;
+      });
+      if (i < 0) return true;
+      var q = statics[i], txt = q.querySelector('.tq-txt'), nm = q.querySelector('.tq-name'), st = q.querySelector('.tq-stars');
+      if (txt) { txt.textContent = it.text; txt.dir = 'auto'; }
+      if (nm) nm.textContent = it.name;
+      if (st && it.rating) { var r = Math.round(it.rating), s = ''; for (var j = 0; j < 5; j++) s += j < r ? '★' : '☆'; st.textContent = s; st.setAttribute('aria-label', r + ' כוכבים'); }
+      var idx = Array.prototype.indexOf.call(stage.querySelectorAll('.tq-q'), q), pb = document.querySelector('.tq-p[data-i="' + idx + '"] .tq-pn b');
+      if (pb) pb.textContent = it.name;
+      if (nm && !q.querySelector('.tq-gb')) nm.insertAdjacentHTML('afterend', gBadge(it.url));
+      gDot(pb && pb.closest('.tq-p'));
+      q.classList.add('tq-from-g');
+      return false;
+    });
     items.forEach(function (it) {
       var n = stage.querySelectorAll('.tq-q').length;
       var q = document.createElement('blockquote'); q.className = 'tq-q tq-g'; q.hidden = true;
-      q.innerHTML = '<span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt" dir="auto">' + esc(it.text) + '</p><footer><span class="tq-name">' + esc(it.name) + '</span><span class="tq-meta">' + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">ביקורת בגוגל</a>' : 'ביקורת בגוגל') + '</span><span class="tq-stars" aria-label="' + it.rating + ' כוכבים">' + '★★★★★'.slice(0, Math.round(it.rating || 5)) + '</span></footer>';
+      q.innerHTML = '<span class="tq-mark" aria-hidden="true">”</span><p class="tq-txt" dir="auto">' + esc(it.text) + '</p><footer><span class="tq-name">' + esc(it.name) + '</span>' + gBadge(it.url) + '<span class="tq-stars" aria-label="' + it.rating + ' כוכבים">' + '★★★★★'.slice(0, Math.round(it.rating || 5)) + '</span></footer>';
       stage.appendChild(q);
       var bar = document.createElement('span'); bar.className = 'tq-bar'; bar.innerHTML = '<i></i>'; barsBox.appendChild(bar);
       var li = document.createElement('li');
       li.innerHTML = '<button class="tq-p" type="button" aria-pressed="false" data-i="' + n + '"><span class="tq-av">' + (it.photo ? '<img src="' + esc(it.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover"/>' : '<span class="tq-letter">' + esc((it.name || '?').trim().charAt(0)) + '</span>') + '</span><span class="tq-pn"><b>' + esc(it.name) + '</b><small>Google</small></span></button>';
-      people.appendChild(li);
+      people.appendChild(li); gDot(li.querySelector('.tq-p'));
     });
     refresh();
   };

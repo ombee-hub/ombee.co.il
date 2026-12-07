@@ -250,6 +250,14 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 .mob-social svg{width:18px;height:18px;color:inherit!important}
 @media(max-width:768px){.footer-bottom{background:linear-gradient(180deg,transparent 30%,rgba(0,22,77,.82) 62%,rgba(0,22,77,.92)),#00164D url('images/footer-bg.webp') center 12%/cover no-repeat!important}.footer-bottom span,.footer-bottom a{color:#fff!important;text-shadow:0 1px 6px rgba(0,22,77,.6)}}
 @media(max-width:420px){.script-word{font-size:clamp(40px,14.5vw,64px)!important;max-width:100%}}
+
+/* hero tags v2 (icons) */
+.hero-tags{gap:10px;margin-top:6px}
+.hero-tags .hero-tag{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;color:#00164D;background:#fff;border:1.5px solid rgba(1,92,253,.14);border-radius:30px;padding:5px 17px 5px 6px;box-shadow:0 6px 18px rgba(0,22,77,.07);transition:border-color .3s,transform .3s,box-shadow .3s}
+.hero-tags .hero-tag:hover{border-color:color-mix(in srgb,var(--c,#015CFD) 50%,transparent);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,22,77,.11)}
+.hero-tags .hero-tag i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--c,#015CFD);background:color-mix(in srgb,var(--c,#015CFD) 13%,#fff)}
+.hero-tags .hero-tag i svg{width:16px;height:16px}
+@media(max-width:600px){.hero-tags{gap:8px}.hero-tags .hero-tag{font-size:13px;padding:4px 13px 4px 5px;gap:7px}.hero-tags .hero-tag i{width:26px;height:26px}.hero-tags .hero-tag i svg{width:14px;height:14px}}
 </style>
 </head>
 <body>
@@ -361,10 +369,10 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
  <h1 class="reveal">האתר שלך תמיד <span class="cy">עובד</span></h1>
  <p class="reveal">עדכונים, אבטחה, גיבויים וליווי שוטף — כדי שהאתר יישאר מהיר, בטוח ומעודכן, ואת/ה תוכל/י להתרכז בעסק</p>
  <div class="hero-tags reveal">
- <span class="hero-tag">תחזוקה</span>
- <span class="hero-tag">אבטחה</span>
- <span class="hero-tag">גיבויים</span>
- <span class="hero-tag">תמיכה</span>
+ <span class="hero-tag" style="--c:#EA580C"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></i>תחזוקה</span>
+ <span class="hero-tag" style="--c:#16A34A"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></i>אבטחה</span>
+ <span class="hero-tag" style="--c:#0891B2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></i>גיבויים</span>
+ <span class="hero-tag" style="--c:#7C3AED"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4.5" height="6" rx="1.5"/><rect x="17" y="14" width="4.5" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-3"/></svg></i>תמיכה</span>
  </div>
  </div>
 </section>

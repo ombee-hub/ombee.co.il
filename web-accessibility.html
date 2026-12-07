@@ -250,6 +250,14 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 .mob-social svg{width:18px;height:18px;color:inherit!important}
 @media(max-width:768px){.footer-bottom{background:linear-gradient(180deg,transparent 30%,rgba(0,22,77,.82) 62%,rgba(0,22,77,.92)),#00164D url('images/footer-bg.webp') center 12%/cover no-repeat!important}.footer-bottom span,.footer-bottom a{color:#fff!important;text-shadow:0 1px 6px rgba(0,22,77,.6)}}
 @media(max-width:420px){.script-word{font-size:clamp(40px,14.5vw,64px)!important;max-width:100%}}
+
+/* hero tags v2 (icons) */
+.hero-tags{gap:10px;margin-top:6px}
+.hero-tags .hero-tag{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;color:#00164D;background:#fff;border:1.5px solid rgba(1,92,253,.14);border-radius:30px;padding:5px 17px 5px 6px;box-shadow:0 6px 18px rgba(0,22,77,.07);transition:border-color .3s,transform .3s,box-shadow .3s}
+.hero-tags .hero-tag:hover{border-color:color-mix(in srgb,var(--c,#015CFD) 50%,transparent);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,22,77,.11)}
+.hero-tags .hero-tag i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--c,#015CFD);background:color-mix(in srgb,var(--c,#015CFD) 13%,#fff)}
+.hero-tags .hero-tag i svg{width:16px;height:16px}
+@media(max-width:600px){.hero-tags{gap:8px}.hero-tags .hero-tag{font-size:13px;padding:4px 13px 4px 5px;gap:7px}.hero-tags .hero-tag i{width:26px;height:26px}.hero-tags .hero-tag i svg{width:14px;height:14px}}
 </style>
 </head>
 <body>
@@ -361,10 +369,10 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
  <h1 class="reveal">אתר נגיש <span class="cy">לכל אחד</span></h1>
  <p class="reveal">הנגשת אתרים לפי התקן הישראלי ת״י 5568 — בדיקה, תיקונים, תו נגישות והצהרת נגישות, כדי שכל גולש יוכל להשתמש באתר שלך בקלות</p>
  <div class="hero-tags reveal">
- <span class="hero-tag">נגישות</span>
- <span class="hero-tag">ת״י 5568</span>
- <span class="hero-tag">WCAG 2.0 AA</span>
- <span class="hero-tag">תו נגישות</span>
+ <span class="hero-tag" style="--c:#015CFD"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 1.5L20 8M12 9.5V14M12 14l-3.5 7M12 14l3.5 7"/></svg></i>נגישות</span>
+ <span class="hero-tag" style="--c:#0D9488"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg></i>ת״י 5568</span>
+ <span class="hero-tag" style="--c:#16A34A"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></i>WCAG 2.0 AA</span>
+ <span class="hero-tag" style="--c:#B45309"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M9 12.5L7.5 22 12 19.5 16.5 22 15 12.5"/><path d="M10 8l1.5 1.5L14.5 6.5"/></svg></i>תו נגישות</span>
  </div>
  </div>
 </section>
