@@ -275,6 +275,17 @@ body:has(.mob-menu.open) .obee-chat-btn,body:has(.mob-menu.open) .obee-chat-hint
 .ar-more{padding:20px 0 90px;background:#fff}
 .ar-more h2{text-align:center;font-size:clamp(24px,2.6vw,32px);font-weight:900;color:#00164D;margin:0 0 30px}
 @media(max-width:900px){.bl-grid,.bl-grid.bl-2{grid-template-columns:1fr;gap:22px}.ar-hero{padding:110px 0 24px}.ar-content{font-size:16px}.ar-lead{font-size:17px}}
+
+
+/* nav v4 (like xoxo777: soft hover, colored line under active, compact dropdown) */
+@media(min-width:1025px){
+.nav-list{gap:2px}
+.nav-link:not(.nav-cta){display:inline-flex;align-items:center;height:42px;padding:0 13px;border-radius:10px;font-size:15px;font-weight:600;color:#374151;transition:color .2s,background .2s}
+.nav-link:not(.nav-cta)::after{display:none}
+.nav-link:not(.nav-cta):hover,.nav-dropdown:hover>.nav-link,.nav-dropdown:focus-within>.nav-link{color:#015CFD;background:#EEF4FF}
+.nav-link.active:not(.nav-cta){color:#015CFD;background:#EEF4FF;box-shadow:inset 0 -2px 0 #015CFD}
+}
+@media(min-width:1025px) and (max-width:1180px){.nav-link:not(.nav-cta){padding:0 10px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"כמה עולה לבנות אתר לעסק, ומה משפיע על המחיר?","description":"למה אתרים עולים סכומים כל כך שונים? הגורמים שקובעים את מחיר בניית האתר, ואיך לקבל הצעת מחיר שאפשר באמת להשוות.","image":"https://ombee.co.il/images/Mockup_Good%20chocolate%202026.webp","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"he","author":{"@type":"Person","name":"עמרי בן אליהו","url":"https://ombee.co.il/about.html"},"publisher":{"@type":"Organization","name":"OMBee","logo":{"@type":"ImageObject","url":"https://ombee.co.il/images/ombee-logo.webp"}},"mainEntityOfPage":"https://ombee.co.il/blog-website-cost.html"}</script>
 </head>
